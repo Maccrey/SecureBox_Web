@@ -53,7 +53,6 @@
  "99a9d04dd0": "Pag-decrypt",
  "9b1eb73a40": "Ibalik ang orihinal na file mula sa natanggap na .sec at password. Kapag binago ang file, walang resultang gagawin",
  "2b107187fb": "Pag-update ng lumang file",
- "b55e9260a7": "Kapag nagbago ang pamantayan ng seguridad, i-encrypt muli nang sabay-sabay ang maraming .sec file gamit ang bagong paraan",
  "a09fd9f6fb": "Tingnan ang totoong mga insidente,",
  "0a2524ad1a": "at protektahan nang maaga ang iyong mga file.",
  "c0e9d1bc7a": "Paglabag sa email data na umabot sa mga 25 organisasyon; personal na impormasyon ng 286 na bata sa USB na hindi naka-encrypt. Tingnan ang totoong mga kaso mula sa opisyal na mapagkukunan.",
@@ -529,5 +528,6 @@
  "ed8060f436": "I-update ang lumang file",
  "d11e7e7269": "Kapag nagbago ang pamantayan ng seguridad, i-encrypt muli nang sabay-sabay ang maraming .sec file gamit ang bagong paraan sa \"I-update ang lumang file\".",
  "6f8c33997d": "Kapag nag-sign in ka (malapit na), makikita mo ang kasaysayan ng pag-decrypt (oras, account, IP) ng mga file na ipinadala mo, maba-block mo ang pag-decrypt bawat file, o maitatakda mo ang panahon ng pag-decrypt (araw at oras). Sa ngayon, mga .sec file na naka-password lamang ang hinahawakan ng libreng web tool. Ibibigay bilang bayad na feature sa hiwalay na app ang pag-verify ng tatanggap at pamamahala ng deadline (Contract Pass) at mga file na may magkasanib na pag-apruba ng team. Kapag nawala ang password, walang sinumang makakabawi ng file. Labas sa saklaw ng proteksyon ang plaintext na na-decrypt na at ang metadata ng email (address, subject, laki).",
- "e39584edfc": "Ihambing ang bayad na feature sa pamamahala"
+ "e39584edfc": "Ihambing ang bayad na feature sa pamamahala",
+ "f806f2c9c0": "Para lamang sa mga naka-sign in. Kapag nagbago ang pamantayan sa seguridad, i-encrypt muli nang sabay-sabay ang maraming .sec file sa bagong paraan"
 }

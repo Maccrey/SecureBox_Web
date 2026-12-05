@@ -53,7 +53,6 @@
  "99a9d04dd0": "Decrypt",
  "9b1eb73a40": "Restore the original files from a received .sec file and its password. If the file was altered, no output is created",
  "2b107187fb": "Upgrade old files",
- "b55e9260a7": "When security standards change, re-encrypt many .sec files with the new method at once",
  "a09fd9f6fb": "Look at real incidents,",
  "0a2524ad1a": "and protect your files in advance.",
  "c0e9d1bc7a": "An email data breach affecting about 25 organizations; personal data of 286 children on an unencrypted USB stick. Review real cases from official sources.",
@@ -529,5 +528,6 @@
  "ed8060f436": "Upgrade old files",
  "d11e7e7269": "When security standards change, re-encrypt many .sec files with the new method at once in \"Upgrade old files\".",
  "6f8c33997d": "When you sign in (coming soon), you can see the decryption history (time, account, IP) of files you sent, block decryption file by file, or set a decryption period (days and hours). The free web tool currently handles only password-based .sec files. Recipient verification and deadline management (Contract Pass) and team joint-approval files will be provided as paid features in a separate app. If you lose the password, no one can recover the file. Plaintext that was already decrypted and email metadata (addresses, subject, size) are outside the scope of protection.",
- "e39584edfc": "Compare paid management features"
+ "e39584edfc": "Compare paid management features",
+ "f806f2c9c0": "Signed-in users only. When security standards change, re-encrypt many .sec files to the new method at once"
 }
