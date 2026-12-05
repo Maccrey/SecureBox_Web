@@ -91,3 +91,30 @@ class TestI18nSite(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBrowserLanguageRedirect(unittest.TestCase):
+    """첫 방문 시 브라우저 언어 페이지로 이동(미지원 언어는 영어), 메뉴에서 고른 언어는 기억."""
+
+    def test_lang_script_exists_and_falls_back_to_english(self):
+        js = read("lang.js")
+        self.assertIn("navigator.languages", js)
+        self.assertIn('"en"', js)
+        self.assertIn("localStorage", js)
+
+    def test_every_page_loads_lang_script_in_head_with_all_alternates(self):
+        for code in LANGS:
+            for page in PAGES:
+                html = read(page_path(code, page))
+                head = html.split("</head>", 1)[0]
+                m = re.search(r'<script src="([^"]*lang\.js)" data-alt=\'([^\']*)\'></script>', head)
+                self.assertIsNotNone(m, f"{code}/{page}")
+                depth = page_path(code, page).count("/")
+                self.assertEqual(m.group(1), "../" * depth + "lang.js", f"{code}/{page}")
+                alt = json.loads(m.group(2))
+                self.assertEqual(sorted(alt), sorted(LANGS), f"{code}/{page}")
+                for target, href in alt.items():
+                    resolved = (ROOT / page_path(code, page)).parent / href
+                    if href.endswith("/"):
+                        resolved = resolved / "index.html"
+                    self.assertTrue(resolved.resolve().is_file(), f"{code}/{page} -> {target}: {href}")

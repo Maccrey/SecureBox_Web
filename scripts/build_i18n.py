@@ -149,7 +149,10 @@ def decorate(src: str, code: str, page: str) -> str:
     alts = "".join(
         f'<link rel="alternate" hreflang="{hl}" href="{page_url(c, page)}"/>' for c, hl, _ in LANGS
     ) + f'<link rel="alternate" hreflang="x-default" href="{page_url("ko", page)}"/>'
-    src = src.replace("</head>", f"{ALT_START}{alts}{ALT_END}</head>", 1)
+    depth = page.count("/") + (0 if code == "ko" else 1)
+    alt_map = json.dumps({c: lang_href(code, c, page) for c, _, _ in LANGS}, ensure_ascii=False, separators=(",", ":"))
+    redirect = f"<script src=\"{'../' * depth}lang.js\" data-alt='{alt_map}'></script>"
+    src = src.replace("</head>", f"{ALT_START}{alts}{redirect}{ALT_END}</head>", 1)
     current = next(name for c, _, name in LANGS if c == code)
     items = "".join(
         f'<li><a href="{lang_href(code, c, page)}" hreflang="{hl}" lang="{hl}"'

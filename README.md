@@ -26,6 +26,7 @@ node scripts/verify_free_tool.cjs http://127.0.0.1:8765/SecureBox_Web/
 - 한국어 원본(루트 `*.html`, `app/index.html`)에서 `scripts/build_i18n.py`가 `en/ ja/ zh-CN/ zh-TW/ fil/ th/ ru/` 페이지를 생성하고, 모든 페이지에 hreflang과 언어 전환 메뉴를 넣는다. `build_free_tool.py --out app`은 끝에 자동으로 실행한다.
 - 한국어 문구를 바꾼 뒤: `python scripts/build_i18n.py --extract`로 `i18n/source.ko.json`을 갱신하고, 새 id의 번역을 `i18n/<lang>.json`에 채운 다음 `python scripts/build_i18n.py`를 실행한다. 번역 누락이나 생성 페이지에 한글이 남으면 빌드가 실패한다.
 - 생성된 언어 폴더는 직접 고치지 않는다(다음 빌드에서 덮어씀). 검사: `python -m pytest tests/test_i18n_site.py`.
+- 첫 방문 언어: 모든 페이지 `<head>`의 `lang.js`가 브라우저 언어(`navigator.languages`)에 맞는 같은 페이지로 옮긴다. 지원하지 않는 언어는 영어. 언어 메뉴에서 고르면 `localStorage`(`securebox.lang`)에 기억해 그 언어를 따른다.
 - hreflang의 절대 주소는 임시 도메인 `https://www.securebox.com` 기준이다.
 
 ## 미리보기
