@@ -26,3 +26,14 @@
 .tool-steps { grid-template-columns:repeat(4,1fr); }
 @media(max-width:1100px){ .tool-steps { grid-template-columns:repeat(2,1fr); } }
 @media(max-width:650px){ .tool-steps { grid-template-columns:1fr; } }
+.tool-section .app { max-width:980px; }
+.tool-section .app__top { justify-content:flex-end; margin-bottom:12px; }
+.tool-section .accountbar__link { color:var(--navy); }
+.tool-section .button--social { border-color:#c9d8d2; background:#fff; color:var(--navy); }
+.tool-section .button--danger { background:#b3261e; color:#fff; border-color:#b3261e; }
+.tool-section .benefits { border-radius:16px; padding:26px 30px; background:var(--navy); color:#fff; border:0; }
+.tool-section .benefits h2 { color:#fff; font-size:20px; }
+.tool-section .benefits li { color:#c9dcd9; line-height:1.7; }
+.tool-section .benefits .button--secondary { border-color:rgba(213,241,239,.5); color:#fff; }
+.tool-section .account__tabs { background:#e9efec; }
+.tool-section .account__tab[aria-selected="true"] { background:var(--navy); color:#fff; }

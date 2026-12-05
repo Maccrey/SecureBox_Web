@@ -10,7 +10,8 @@
       "preview_*.png",
       "scripts/**",
       "tests/**",
-      "docs/**"
+      "docs/**",
+      "preview/**"
     ],
     "cleanUrls": true,
     "trailingSlash": false,

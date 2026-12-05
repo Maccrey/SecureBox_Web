@@ -46,4 +46,18 @@ class FreeWebToolContract(unittest.TestCase):
         wildcard = [h for h in cfg if h.get("source") == "**"][0]
         self.assertFalse(any(h["key"] == "Content-Security-Policy" for h in wildcard["headers"]))
 
+
+    def test_public_build_has_no_dev_backend(self):
+        # 공개 app/에는 개발용 로그인 백엔드(합성 계정·데모 데이터)가 없어야 한다.
+        for js in (ROOT / "app/assets").glob("*.js"):
+            body = js.read_text(encoding="utf-8")
+            self.assertNotIn("demo.google@example.com", body, js.name)
+            self.assertNotIn("f_7k2a9q", body, js.name)
+
+    def test_dev_preview_is_marked_and_hidden(self):
+        html = read("preview/app/index.html")
+        self.assertIn("noindex, nofollow", html)
+        cfg = json.loads(read("firebase.json"))["hosting"]["ignore"]
+        self.assertIn("preview/**", cfg)
+
 if __name__ == "__main__": unittest.main()
