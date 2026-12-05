@@ -66,6 +66,13 @@ def main() -> int:
         page = page.replace('href="./tool-theme.css', f'href="{up}app/tool-theme.css')
     (APP / "index.html").write_text(page, encoding="utf-8")
     print("무료 도구 생성:", APP / "index.html")
+    if args.out == "app":
+        # 공개 도구 페이지가 바뀌었으니 언어별 페이지(/en/app/ 등)도 다시 만든다.
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_i18n
+
+        build_i18n.build()
+        print("언어별 페이지 갱신 완료")
     return 0
 
 

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#071721"/>
+<meta name="description" content="การเจาะบัญชีอีเมลที่ยืนยันโดยประกาศทางการ และ USB ที่ไม่ได้เข้ารหัสสูญหายหรือถูกขโมย ดูว่าทำไม SecureBox จึงมุ่งปกป้องตัวไฟล์เอง"/>
+<meta name="robots" content="index, follow"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"/>
+<title>เหตุการณ์จริง: อีเมลถูกเจาะและ USB สูญหาย | SecureBox</title>
+<link href="../favicon.ico?v=20261029-audit1" rel="icon" type="image/x-icon"/><link href="../favicon.svg?v=20261029-audit1" rel="icon" type="image/svg+xml" sizes="any"/>
+<link href="../styles.css?v=20261030-logo5" rel="stylesheet"/><script defer src="../script.js?v=20261030-logo5"></script>
+<!--hreflang--><link rel="alternate" hreflang="ko" href="https://www.securebox.com/incidents.html"/><link rel="alternate" hreflang="en" href="https://www.securebox.com/en/incidents.html"/><link rel="alternate" hreflang="ja" href="https://www.securebox.com/ja/incidents.html"/><link rel="alternate" hreflang="zh-CN" href="https://www.securebox.com/zh-CN/incidents.html"/><link rel="alternate" hreflang="zh-TW" href="https://www.securebox.com/zh-TW/incidents.html"/><link rel="alternate" hreflang="fil" href="https://www.securebox.com/fil/incidents.html"/><link rel="alternate" hreflang="th" href="https://www.securebox.com/th/incidents.html"/><link rel="alternate" hreflang="ru" href="https://www.securebox.com/ru/incidents.html"/><link rel="alternate" hreflang="x-default" href="https://www.securebox.com/incidents.html"/><!--/hreflang--></head><body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a><div class="page-shell">
+<header class="site-header" id="top"><div class="nav-wrap container">
+<a aria-label="หน้าแรก SecureBox" class="brand brand-header" href="./index.html"><span aria-hidden="true" class="brand-mark brand-animated brand-final-lock"><span class="brand-glow"></span><svg class="brand-logo-svg" fill="none" viewBox="0 0 40 40"><path class="brand-shield" d="M20 3L34 9V19C34 27.7 28.3 33 20 37C11.7 33 6 27.7 6 19V9L20 3Z" stroke="currentColor" stroke-width="2.8"></path><rect class="brand-lock-body" height="8.5" rx="2" stroke="currentColor" stroke-width="2" width="9" x="15.5" y="18"></rect><path class="brand-open-shackle" d="M17.5 18V15.9C17.5 13.9 18.7 12.7 20.5 12.7C21.7 12.7 22.7 13.2 23.4 14.1" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path class="brand-closed-shackle" d="M17.5 18V15.8A2.5 2.5 0 0 1 22.5 15.8V18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><g class="brand-square-lock-glyph"><rect height="14" rx="3" fill="currentColor" width="18" x="11" y="19"></rect><path d="M14 19V14.5A6 6 0 0 1 26 14.5V19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path><circle cx="20" cy="25" fill="var(--mint)" r="1.5"></circle></g><g class="brand-final-lock-glyph"><rect height="17" rx="4" stroke="currentColor" stroke-width="3.2" width="22" x="9" y="18"></rect><path d="M13 18V13.5A7 7 0 0 1 27 13.5V18" stroke="currentColor" stroke-linecap="round" stroke-width="3.2"></path><circle cx="20" cy="25.5" fill="currentColor" r="1.8"></circle><path d="M20 27.2V30" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"></path></g></svg></span><span aria-hidden="true" class="brand-text-stage brand-morph"><span class="brand-kept">Sec</span><span class="brand-removed">ure</span><span class="brand-box">Box</span><span class="brand-original-dot">.</span><span class="brand-extension">.sec</span></span><span class="sr-only">SecureBox</span></a>
+<!--lang-switch--><details class="lang-switch"><summary aria-label="ภาษา: ไทย"><span aria-hidden="true">🌐</span> ไทย</summary><ul><li><a href="../incidents.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../en/incidents.html" hreflang="en" lang="en">English</a></li><li><a href="../ja/incidents.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../zh-CN/incidents.html" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="../zh-TW/incidents.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li><li><a href="../fil/incidents.html" hreflang="fil" lang="fil">Filipino</a></li><li><a href="../th/incidents.html" hreflang="th" lang="th" aria-current="true">ไทย</a></li><li><a href="../ru/incidents.html" hreflang="ru" lang="ru">Русский</a></li></ul></details><!--/lang-switch--><button aria-controls="nav-links" aria-expanded="false" aria-label="เปิดเมนู" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
+<nav aria-label="เมนูหลัก" class="nav-links" id="nav-links"><a href="./index.html">แนะนำผลิตภัณฑ์</a><a aria-current="page" href="./incidents.html">เหตุการณ์จริง</a><a href="./features.html">ฟีเจอร์หลัก</a><a href="./stories.html">ตัวอย่างการใช้งาน</a><a href="./pricing.html">แพ็กเกจราคา</a><a href="./security.html">ความปลอดภัย</a><a href="./open-sec.html">เปิดไฟล์ SEC</a><a class="nav-cta" href="./app/">เข้ารหัสฟรี <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main">
+<section class="section-dark incident-hero" aria-labelledby="incident-hero-title"><div class="container">
+<p class="section-kicker light-kicker">REAL CASES / VERIFIED SOURCES</p>
+<h1 id="incident-hero-title">เมื่ออีเมลถูกเจาะ<br/><span>หรือ USB หายไป</span></h1>
+<p class="incident-hero-lead">เหตุการณ์เหล่านี้ไม่ใช่ข่าวไกลตัว หากผู้โจมตีเห็นข้อมูลอีเมลได้ หรือ USB ที่ไม่ได้เข้ารหัสหายไป เอกสารสำคัญที่อยู่ข้างในก็อาจตกอยู่ในความเสี่ยง</p>
+<div class="incident-figures">
+<div><span class="incident-number">ราว 25</span><strong>องค์กรที่ข้อมูลอีเมลถูกเข้าถึงโดยไม่ได้รับอนุญาตในปี 2023</strong><small>ประกาศทางการของ Microsoft</small></div>
+<div><span class="incident-number">286 คน</span><strong>ข้อมูลเด็กใน USB ที่สูญหายในปี 2013</strong><small>กรณีทางการของ ICO สหราชอาณาจักร</small></div>
+</div>
+<div class="subhero-actions"><a class="btn btn-primary" href="#cases">ดูกรณีจริงโดยละเอียด <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="./features.html">ดูวิธีปกป้องไฟล์ <span aria-hidden="true">→</span></a></div>
+</div></section>
+<section class="section-pad section-white" id="cases" aria-labelledby="cases-title"><div class="container">
+<p class="section-kicker">WHAT ACTUALLY HAPPENED</p><div class="section-intro"><div><h2 id="cases-title">เหตุการณ์ที่เกิดขึ้นจริง<br/><span>ตรวจสอบได้จากแหล่งข้อมูลทางการ</span></h2></div>
+<p>เหตุการณ์ด้านล่างอ้างอิงจากประกาศของบริษัทและหน่วยงานรัฐ และเอกสารของหน่วยงานกำกับดูแล นำมาแสดงเพื่ออธิบายว่าทำไมการปกป้องไฟล์จึงสำคัญ ไม่ได้หมายความว่ามีการใช้ SecureBox ในเหตุการณ์เหล่านั้น</p></div>
+<div class="incident-grid">
+<article class="incident-case" id="email-account-incident">
+<div class="incident-case-top"><span class="incident-tag">บัญชีอีเมลถูกเจาะ</span><span class="incident-year">2023 · Microsoft</span></div>
+<span class="incident-case-number">ราว 25 องค์กร</span><h3>แม้แต่บัญชีอีเมลที่ให้ความสำคัญกับความปลอดภัยก็ถูกเจาะได้</h3>
+<p>Microsoft ประกาศว่าในปี 2023 ผู้โจมตี Storm-0558 เข้าถึงข้อมูลอีเมลของราว 25 องค์กร รวมถึงหน่วยงานรัฐ โดยไม่ได้รับอนุญาต</p>
+<div class="incident-lesson"><strong>สิ่งที่ควรคิด</strong><p>เมื่อบัญชีอีเมลหรืออีเมลที่จัดเก็บไว้ถูกเจาะ หากไฟล์แนบเป็นไฟล์ธรรมดา เนื้อหาก็อาจรั่วไหลได้ การเข้ารหัสไฟล์ก่อนส่งและส่งความลับสำหรับถอดรหัสผ่านช่องทางอื่นช่วยลดความเสี่ยงนี้ได้</p></div>
+<a href="https://blogs.microsoft.com/on-the-issues/2023/07/11/mitigation-china-based-threat-actor/" target="_blank" rel="noopener noreferrer" class="incident-source">แหล่งข้อมูลทางการ · ประกาศของ Microsoft กรกฎาคม 2023 <span aria-hidden="true">↗</span></a>
+</article>
+<article class="incident-case" id="usb-data-loss">
+<div class="incident-case-top"><span class="incident-tag">USB สูญหาย</span><span class="incident-year">2013 · ICO สหราชอาณาจักร</span></div>
+<span class="incident-case-number">เด็ก 286 คน</span><h3>USB ที่สูญหายมีข้อมูลส่วนบุคคลที่อ่อนไหว</h3>
+<p>USB ที่ไม่ได้เข้ารหัสของ North East Lincolnshire Council สูญหาย ภายในมีข้อมูลอ่อนไหวด้านสุขภาพและการเรียนของเด็ก 286 คนที่ต้องการการสนับสนุนทางการศึกษาพิเศษ และ ICO สั่งปรับ £80,000</p>
+<div class="incident-lesson"><strong>สิ่งที่ควรคิด</strong><p>แม้ USB จะหาย หากไฟล์สำคัญข้างในถูกเข้ารหัสไว้ล่วงหน้า ผู้ที่ไม่มีสิทธิ์ถอดรหัสก็จะอ่านเนื้อหาได้ยากขึ้น การปกป้องไฟล์ก่อนออกเดินทางจึงเป็นนิสัยที่สำคัญ</p></div>
+<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/" target="_blank" rel="noopener noreferrer" class="incident-source">แหล่งข้อมูลทางการ · คำแนะนำด้านความปลอดภัย USB ของ ICO สหราชอาณาจักร <span aria-hidden="true">↗</span></a>
+</article>
+<article class="incident-case" id="usb-theft">
+<div class="incident-case-top"><span class="incident-tag">USB ถูกขโมย</span><span class="incident-year">2012 · ICO สหราชอาณาจักร</span></div>
+<span class="incident-case-number">มากกว่า 1,000 คน</span><h3>USB ที่มีข้อมูลงานถูกขโมยจากบ้าน</h3>
+<p>USB ที่ไม่ได้เข้ารหัสของ Greater Manchester Police ถูกขโมยจากบ้านของเจ้าหน้าที่ตำรวจ ภายในมีข้อมูลส่วนบุคคลที่เกี่ยวกับการสืบสวนของคนมากกว่า 1,000 คน และ ICO สั่งปรับ £150,000</p>
+<div class="incident-lesson"><strong>สิ่งที่ควรคิด</strong><p>หากเข้ารหัสไฟล์ก่อนคัดลอกลง USB จะช่วยลดความเสี่ยงที่เนื้อหาจะรั่วไหลเมื่ออุปกรณ์จัดเก็บแบบพกพาสูญหายหรือถูกขโมย การแชร์อย่างปลอดภัยสำหรับองค์กรก็ใช้ได้เฉพาะกับการส่งออกที่ผ่านแอปเท่านั้น</p></div>
+<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-storage/" target="_blank" rel="noopener noreferrer" class="incident-source">แหล่งข้อมูลทางการ · คู่มือการเข้ารหัสและการจัดเก็บของ ICO สหราชอาณาจักร <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+<p class="incident-evidence-note"><strong>วิธีอ่านหน้านี้:</strong> ปี ตัวเลข และข้อเท็จจริงของแต่ละกรณีเป็นไปตามแหล่งข้อมูลทางการ ไม่ได้หมายความว่า SecureBox ป้องกันเหตุการณ์เหล่านั้นได้ หรือมีการใช้ SecureBox ในขณะนั้น เนื้อหาข้างต้นเป็นคำอธิบายหลักการทั่วไปของการปกป้องไฟล์</p>
+</div></section>
+<section class="section-pad incident-next" aria-labelledby="incident-next-title"><div class="container">
+<p class="section-kicker">SECUREBOX / FILE FIRST</p><h2 id="incident-next-title">แทนที่จะสัญญาว่าจะป้องกันเหตุการณ์<br/><span>เราเสนอวิธีปกป้องตัวไฟล์เอง</span></h2>
+<div class="incident-steps">
+<div><span>01</span><strong>เข้ารหัสก่อนแนบอีเมล</strong><p>ปกป้องสัญญาและเอกสารสำคัญเป็นไฟล์ .sec แล้วจึงแนบ</p></div>
+<div><span>02</span><strong>เข้ารหัสก่อนบันทึกลง USB</strong><p>เราวางแผนให้ส่งออกไฟล์ที่ปกป้องในแอปไปยัง USB ได้</p></div>
+<div><span>03</span><strong>ส่งความลับสำหรับถอดรหัสแยกต่างหาก</strong><p>อย่าเก็บไฟล์และรหัสผ่านไว้ในอีเมลเดียวกันหรือ USB เดียวกัน</p></div>
+</div>
+<p class="incident-limit"><strong>ขอบเขตการปกป้องที่แท้จริง:</strong> การเข้ารหัสไฟล์ไม่ได้ป้องกันการเจาะบัญชีอีเมล ฟิชชิง การหลอกให้โอนเงินโดยแอบอ้าง หรือการทำ USB หาย และไม่สามารถปกป้องได้หากรหัสผ่าน/กุญแจรั่วไหลไปพร้อมกัน หรือมีต้นฉบับที่ถอดรหัสแล้วอยู่ ยกเว้นเครื่องมือเว็บฟรี แอปและฟีเจอร์แบบจัดการของ SecureBox อยู่ระหว่างพัฒนาและมีแผนจะเปิดตัว</p>
+<div class="subhero-actions"><a href="./features.html" class="btn btn-primary">ดูฟีเจอร์หลักของ SecureBox <span aria-hidden="true">→</span></a><a href="./stories.html" class="btn btn-secondary">ดูการ์ตูนตัวอย่างในชีวิตประจำวัน <span aria-hidden="true">→</span></a></div>
+</div></section>
+</main><footer class="footer"><div class="container footer-grid">
+<div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>ตั้งแต่วินาทีที่แชร์ไฟล์สำคัญ</p></div>
+<div class="footer-links"><a href="./app/">เข้ารหัสบนเว็บฟรี</a><a href="./features.html">ฟีเจอร์หลัก</a><a href="./stories.html">ตัวอย่างการใช้งาน</a><a href="./pricing.html">แพ็กเกจราคา</a><a href="./open-sec.html">เปิดไฟล์ SEC</a><a href="./incidents.html">เหตุการณ์จริง</a></div>
+<div class="footer-note"><p>SecureBox เป็นผลิตภัณฑ์ที่อยู่ระหว่างพัฒนา เครื่องมือเข้ารหัส/ถอดรหัสบนเว็บฟรีสำหรับบุคคลทั่วไปใช้ได้แล้ว ส่วนแอปแบบติดตั้ง การชำระเงิน และฟีเจอร์การจัดการแบบชำระเงินมีแผนจะเปิดตัว</p><p>© 2026 SecureBox · ชื่อผลิตภัณฑ์ชั่วคราว</p></div>
+</div></footer></div></body></html>

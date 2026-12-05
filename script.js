@@ -1,20 +1,32 @@
 'use strict';
 
 (function () {
+  // 페이지 언어(html lang)에 맞춘 동적 문구. 언어별 페이지는 scripts/build_i18n.py가 만든다.
+  const I18N = {
+    ko: { menuOpen: '메뉴 열기', menuClose: '메뉴 닫기', perMonth: '1인 / 월', perMonthYear: (y) => `1인 / 월 환산 · 연 $${y}`, seats: (n) => `${n}명`, prepaid: '/ 년 선불', month: '/ 월', note: (a, n) => `${a ? '연간 선불' : '월간'} · ${n}명 기준, Team 최소 2석`, stories: (n) => `${n}개의 이야기를 보여드립니다.` },
+    en: { menuOpen: 'Open menu', menuClose: 'Close menu', perMonth: 'per user / month', perMonthYear: (y) => `per user / month, billed $${y}/year`, seats: (n) => `${n} ${n === 1 ? 'person' : 'people'}`, prepaid: '/ year, prepaid', month: '/ month', note: (a, n) => `${a ? 'Yearly, prepaid' : 'Monthly'} · based on ${n} people, Team minimum 2 seats`, stories: (n) => `Showing ${n} stories.` },
+    ja: { menuOpen: 'メニューを開く', menuClose: 'メニューを閉じる', perMonth: '1 人 / 月', perMonthYear: (y) => `1 人 / 月換算 · 年 $${y}`, seats: (n) => `${n} 人`, prepaid: '/ 年（前払い）', month: '/ 月', note: (a, n) => `${a ? '年払い（前払い）' : '月払い'} · ${n} 人の場合、Team は最低 2 席`, stories: (n) => `${n} 件のストーリーを表示しています。` },
+    'zh-CN': { menuOpen: '打开菜单', menuClose: '关闭菜单', perMonth: '每人 / 月', perMonthYear: (y) => `每人 / 月（折算）· 年付 $${y}`, seats: (n) => `${n} 人`, prepaid: '/ 年（预付）', month: '/ 月', note: (a, n) => `${a ? '按年预付' : '按月'} · 以 ${n} 人计，Team 至少 2 席`, stories: (n) => `正在显示 ${n} 个故事。` },
+    'zh-TW': { menuOpen: '開啟選單', menuClose: '關閉選單', perMonth: '每人 / 月', perMonthYear: (y) => `每人 / 月（換算）· 年繳 $${y}`, seats: (n) => `${n} 人`, prepaid: '/ 年（預付）', month: '/ 月', note: (a, n) => `${a ? '按年預付' : '按月'} · 以 ${n} 人計，Team 至少 2 席`, stories: (n) => `正在顯示 ${n} 個故事。` },
+    fil: { menuOpen: 'Buksan ang menu', menuClose: 'Isara ang menu', perMonth: 'bawat user / buwan', perMonthYear: (y) => `bawat user / buwan, $${y}/taon`, seats: (n) => `${n} tao`, prepaid: '/ taon, bayad nang maaga', month: '/ buwan', note: (a, n) => `${a ? 'Taunan, bayad nang maaga' : 'Buwanan'} · batay sa ${n} tao, minimum 2 seat sa Team`, stories: (n) => `Ipinapakita ang ${n} kuwento.` },
+    th: { menuOpen: 'เปิดเมนู', menuClose: 'ปิดเมนู', perMonth: 'ต่อคน / เดือน', perMonthYear: (y) => `ต่อคน / เดือน (คิดเฉลี่ย) · ปีละ $${y}`, seats: (n) => `${n} คน`, prepaid: '/ ปี (ชำระล่วงหน้า)', month: '/ เดือน', note: (a, n) => `${a ? 'รายปี ชำระล่วงหน้า' : 'รายเดือน'} · คิดจาก ${n} คน, Team ขั้นต่ำ 2 ที่นั่ง`, stories: (n) => `กำลังแสดง ${n} เรื่อง` },
+    ru: { menuOpen: 'Открыть меню', menuClose: 'Закрыть меню', perMonth: 'на пользователя / мес.', perMonthYear: (y) => `на пользователя / мес., $${y} в год`, seats: (n) => `${n} чел.`, prepaid: '/ год, предоплата', month: '/ мес.', note: (a, n) => `${a ? 'Ежегодно, предоплата' : 'Помесячно'} · из расчёта на ${n} чел., в Team минимум 2 места`, stories: (n) => `Показано историй: ${n}.` },
+  };
+  const L = I18N[document.documentElement.lang] || I18N.ko;
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.nav-links');
   if (menuButton && nav) {
     menuButton.addEventListener('click', () => {
       const open = menuButton.getAttribute('aria-expanded') !== 'true';
       menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      menuButton.setAttribute('aria-label', open ? L.menuClose : L.menuOpen);
       nav.classList.toggle('is-open', open);
     });
     nav.querySelectorAll('a').forEach(anchor => {
       anchor.addEventListener('click', () => {
         nav.classList.remove('is-open');
         menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', '메뉴 열기');
+        menuButton.setAttribute('aria-label', L.menuOpen);
       });
     });
   }
@@ -44,18 +56,18 @@
     const bp = document.getElementById('business-period');
     if (t) t.textContent = annual ? '$10' : '$12';
     if (b) b.textContent = annual ? '$20' : '$24';
-    if (tp) tp.textContent = annual ? '1인 / 월 환산 · 연 $120' : '1인 / 월';
-    if (bp) bp.textContent = annual ? '1인 / 월 환산 · 연 $240' : '1인 / 월';
-    if (seatOutput) seatOutput.textContent = seats + '명';
+    if (tp) tp.textContent = annual ? L.perMonthYear(120) : L.perMonth;
+    if (bp) bp.textContent = annual ? L.perMonthYear(240) : L.perMonth;
+    if (seatOutput) seatOutput.textContent = L.seats(seats);
     if (total) {
       const sum = annual ? seats * 120 : seats * 12;
       total.textContent = '$' + sum.toLocaleString('en-US');
       const small = document.createElement('small');
-      small.textContent = annual ? '/ 년 선불' : '/ 월';
+      small.textContent = annual ? L.prepaid : L.month;
       total.appendChild(document.createTextNode(' '));
       total.appendChild(small);
     }
-    if (note) note.textContent = (annual ? '연간 선불 · ' : '월간 · ') + seats + '명 기준, Team 최소 2석';
+    if (note) note.textContent = L.note(annual, seats);
   }
   if (monthButton) monthButton.addEventListener('click', () => { billing = 'monthly'; renderPrice(); });
   if (yearButton) yearButton.addEventListener('click', () => { billing = 'yearly'; renderPrice(); });
@@ -80,7 +92,7 @@
         card.hidden = !show;
         if (show) count += 1;
       });
-      if (countLabel) countLabel.textContent = `${count}개의 이야기를 보여드립니다.`;
+      if (countLabel) countLabel.textContent = L.stories(count);
     });
   });
 

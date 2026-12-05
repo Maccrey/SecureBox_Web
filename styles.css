@@ -345,3 +345,12 @@ h1 span { color:var(--mint); }
 .free-tool-points strong{font-size:16px;color:var(--navy)}
 .free-tool-points span{color:var(--muted);font-size:13px;line-height:1.7}
 @media(max-width:850px){.free-tool-layout{grid-template-columns:1fr;gap:30px}}
+/* 언어 선택(모든 언어 페이지 공통, scripts/build_i18n.py가 헤더에 넣는다) */
+.lang-switch{position:relative;order:5;flex:none;color:#fff;font-size:13px}
+.lang-switch summary{list-style:none;cursor:pointer;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:#0a2029;border:1px solid rgba(255,255,255,.15);border-radius:10px;min-width:160px;z-index:60;box-shadow:0 15px 25px rgba(0,0,0,.25)}
+.lang-switch a{display:block;padding:9px 12px;color:#fff;border-radius:6px;text-decoration:none}
+.lang-switch a:hover,.lang-switch a[aria-current="true"]{background:rgba(255,255,255,.09);color:var(--mint)}
+@media(max-width:850px){.lang-switch{margin-left:auto}.menu-toggle{order:6}}
