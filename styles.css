@@ -333,3 +333,24 @@ h1 span { color:var(--mint); }
   75%{width:160px;opacity:0;transform:translateX(-6px)}
   82%,100%{width:0;opacity:0;transform:translateX(-6px)}
 }
+/* 무료 웹 도구 홈 소개 블록 */
+.free-tool-home{background:var(--cream);border-bottom:1px solid var(--line)}
+.free-tool-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.free-tool-layout h2{font-size:clamp(30px,3.4vw,46px);line-height:1.25;letter-spacing:-1.6px;margin-bottom:20px}
+.free-tool-layout h2 span{color:#1f7a55}
+.free-tool-layout>div>p{color:var(--muted);line-height:1.85;font-size:15px;max-width:560px}
+.free-tool-layout .btn-secondary{color:var(--navy);border-color:#b9cbc4}
+.free-tool-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.free-tool-points li{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;display:grid;gap:6px}
+.free-tool-points strong{font-size:16px;color:var(--navy)}
+.free-tool-points span{color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:850px){.free-tool-layout{grid-template-columns:1fr;gap:30px}}
+/* 언어 선택(모든 언어 페이지 공통, scripts/build_i18n.py가 헤더에 넣는다) */
+.lang-switch{position:relative;order:5;flex:none;color:#fff;font-size:13px}
+.lang-switch summary{list-style:none;cursor:pointer;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 10px;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.lang-switch summary::-webkit-details-marker{display:none}
+.lang-switch summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.lang-switch ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:#0a2029;border:1px solid rgba(255,255,255,.15);border-radius:10px;min-width:160px;z-index:60;box-shadow:0 15px 25px rgba(0,0,0,.25)}
+.lang-switch a{display:block;padding:9px 12px;color:#fff;border-radius:6px;text-decoration:none}
+.lang-switch a:hover,.lang-switch a[aria-current="true"]{background:rgba(255,255,255,.09);color:var(--mint)}
+@media(max-width:850px){.lang-switch{margin-left:auto}.menu-toggle{order:6}}

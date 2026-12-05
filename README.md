@@ -1,8 +1,33 @@
 # SecureBox 홍보 사이트 (실제 정적 웹 구현)
 
+## 무료 웹 도구 (`/app/`)
+
+개인(무료) 사용자는 `app/`에서 가입 없이 파일 암호화·복호화·기존 `.sec` 일괄 업그레이드를 쓸 수 있다. 이 화면은 SecureBox 저장소의 Personal Web 앱(`apps/web`, Rust WASM 코어)을 정적 빌드한 것이며, 파일과 비밀번호는 브라우저 Worker 안에서만 처리되고 서버로 전송되지 않는다. Firebase 등 백엔드 SDK는 포함하지 않는다.
+
+```bash
+# SecureBox 저장소에서 한 번: pnpm install && pnpm build:wasm  (Rust + wasm-bindgen-cli 0.2.106 필요)
+python scripts/build_free_tool.py --securebox ../SecureBox   # app/index.html, app/assets/ 재생성
+# 검증: 상위 폴더를 서빙해 GitHub Pages 하위 경로를 흉내 낸 뒤 실브라우저 왕복 테스트
+python -m http.server 8765 --directory ..
+node scripts/verify_free_tool.cjs http://127.0.0.1:8765/SecureBox_Web/
+```
+
+- GitHub Pages에는 서버 rewrite가 없으므로 해시 경로(`app/#/encrypt`, `#/decrypt`, `#/upgrade`)를 쓴다.
+- `app/index.html`은 직접 고치지 말고 `scripts/app_template.html`을 고친 뒤 다시 빌드한다. 헤더·푸터는 `index.html`에서 복사된다.
+- 로그인 기능(ADR-0009, 출시 준비 중): 공개 `app/`은 로그인 백엔드 없이 빌드(`--auth-backend none`, 기본값)해 기존처럼 암복호화를 열고 로그인·관리 탭은 "준비 중"으로 안내한다. 화면 확인용 개발 백엔드 빌드는 `python scripts/build_free_tool.py --auth-backend dev --out preview/app` 으로 `preview/app/`에만 만든다(noindex, Firebase 배포 제외). `preview/`는 `.gitignore`에 들어 있어 커밋되지 않는다(GitHub Pages에 올라가지 않게).
+- WASM 실행에 `'wasm-unsafe-eval'`과 `connect-src 'self'`가 필요하므로 `/app/`만 별도 CSP를 쓴다(`firebase.json`, 페이지 `<meta>` CSP).
+
 - HTML/CSS/JavaScript 정적 구성. PHP, 백엔드, 외부 CDN, 계정 생성, 결제 호출, 원본 파일 업로드가 **없음**.
 - 개인정보 폼/실제 Polar checkout 연결 **미구현**. 앱 다운로드와 유료 기능 또한 아직 정식 출시 전임을 명시.
 - 제품 기획·가격: `../PRD.md` (Contract Pass $4.90/전송 1건, Team $12/월 또는 $120/년, Business $24/월 또는 $240/년, 1인 기준). 수신자 무료 복호화. Contract Pass는 출시 전 기획 상품이며 실제 결제 불가.
+
+## 다국어 페이지 (8개 언어)
+
+- 한국어 원본(루트 `*.html`, `app/index.html`)에서 `scripts/build_i18n.py`가 `en/ ja/ zh-CN/ zh-TW/ fil/ th/ ru/` 페이지를 생성하고, 모든 페이지에 hreflang과 언어 전환 메뉴를 넣는다. `build_free_tool.py --out app`은 끝에 자동으로 실행한다.
+- 한국어 문구를 바꾼 뒤: `python scripts/build_i18n.py --extract`로 `i18n/source.ko.json`을 갱신하고, 새 id의 번역을 `i18n/<lang>.json`에 채운 다음 `python scripts/build_i18n.py`를 실행한다. 번역 누락이나 생성 페이지에 한글이 남으면 빌드가 실패한다.
+- 생성된 언어 폴더는 직접 고치지 않는다(다음 빌드에서 덮어씀). 검사: `python -m pytest tests/test_i18n_site.py`.
+- 첫 방문 언어: 모든 페이지 `<head>`의 `lang.js`가 브라우저 언어(`navigator.languages`)에 맞는 같은 페이지로 옮긴다. 지원하지 않는 언어는 영어. 언어 메뉴에서 고르면 `localStorage`(`securebox.lang`)에 기억해 그 언어를 따른다.
+- hreflang의 절대 주소는 임시 도메인 `https://www.securebox.com` 기준이다.
 
 ## 미리보기
 
