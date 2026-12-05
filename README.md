@@ -14,7 +14,7 @@ node scripts/verify_free_tool.cjs http://127.0.0.1:8765/SecureBox_Web/
 
 - GitHub Pages에는 서버 rewrite가 없으므로 해시 경로(`app/#/encrypt`, `#/decrypt`, `#/upgrade`)를 쓴다.
 - `app/index.html`은 직접 고치지 말고 `scripts/app_template.html`을 고친 뒤 다시 빌드한다. 헤더·푸터는 `index.html`에서 복사된다.
-- 로그인 기능(ADR-0009, 출시 준비 중): 공개 `app/`은 로그인 백엔드 없이 빌드(`--auth-backend none`, 기본값)해 기존처럼 암복호화를 열고 로그인·관리 탭은 "준비 중"으로 안내한다. 화면 확인용 개발 백엔드 빌드는 `python scripts/build_free_tool.py --auth-backend dev --out preview/app` 으로 `preview/app/`에만 만든다(noindex, Firebase 배포 제외). **`preview/`는 PR 머지 전에 삭제한다**(GitHub Pages에 올라가지 않게).
+- 로그인 기능(ADR-0009, 출시 준비 중): 공개 `app/`은 로그인 백엔드 없이 빌드(`--auth-backend none`, 기본값)해 기존처럼 암복호화를 열고 로그인·관리 탭은 "준비 중"으로 안내한다. 화면 확인용 개발 백엔드 빌드는 `python scripts/build_free_tool.py --auth-backend dev --out preview/app` 으로 `preview/app/`에만 만든다(noindex, Firebase 배포 제외). `preview/`는 `.gitignore`에 들어 있어 커밋되지 않는다(GitHub Pages에 올라가지 않게).
 - WASM 실행에 `'wasm-unsafe-eval'`과 `connect-src 'self'`가 필요하므로 `/app/`만 별도 CSP를 쓴다(`firebase.json`, 페이지 `<meta>` CSP).
 
 - HTML/CSS/JavaScript 정적 구성. PHP, 백엔드, 외부 CDN, 계정 생성, 결제 호출, 원본 파일 업로드가 **없음**.

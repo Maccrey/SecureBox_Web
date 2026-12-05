@@ -55,8 +55,10 @@ class FreeWebToolContract(unittest.TestCase):
             self.assertNotIn("f_7k2a9q", body, js.name)
 
     def test_dev_preview_is_marked_and_hidden(self):
-        html = read("preview/app/index.html")
-        self.assertIn("noindex, nofollow", html)
+        # 개발용 미리보기는 커밋하지 않는다(.gitignore). 로컬에 만들어 두었다면 검색 제외 표시가 있어야 한다.
+        self.assertIn("preview/", read(".gitignore").splitlines())
+        if (ROOT / "preview/app/index.html").exists():
+            self.assertIn("noindex, nofollow", read("preview/app/index.html"))
         cfg = json.loads(read("firebase.json"))["hosting"]["ignore"]
         self.assertIn("preview/**", cfg)
 
