@@ -11,6 +11,10 @@
 - 커밋·푸시는 사용자가 요청했을 때만 한다. force push 등 공개 이력 재작성 금지.
 - `main`은 공개 사이트로 배포될 수 있으므로, 병합 전에 `python -m pytest -q tests/test_i18n_site.py tests/test_free_web_tool.py`가 통과해야 한다. 개발용 미리보기 `preview/`는 커밋하지 않는다(`.gitignore`).
 
+## CI (2026-12-06 사용자 결정)
+
+- **CI를 사용하지 않는다.** `.github/workflows`(GitHub Actions)나 외부 CI 설정을 만들지 않는다. 테스트·빌드 검사는 커밋 전에 로컬에서 실행한다.
+
 ## 빌드
 
 - 무료 웹 도구와 언어별 페이지 생성: README의 "무료 웹 도구"·"다국어 페이지" 절을 따른다.
