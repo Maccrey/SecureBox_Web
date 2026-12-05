@@ -1,5 +1,21 @@
 # SecureBox 홍보 사이트 (실제 정적 웹 구현)
 
+## 무료 웹 도구 (`/app/`)
+
+개인(무료) 사용자는 `app/`에서 가입 없이 파일 암호화·복호화·기존 `.sec` 일괄 업그레이드를 쓸 수 있다. 이 화면은 SecureBox 저장소의 Personal Web 앱(`apps/web`, Rust WASM 코어)을 정적 빌드한 것이며, 파일과 비밀번호는 브라우저 Worker 안에서만 처리되고 서버로 전송되지 않는다. Firebase 등 백엔드 SDK는 포함하지 않는다.
+
+```bash
+# SecureBox 저장소에서 한 번: pnpm install && pnpm build:wasm  (Rust + wasm-bindgen-cli 0.2.106 필요)
+python scripts/build_free_tool.py --securebox ../SecureBox   # app/index.html, app/assets/ 재생성
+# 검증: 상위 폴더를 서빙해 GitHub Pages 하위 경로를 흉내 낸 뒤 실브라우저 왕복 테스트
+python -m http.server 8765 --directory ..
+node scripts/verify_free_tool.cjs http://127.0.0.1:8765/SecureBox_Web/
+```
+
+- GitHub Pages에는 서버 rewrite가 없으므로 해시 경로(`app/#/encrypt`, `#/decrypt`, `#/upgrade`)를 쓴다.
+- `app/index.html`은 직접 고치지 말고 `scripts/app_template.html`을 고친 뒤 다시 빌드한다. 헤더·푸터는 `index.html`에서 복사된다.
+- WASM 실행에 `'wasm-unsafe-eval'`과 `connect-src 'self'`가 필요하므로 `/app/`만 별도 CSP를 쓴다(`firebase.json`, 페이지 `<meta>` CSP).
+
 - HTML/CSS/JavaScript 정적 구성. PHP, 백엔드, 외부 CDN, 계정 생성, 결제 호출, 원본 파일 업로드가 **없음**.
 - 개인정보 폼/실제 Polar checkout 연결 **미구현**. 앱 다운로드와 유료 기능 또한 아직 정식 출시 전임을 명시.
 - 제품 기획·가격: `../PRD.md` (Contract Pass $4.90/전송 1건, Team $12/월 또는 $120/년, Business $24/월 또는 $240/년, 1인 기준). 수신자 무료 복호화. Contract Pass는 출시 전 기획 상품이며 실제 결제 불가.

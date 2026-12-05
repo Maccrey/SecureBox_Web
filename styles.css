@@ -333,3 +333,15 @@ h1 span { color:var(--mint); }
   75%{width:160px;opacity:0;transform:translateX(-6px)}
   82%,100%{width:0;opacity:0;transform:translateX(-6px)}
 }
+/* 무료 웹 도구 홈 소개 블록 */
+.free-tool-home{background:var(--cream);border-bottom:1px solid var(--line)}
+.free-tool-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.free-tool-layout h2{font-size:clamp(30px,3.4vw,46px);line-height:1.25;letter-spacing:-1.6px;margin-bottom:20px}
+.free-tool-layout h2 span{color:#1f7a55}
+.free-tool-layout>div>p{color:var(--muted);line-height:1.85;font-size:15px;max-width:560px}
+.free-tool-layout .btn-secondary{color:var(--navy);border-color:#b9cbc4}
+.free-tool-points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.free-tool-points li{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;display:grid;gap:6px}
+.free-tool-points strong{font-size:16px;color:var(--navy)}
+.free-tool-points span{color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:850px){.free-tool-layout{grid-template-columns:1fr;gap:30px}}
