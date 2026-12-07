@@ -354,3 +354,14 @@ h1 span { color:var(--mint); }
 .lang-switch a{display:block;padding:9px 12px;color:#fff;border-radius:6px;text-decoration:none}
 .lang-switch a:hover,.lang-switch a[aria-current="true"]{background:rgba(255,255,255,.09);color:var(--mint)}
 @media(max-width:850px){.lang-switch{margin-left:auto}.menu-toggle{order:6}}
+/* Encryption detail page (encryption.html) and security summary. */
+.light-actions .btn-secondary{color:var(--navy);border-color:#b9cbc4}.light-actions .btn-secondary:hover{border-color:#2e9270}
+.crypto-layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.crypto-layers>article{border:1px solid #d9e9de;border-radius:18px;padding:27px 25px;background:linear-gradient(180deg,#fbfdfb,#fff);box-shadow:0 9px 27px rgba(13,52,35,.035);min-width:0}
+.crypto-step{display:inline-block;background:#e7f6ee;border:1px solid #c5e4d2;border-radius:30px;padding:6px 11px;color:#176a4d;font-size:11px;font-weight:800;margin-bottom:17px}
+.crypto-layers h3{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.8px;color:#133c2f;margin:0 0 6px;overflow-wrap:anywhere}
+.crypto-spec{font-size:11px;font-weight:800;letter-spacing:.6px;color:#6f8a7c;margin:0 0 14px}
+.crypto-layers p:not(.crypto-spec){font-size:13px;line-height:1.85;color:#587064;margin:0}
+.crypto-group{font-size:16px;color:#1a4737;margin:42px 0 0;padding-top:24px;border-top:1px solid #d3e3d7}.crypto-group:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.crypto-cta-title{font-size:clamp(27px,3.4vw,40px);line-height:1.36;letter-spacing:-1.4px;margin:15px 0 20px}.crypto-cta-title span{color:#17734f}
+@media(max-width:750px){.crypto-layers{grid-template-columns:1fr}.crypto-layers>article{padding:22px 20px}}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """한국어 원본 페이지에서 언어별 페이지(/en/, /ja/ ...)를 만든다.
 
-- 원본: 루트의 7개 페이지 + app/index.html(무료 웹 도구 페이지, build_free_tool.py 결과)
+- 원본: 루트의 8개 페이지 + app/index.html(무료 웹 도구 페이지, build_free_tool.py 결과)
 - 번역: i18n/<lang>.json  {"<id>": "번역문"}  (id = 한국어 문장의 sha1 앞 10자리)
 - 원문 목록: i18n/source.ko.json  {"<id>": "한국어 원문"}  (--extract 로 갱신)
 - 번역이 하나라도 빠지면 실패한다(한국어가 섞인 페이지를 내보내지 않음).
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 I18N = ROOT / "i18n"
-PAGES = ["index.html", "incidents.html", "features.html", "stories.html", "pricing.html", "security.html", "open-sec.html"]
+PAGES = ["index.html", "incidents.html", "features.html", "stories.html", "pricing.html", "security.html", "encryption.html", "open-sec.html"]
 APP_PAGE = "app/index.html"
 SITE = "https://www.securebox.com"
 
