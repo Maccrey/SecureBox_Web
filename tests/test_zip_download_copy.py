@@ -37,6 +37,21 @@ class ZipDownloadCopy(unittest.TestCase):
         self.assertNotIn("이메일 .sec 첨부 준비", read("pricing.html"))
         self.assertNotIn("이메일 .sec 첨부는 무료", read("security.html"))
 
+    def test_all_platforms_deliver_zip(self):
+        feat = read("features.html")
+        self.assertNotIn("암호화가 끝난 .sec만 저장합니다", feat)
+        self.assertNotIn("지원되는 공유 대상에는 .sec만 전달합니다", feat)
+        self.assertNotIn("<li>.sec 파일 첨부</li>", feat)
+        self.assertIn("USB에 암호문 .zip만 저장", feat)
+        stories = read("stories.html")
+        self.assertNotIn("원본 대신 .sec 준비", stories)
+        self.assertNotIn("암호화한 .sec 파일을 채팅에 첨부", stories)
+        guide = read("open-sec.html")
+        for os_name_hint in ("받은 .zip을 SecureBox 복호화 화면에", "받은 .zip을 SecureBox 창에", ".zip이나 .sec 파일을 가져와", "받은 .zip이나 .sec를"):
+            self.assertIn(os_name_hint, guide)
+        self.assertNotIn("향후 SecureBox에서 .sec 파일을 이메일·메신저로 전송할 때", guide)
+        self.assertNotIn("사용자가 완성된 .sec 파일을 채팅에 첨부", read("security.html"))
+
     def test_translations_follow(self):
         for lang in ("en", "ja", "zh-CN", "zh-TW", "fil", "th", "ru"):
             with self.subTest(lang=lang):
