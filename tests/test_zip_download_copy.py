@@ -1,0 +1,49 @@
+"""무료 웹 도구가 .sec 대신 .zip(.sec + 복호화 설명서)으로 내려받는 현재 동작과 홈페이지 문구가 맞는지 검사한다."""
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+class ZipDownloadCopy(unittest.TestCase):
+    def test_home_steps_attach_zip(self):
+        page = read("index.html")
+        self.assertNotIn("메일에는 .sec만 넣고", page)
+        self.assertNotIn("<h3>암호문만 첨부</h3>", page)
+        self.assertIn("<h3>.zip 파일 첨부</h3>", page)
+        self.assertIn(".zip 안의 설명서", page)
+        self.assertIn("계약서_최종.zip", page)
+
+    def test_free_tool_page_explains_zip(self):
+        for path in ("scripts/app_template.html", "app/index.html"):
+            with self.subTest(path=path):
+                page = read(path)
+                self.assertNotIn(".sec 다운로드 후 첨부", page)
+                self.assertNotIn("만들어진 .sec 파일만", page)
+                self.assertIn(".zip 다운로드 후 첨부", page)
+                self.assertIn("설명서", page)
+
+    def test_recipient_guide_unzips_first(self):
+        page = read("open-sec.html")
+        self.assertIn("받은 .zip 풀기", page)
+        self.assertIn("복호화 설명서", page)
+
+    def test_faq_and_pricing_mention_zip(self):
+        self.assertIn(".zip", read("security.html"))
+        self.assertNotIn("이메일 .sec 첨부 준비", read("pricing.html"))
+        self.assertNotIn("이메일 .sec 첨부는 무료", read("security.html"))
+
+    def test_translations_follow(self):
+        for lang in ("en", "ja", "zh-CN", "zh-TW", "fil", "th", "ru"):
+            with self.subTest(lang=lang):
+                self.assertIn(".zip", read(f"{lang}/index.html"))
+                self.assertIn(".zip", read(f"{lang}/open-sec.html"))
+                self.assertIn(".zip", read(f"{lang}/app/index.html"))
+
+
+if __name__ == "__main__":
+    unittest.main()
