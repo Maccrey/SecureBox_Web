@@ -20,6 +20,27 @@
 <article><span class="crypto-step">04 · Large files and order</span><h3>STREAM chunk authentication</h3><p class="crypto-spec">Online Authenticated Encryption</p><p>Large files are processed in 1 MiB chunks, and reordering, deleting or truncating chunks is always detected. Original file names and folder structure are kept only inside the encrypted area.</p></article>
 </div>
 </div></section>
+<section class="section-pad incident-next" id="post-quantum" aria-labelledby="pq-title"><div class="container">
+<p class="section-kicker">POST-QUANTUM / RECIPIENT KEYS</p><div class="section-intro"><div><h2 id="pq-title">For the recipient public-key mode,<br/><span>we use post-quantum hybrid key protection.</span></h2></div>
+<p>Public-key cryptography in wide use today (RSA and elliptic curves) is expected to be breakable once sufficiently large quantum computers exist. To prepare for ciphertext captured today being decrypted later, we are applying the NIST post-quantum standard to the mode that protects file keys with a public key.</p></div>
+<div class="crypto-layers">
+<article><span class="crypto-step">01 · Recipient key protection</span><h3>X-Wing (ML-KEM-768 + X25519)</h3><p class="crypto-spec">NIST FIPS 203 · IETF draft (standardization in progress)</p><p>A hybrid that uses the post-quantum standard ML-KEM-768 together with the long-studied X25519. It is designed so that the file key stays protected as long as either one remains secure, even if the other is weakened later, and it is implemented with vetted open-source libraries.</p></article>
+<article><span class="crypto-step">02 · File content</span><h3>AES-256-GCM, unchanged</h3><p class="crypto-spec">NIST FIPS 197 · SP 800-38D</p><p>File contents are encrypted with the same AES-256-GCM as before. The NSA's CNSA 2.0 suite, which prepares for the post-quantum era, also specifies AES-256 as its symmetric cipher.</p></article>
+<article><span class="crypto-step">03 · Password mode</span><h3>Argon2id + AES-256</h3><p class="crypto-spec">RFC 9106</p><p>Password mode does not use public keys, so its structure stays as it is. Its strength depends on how long and random the password is.</p></article>
+<article><span class="crypto-step">04 · Compatibility with existing files</span><h3>Existing .sec files still open</h3><p class="crypto-spec">.sec v1 format kept</p><p>The file format is unchanged; only a new key protection method was added. Every future SecureBox app will keep the ability to open existing files.</p></article>
+</div>
+<h3 class="crypto-group">Status by platform (as of December 2026)</h3>
+<table class="pq-status"><thead><tr><th scope="col">Platform</th><th scope="col">Post-quantum recipient public-key mode</th></tr></thead><tbody>
+<tr><th scope="row">Web</th><td>Developed · further verification in progress (not yet in the public tool)</td></tr>
+<tr><th scope="row">Windows</th><td>In development</td></tr>
+<tr><th scope="row">macOS</th><td>Planned</td></tr>
+<tr><th scope="row">Android</th><td>Planned</td></tr>
+<tr><th scope="row">iOS</th><td>Planned</td></tr>
+<tr><th scope="row">iPadOS</th><td>Planned</td></tr>
+</tbody></table>
+<p class="incident-evidence-note"><strong>How to read the status:</strong> “In development” and “Planned” mean it cannot be used yet. It will be added to the public free web tool after an independent security review. All platforms are being built on the same crypto core and the same file format. Post-quantum algorithms do not remove risks from weak passwords, device security or how files are delivered.</p>
+<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer" class="incident-source">Official source · NIST FIPS 203 (ML-KEM) <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="section-pad incident-next" id="adopters" aria-labelledby="adopters-title"><div class="container">
 <p class="section-kicker">WHO RELIES ON THE SAME STANDARDS</p><div class="section-intro"><div><h2 id="adopters-title">The same algorithms,<br/><span>used by organizations like these.</span></h2></div>
 <p>The facts below are based on each organization's official documentation. They mean these organizations use the same algorithms, not that they use or endorse SecureBox.</p></div>
