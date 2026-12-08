@@ -704,6 +704,6 @@
  "44ccc0e0ff": "Dine-develop pa",
  "9d023dcfa3": "Nakaplano",
  "cee05e990c": "Paano basahin ang status:",
- "ac0c7a5ee3": "Ang “Dine-develop pa” at “Nakaplano” ay nangangahulugang hindi pa ito magagamit. Idaragdag ito sa pampublikong libreng web tool pagkatapos ng independiyenteng security review. Lahat ng platform ay ginagawa sa iisang crypto core at iisang file format. Hindi inaalis ng mga post-quantum algorithm ang panganib mula sa mahinang password, seguridad ng device o paraan ng pagpapadala ng file.",
- "e06928867c": "Opisyal na sanggunian · NIST FIPS 203 (ML-KEM)"
+ "e06928867c": "Opisyal na sanggunian · NIST FIPS 203 (ML-KEM)",
+ "f0bf64fd81": "Ang “Dine-develop pa” at “Nakaplano” ay nangangahulugang hindi pa ito magagamit. Idaragdag ito sa pampublikong libreng web tool pagkatapos itong masuri sa Firefox at Safari. Lahat ng platform ay ginagawa sa iisang crypto core at iisang file format. Hindi inaalis ng mga post-quantum algorithm ang panganib mula sa mahinang password, seguridad ng device o paraan ng pagpapadala ng file."
 }

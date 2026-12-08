@@ -42,6 +42,11 @@ class PostQuantumDetail(unittest.TestCase):
         for name in ("macOS", "Android", "iOS", "iPadOS"):
             self.assertEqual(rows.get(name), "지원 예정", name)
 
+    def test_public_tool_gate_matches_user_decision(self):
+        # 2026-12-08 사용자 결정: Firefox·Safari 확인 뒤 공개 도구에 노출
+        self.assertIn("Firefox·Safari 브라우저 확인을 마친 뒤 반영합니다", self.body)
+        self.assertNotIn("독립 보안 검토를 마친 뒤", self.body)
+
     def test_existing_files_keep_opening(self):
         self.assertIn("기존 .sec 파일", self.body)
         self.assertIn("그대로 열", self.body)

@@ -704,6 +704,6 @@
  "44ccc0e0ff": "In development",
  "9d023dcfa3": "Planned",
  "cee05e990c": "How to read the status:",
- "ac0c7a5ee3": "“In development” and “Planned” mean it cannot be used yet. It will be added to the public free web tool after an independent security review. All platforms are being built on the same crypto core and the same file format. Post-quantum algorithms do not remove risks from weak passwords, device security or how files are delivered.",
- "e06928867c": "Official source · NIST FIPS 203 (ML-KEM)"
+ "e06928867c": "Official source · NIST FIPS 203 (ML-KEM)",
+ "f0bf64fd81": "“In development” and “Planned” mean it cannot be used yet. It will be added to the public free web tool after it has been checked in Firefox and Safari. All platforms are being built on the same crypto core and the same file format. Post-quantum algorithms do not remove risks from weak passwords, device security or how files are delivered."
 }
