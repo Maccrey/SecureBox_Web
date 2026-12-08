@@ -37,15 +37,21 @@ class PostQuantumDetail(unittest.TestCase):
 
     def test_platform_status_matches_status_document(self):
         rows = dict(re.findall(r'<th scope="row">([^<]+)</th><td>([^<]+)</td>', self.body))
-        self.assertEqual(rows.get("Web"), "개발 완료 · 추가 검증 중 (공개 도구 반영 전)")
+        self.assertEqual(rows.get("Web"), "적용 완료 · 추가 검증 중 (Chrome에서 확인)")
         self.assertEqual(rows.get("Windows"), "개발 중")
         for name in ("macOS", "Android", "iOS", "iPadOS"):
             self.assertEqual(rows.get(name), "지원 예정", name)
 
     def test_public_tool_gate_matches_user_decision(self):
-        # 2026-12-08 사용자 결정: Firefox·Safari 확인 뒤 공개 도구에 노출
-        self.assertIn("Firefox·Safari 브라우저 확인을 마친 뒤 반영합니다", self.body)
+        # 2026-12-08 사용자 결정: Chrome에서 동작하면 공개 도구에 노출(다른 브라우저 미확인 명시)
+        self.assertIn("Chrome 기준으로 확인을 마쳤고, 다른 브라우저는 아직 확인하지 않았습니다", self.body)
         self.assertNotIn("독립 보안 검토를 마친 뒤", self.body)
+
+    def test_public_tool_ships_recipient_mode(self):
+        # 공개 무료 도구(app/) 빌드에 양자내성 공개키 화면이 들어 있어야 상태표의 "적용 완료"가 사실이 된다
+        import glob
+        js = "".join(Path(f).read_text(encoding="utf-8") for f in glob.glob(str(ROOT / "app/assets/index-*.js")))
+        self.assertIn("SBPK1", js)
 
     def test_existing_files_keep_opening(self):
         self.assertIn("기존 .sec 파일", self.body)

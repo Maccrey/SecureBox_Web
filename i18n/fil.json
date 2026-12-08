@@ -680,7 +680,6 @@
  "572c457150": "Kapag nailabas ang suportadong app, gumagawa kami ng suporta para mabuksan sa SecureBox ang natanggap na .zip o .sec mula sa share menu ng Files app.",
  "33b130a115": "Kapag nagpapadala ng .sec file, isinasama ito ng SecureBox sa iisang .zip kasama ang gabay sa pag-decrypt na may",
  "b68bb2a682": ". Ganito na nagda-download ang libreng web tool ngayon, at pagkalabas ng mga installable app, gagawa rin ang mga ito ng parehong .zip para sa email, messenger at USB. Hindi kusang magbubukas ng app installer ang file lamang.",
- "e98faf4c59": "Hindi kami gumagawa ng sariling cryptography at gumagamit lang ng mga pamantayan at library na sinuri sa publiko. Para sa recipient public-key mode, gumagawa kami ng hybrid key protection na pinagsasama ang post-quantum standard na ML-KEM-768 at X25519 (",
  "0d3b5946c7": "tingnan ang status",
  "876adad082": "). Tingnan, kasama ang mga opisyal na sanggunian, kung paano ginagamit ng mga ahensya ng gobyerno at pandaigdigang kumpanya ang parehong mga algorithm.",
  "1e309a0b64": "Para sa recipient public-key mode,",
@@ -700,10 +699,11 @@
  "2cdcc12e82": "Status ayon sa platform (hanggang Disyembre 2026)",
  "b28f7f5d2e": "Platform",
  "91de121b22": "Post-quantum recipient public-key mode",
- "ae51ebd307": "Tapos na ang development · may karagdagang beripikasyon (wala pa sa pampublikong tool)",
  "44ccc0e0ff": "Dine-develop pa",
  "9d023dcfa3": "Nakaplano",
  "cee05e990c": "Paano basahin ang status:",
  "e06928867c": "Opisyal na sanggunian · NIST FIPS 203 (ML-KEM)",
- "f0bf64fd81": "Ang “Dine-develop pa” at “Nakaplano” ay nangangahulugang hindi pa ito magagamit. Idaragdag ito sa pampublikong libreng web tool pagkatapos itong masuri sa Firefox at Safari. Lahat ng platform ay ginagawa sa iisang crypto core at iisang file format. Hindi inaalis ng mga post-quantum algorithm ang panganib mula sa mahinang password, seguridad ng device o paraan ng pagpapadala ng file."
+ "2158e162a6": "Hindi kami gumagawa ng sariling cryptography at gumagamit lang ng mga pamantayan at library na sinuri sa publiko. Para sa recipient public-key mode, gumagamit na kami ng hybrid key protection na pinagsasama ang post-quantum standard na ML-KEM-768 at X25519 (",
+ "dc84f65e6b": "Nailapat na · may karagdagang beripikasyon (nasuri sa Chrome)",
+ "8af5347a9c": "Ang “Dine-develop pa” at “Nakaplano” ay nangangahulugang hindi pa ito magagamit. Sa pampublikong libreng web tool, nasuri na ito sa Chrome; hindi pa nasusuri ang ibang browser. Lahat ng platform ay ginagawa sa iisang crypto core at iisang file format. Hindi inaalis ng mga post-quantum algorithm ang panganib mula sa mahinang password, seguridad ng device o paraan ng pagpapadala ng file."
 }
