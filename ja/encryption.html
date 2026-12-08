@@ -20,6 +20,27 @@
 <article><span class="crypto-step">04 · 大きなファイルと順序</span><h3>STREAMチャンク認証</h3><p class="crypto-spec">Online Authenticated Encryption</p><p>大きなファイルを1 MiBずつに分けて処理し、チャンクの並べ替え・削除・末尾の切り詰めをすべて検出します。元のファイル名やフォルダ構成も暗号化された領域の中だけに保管します。</p></article>
 </div>
 </div></section>
+<section class="section-pad incident-next" id="post-quantum" aria-labelledby="pq-title"><div class="container">
+<p class="section-kicker">POST-QUANTUM / RECIPIENT KEYS</p><div class="section-intro"><div><h2 id="pq-title">受信者公開鍵方式には、<br/><span>耐量子ハイブリッド鍵保護を使います。</span></h2></div>
+<p>十分に大きな量子コンピュータが登場すると、現在広く使われている公開鍵暗号（RSA・楕円曲線）は解読されうると考えられています。今日傍受された暗号文が保管され、後で解読されるリスクに備え、公開鍵でファイル鍵を保護する方式に NIST の耐量子標準を適用しています。</p></div>
+<div class="crypto-layers">
+<article><span class="crypto-step">01 · 受信者の鍵保護</span><h3>X-Wing (ML-KEM-768 + X25519)</h3><p class="crypto-spec">NIST FIPS 203 · IETF ドラフト（標準化進行中）</p><p>耐量子標準 ML-KEM-768 と、長年検証されてきた X25519 を併用するハイブリッド方式です。どちらか一方が将来弱くなっても、もう一方が安全であればファイル鍵が保護されるよう設計された構成で、検証済みのオープンソースライブラリで実装しています。</p></article>
+<article><span class="crypto-step">02 · ファイル内容</span><h3>AES-256-GCM はそのまま</h3><p class="crypto-spec">NIST FIPS 197 · SP 800-38D</p><p>ファイルの内容はこれまでと同じ AES-256-GCM で暗号化します。量子時代に備えた米国 NSA のアルゴリズム群 CNSA 2.0 も、共通鍵暗号として AES-256 を指定しています。</p></article>
+<article><span class="crypto-step">03 · パスワード方式</span><h3>Argon2id + AES-256</h3><p class="crypto-spec">RFC 9106</p><p>パスワード方式は公開鍵を使わないため、現在の構造をそのまま維持します。安全性はパスワードの長さとランダムさに左右されます。</p></article>
+<article><span class="crypto-step">04 · 既存ファイルとの互換性</span><h3>既存の .sec ファイルはそのまま開けます</h3><p class="crypto-spec">.sec v1 形式を維持</p><p>ファイル形式は変えず、新しい鍵保護方式だけを追加しました。今後のすべての SecureBox アプリは、既存ファイルを開く機能を引き続き備えます。</p></article>
+</div>
+<h3 class="crypto-group">プラットフォーム別の適用状況（2026年12月時点）</h3>
+<table class="pq-status"><thead><tr><th scope="col">プラットフォーム</th><th scope="col">耐量子 受信者公開鍵方式</th></tr></thead><tbody>
+<tr><th scope="row">Web</th><td>開発完了 · 追加検証中（公開ツールには未反映）</td></tr>
+<tr><th scope="row">Windows</th><td>開発中</td></tr>
+<tr><th scope="row">macOS</th><td>対応予定</td></tr>
+<tr><th scope="row">Android</th><td>対応予定</td></tr>
+<tr><th scope="row">iOS</th><td>対応予定</td></tr>
+<tr><th scope="row">iPadOS</th><td>対応予定</td></tr>
+</tbody></table>
+<p class="incident-evidence-note"><strong>状況の見方：</strong> 「開発中」と「対応予定」は、まだ利用できないという意味です。公開中の無料ウェブツールには、Firefox・Safari での確認を終えた後に反映します。すべてのプラットフォームは同じ暗号コアと同じファイル形式で開発しています。耐量子アルゴリズムでも、パスワード・端末のセキュリティ・受け渡し方法のリスクまでなくなるわけではありません。</p>
+<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer" class="incident-source">公式出典 · NIST FIPS 203 (ML-KEM) <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="section-pad incident-next" id="adopters" aria-labelledby="adopters-title"><div class="container">
 <p class="section-kicker">WHO RELIES ON THE SAME STANDARDS</p><div class="section-intro"><div><h2 id="adopters-title">同じアルゴリズムを、<br/><span>こうした組織が使っています。</span></h2></div>
 <p>以下は各機関・企業の公式資料に基づく事実です。同じアルゴリズムを使っているという意味であり、これらの機関・企業がSecureBoxを使用または保証しているという意味ではありません。</p></div>

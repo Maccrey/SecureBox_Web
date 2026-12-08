@@ -20,6 +20,27 @@
 <article><span class="crypto-step">04 · 大型檔案與順序</span><h3>STREAM區塊驗證</h3><p class="crypto-spec">Online Authenticated Encryption</p><p>大型檔案以1 MiB區塊處理，可偵測區塊被調換順序、刪除或截斷結尾。原始檔名與資料夾結構也只保存在加密區域內。</p></article>
 </div>
 </div></section>
+<section class="section-pad incident-next" id="post-quantum" aria-labelledby="pq-title"><div class="container">
+<p class="section-kicker">POST-QUANTUM / RECIPIENT KEYS</p><div class="section-intro"><div><h2 id="pq-title">收件人公鑰方式，<br/><span>採用抗量子混合金鑰保護。</span></h2></div>
+<p>一般認為，一旦出現足夠大的量子電腦，目前廣泛使用的公鑰密碼（RSA、橢圓曲線）可能被破解。為防範今天被攔截的密文被保存下來日後解密的風險，我們正把 NIST 抗量子標準套用到以公鑰保護檔案金鑰的方式。</p></div>
+<div class="crypto-layers">
+<article><span class="crypto-step">01 · 收件人金鑰保護</span><h3>X-Wing (ML-KEM-768 + X25519)</h3><p class="crypto-spec">NIST FIPS 203 · IETF 草案（標準化進行中）</p><p>這是將抗量子標準 ML-KEM-768 與經過長期檢驗的 X25519 一起使用的混合方式。其設計目標是：即使其中一種將來被削弱，只要另一種仍然安全，檔案金鑰就仍受保護。實作使用經過驗證的開源函式庫。</p></article>
+<article><span class="crypto-step">02 · 檔案內容</span><h3>AES-256-GCM 維持不變</h3><p class="crypto-spec">NIST FIPS 197 · SP 800-38D</p><p>檔案內容仍使用與以前相同的 AES-256-GCM 加密。為後量子時代準備的美國 NSA 演算法套件 CNSA 2.0 也將 AES-256 指定為對稱加密演算法。</p></article>
+<article><span class="crypto-step">03 · 密碼方式</span><h3>Argon2id + AES-256</h3><p class="crypto-spec">RFC 9106</p><p>密碼方式不使用公鑰，因此維持現有結構不變。其安全性取決於密碼的長度與隨機性。</p></article>
+<article><span class="crypto-step">04 · 與現有檔案相容</span><h3>現有 .sec 檔案照常可以開啟</h3><p class="crypto-spec">維持 .sec v1 格式</p><p>檔案格式沒有改變，只是新增了一種金鑰保護方式。今後所有 SecureBox 應用程式都會繼續保留開啟現有檔案的功能。</p></article>
+</div>
+<h3 class="crypto-group">各平台適用狀態（截至 2026 年 12 月）</h3>
+<table class="pq-status"><thead><tr><th scope="col">平台</th><th scope="col">抗量子收件人公鑰方式</th></tr></thead><tbody>
+<tr><th scope="row">Web</th><td>開發完成 · 追加驗證中（尚未上線公開工具）</td></tr>
+<tr><th scope="row">Windows</th><td>開發中</td></tr>
+<tr><th scope="row">macOS</th><td>預計支援</td></tr>
+<tr><th scope="row">Android</th><td>預計支援</td></tr>
+<tr><th scope="row">iOS</th><td>預計支援</td></tr>
+<tr><th scope="row">iPadOS</th><td>預計支援</td></tr>
+</tbody></table>
+<p class="incident-evidence-note"><strong>如何解讀狀態：</strong> 「開發中」與「預計支援」表示目前還不能使用。在 Firefox 與 Safari 中完成驗證後，才會加入公開的免費網頁工具。所有平台都以同一個加密核心與同一種檔案格式開發。抗量子演算法也無法消除弱密碼、裝置安全或檔案傳遞方式帶來的風險。</p>
+<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer" class="incident-source">官方來源 · NIST FIPS 203 (ML-KEM) <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="section-pad incident-next" id="adopters" aria-labelledby="adopters-title"><div class="container">
 <p class="section-kicker">WHO RELIES ON THE SAME STANDARDS</p><div class="section-intro"><div><h2 id="adopters-title">相同的演算法，<br/><span>正被這些機構使用。</span></h2></div>
 <p>以下內容依據各機關與企業的官方資料。這表示它們使用相同的演算法，並不表示這些機關或企業使用或認可SecureBox。</p></div>

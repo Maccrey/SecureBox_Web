@@ -20,6 +20,27 @@
 <article><span class="crypto-step">04 · ไฟล์ขนาดใหญ่และลำดับ</span><h3>การยืนยันชิ้นข้อมูลแบบ STREAM</h3><p class="crypto-spec">Online Authenticated Encryption</p><p>ประมวลผลไฟล์ขนาดใหญ่เป็นชิ้นละ 1 MiB และตรวจจับการสลับลำดับ การลบ หรือการตัดท้ายชิ้นข้อมูลได้ทั้งหมด ชื่อไฟล์ต้นฉบับและโครงสร้างโฟลเดอร์ถูกเก็บไว้เฉพาะในส่วนที่เข้ารหัส</p></article>
 </div>
 </div></section>
+<section class="section-pad incident-next" id="post-quantum" aria-labelledby="pq-title"><div class="container">
+<p class="section-kicker">POST-QUANTUM / RECIPIENT KEYS</p><div class="section-intro"><div><h2 id="pq-title">สำหรับโหมดกุญแจสาธารณะของผู้รับ<br/><span>เราใช้การป้องกันกุญแจแบบไฮบริดที่ทนทานต่อควอนตัม</span></h2></div>
+<p>คาดกันว่าเมื่อมีคอมพิวเตอร์ควอนตัมขนาดใหญ่พอ การเข้ารหัสแบบกุญแจสาธารณะที่ใช้กันแพร่หลายในปัจจุบัน (RSA และเส้นโค้งวงรี) อาจถูกถอดได้ เพื่อเตรียมรับความเสี่ยงที่ข้อมูลเข้ารหัสซึ่งถูกดักไว้วันนี้จะถูกถอดรหัสในภายหลัง เราจึงนำมาตรฐานทนทานต่อควอนตัมของ NIST มาใช้กับโหมดที่ปกป้องกุญแจไฟล์ด้วยกุญแจสาธารณะ</p></div>
+<div class="crypto-layers">
+<article><span class="crypto-step">01 · การป้องกันกุญแจของผู้รับ</span><h3>X-Wing (ML-KEM-768 + X25519)</h3><p class="crypto-spec">NIST FIPS 203 · ร่าง IETF (อยู่ระหว่างการทำเป็นมาตรฐาน)</p><p>วิธีไฮบริดที่ใช้มาตรฐานทนทานต่อควอนตัม ML-KEM-768 ร่วมกับ X25519 ที่ผ่านการศึกษามายาวนาน ออกแบบให้กุญแจไฟล์ยังได้รับการปกป้องตราบใดที่วิธีใดวิธีหนึ่งยังปลอดภัย แม้อีกวิธีจะอ่อนแอลงในอนาคต และพัฒนาด้วยไลบรารีโอเพนซอร์สที่ผ่านการตรวจสอบแล้ว</p></article>
+<article><span class="crypto-step">02 · เนื้อหาไฟล์</span><h3>AES-256-GCM เหมือนเดิม</h3><p class="crypto-spec">NIST FIPS 197 · SP 800-38D</p><p>เนื้อหาไฟล์ยังเข้ารหัสด้วย AES-256-GCM แบบเดิม ชุดอัลกอริทึม CNSA 2.0 ของ NSA สหรัฐฯ ที่เตรียมรับยุคหลังควอนตัม ก็กำหนดให้ใช้ AES-256 เป็นการเข้ารหัสแบบสมมาตร</p></article>
+<article><span class="crypto-step">03 · โหมดรหัสผ่าน</span><h3>Argon2id + AES-256</h3><p class="crypto-spec">RFC 9106</p><p>โหมดรหัสผ่านไม่ใช้กุญแจสาธารณะ จึงคงโครงสร้างเดิมไว้ ความปลอดภัยขึ้นอยู่กับความยาวและความสุ่มของรหัสผ่าน</p></article>
+<article><span class="crypto-step">04 · ความเข้ากันได้กับไฟล์เดิม</span><h3>ไฟล์ .sec เดิมยังเปิดได้ตามปกติ</h3><p class="crypto-spec">คงรูปแบบ .sec v1</p><p>ไม่ได้เปลี่ยนรูปแบบไฟล์ เพียงเพิ่มวิธีป้องกันกุญแจแบบใหม่ แอป SecureBox ทุกตัวในอนาคตจะยังคงเปิดไฟล์เดิมได้</p></article>
+</div>
+<h3 class="crypto-group">สถานะตามแพลตฟอร์ม (ณ ธันวาคม 2026)</h3>
+<table class="pq-status"><thead><tr><th scope="col">แพลตฟอร์ม</th><th scope="col">โหมดกุญแจสาธารณะของผู้รับแบบทนทานต่อควอนตัม</th></tr></thead><tbody>
+<tr><th scope="row">Web</th><td>พัฒนาเสร็จแล้ว · อยู่ระหว่างตรวจสอบเพิ่มเติม (ยังไม่อยู่ในเครื่องมือสาธารณะ)</td></tr>
+<tr><th scope="row">Windows</th><td>กำลังพัฒนา</td></tr>
+<tr><th scope="row">macOS</th><td>มีแผนจะรองรับ</td></tr>
+<tr><th scope="row">Android</th><td>มีแผนจะรองรับ</td></tr>
+<tr><th scope="row">iOS</th><td>มีแผนจะรองรับ</td></tr>
+<tr><th scope="row">iPadOS</th><td>มีแผนจะรองรับ</td></tr>
+</tbody></table>
+<p class="incident-evidence-note"><strong>วิธีอ่านสถานะ:</strong> “กำลังพัฒนา” และ “มีแผนจะรองรับ” หมายความว่ายังใช้งานไม่ได้ จะเพิ่มลงในเครื่องมือเว็บฟรีสาธารณะหลังตรวจสอบบน Firefox และ Safari แล้ว ทุกแพลตฟอร์มพัฒนาบนแกนเข้ารหัสเดียวกันและรูปแบบไฟล์เดียวกัน อัลกอริทึมทนทานต่อควอนตัมไม่ได้ขจัดความเสี่ยงจากรหัสผ่านที่อ่อนแอ ความปลอดภัยของอุปกรณ์ หรือวิธีส่งไฟล์</p>
+<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer" class="incident-source">แหล่งอ้างอิงทางการ · NIST FIPS 203 (ML-KEM) <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="section-pad incident-next" id="adopters" aria-labelledby="adopters-title"><div class="container">
 <p class="section-kicker">WHO RELIES ON THE SAME STANDARDS</p><div class="section-intro"><div><h2 id="adopters-title">อัลกอริทึมเดียวกันนี้<br/><span>ถูกใช้โดยองค์กรเหล่านี้</span></h2></div>
 <p>ข้อมูลด้านล่างอ้างอิงจากเอกสารทางการของแต่ละองค์กร หมายถึงองค์กรเหล่านี้ใช้อัลกอริทึมเดียวกัน ไม่ได้หมายความว่าใช้หรือรับรอง SecureBox</p></div>

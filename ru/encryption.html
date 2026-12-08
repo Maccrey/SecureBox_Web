@@ -20,6 +20,27 @@
 <article><span class="crypto-step">04 · Большие файлы и порядок</span><h3>Аутентификация фрагментов STREAM</h3><p class="crypto-spec">Online Authenticated Encryption</p><p>Большие файлы обрабатываются фрагментами по 1 МиБ, и любая перестановка, удаление или обрезка фрагментов обнаруживаются. Исходные имена файлов и структура папок хранятся только внутри зашифрованной части.</p></article>
 </div>
 </div></section>
+<section class="section-pad incident-next" id="post-quantum" aria-labelledby="pq-title"><div class="container">
+<p class="section-kicker">POST-QUANTUM / RECIPIENT KEYS</p><div class="section-intro"><div><h2 id="pq-title">В режиме открытого ключа получателя<br/><span>мы используем постквантовую гибридную защиту ключа.</span></h2></div>
+<p>Считается, что широко используемая сегодня криптография с открытым ключом (RSA и эллиптические кривые) может быть взломана, когда появятся достаточно мощные квантовые компьютеры. Чтобы подготовиться к риску, что перехваченный сегодня шифртекст расшифруют позже, мы применяем постквантовый стандарт NIST к режиму, где ключ файла защищается открытым ключом.</p></div>
+<div class="crypto-layers">
+<article><span class="crypto-step">01 · Защита ключа получателя</span><h3>X-Wing (ML-KEM-768 + X25519)</h3><p class="crypto-spec">NIST FIPS 203 · черновик IETF (стандартизация продолжается)</p><p>Гибрид, в котором постквантовый стандарт ML-KEM-768 используется вместе с давно изученным X25519. Схема рассчитана на то, что ключ файла остаётся защищённым, пока безопасен хотя бы один из них, даже если другой в будущем ослабнет. Реализация построена на проверенных библиотеках с открытым кодом.</p></article>
+<article><span class="crypto-step">02 · Содержимое файла</span><h3>AES-256-GCM без изменений</h3><p class="crypto-spec">NIST FIPS 197 · SP 800-38D</p><p>Содержимое файла по-прежнему шифруется тем же AES-256-GCM. Набор алгоритмов CNSA 2.0 Агентства национальной безопасности США, готовящий к постквантовой эпохе, также задаёт AES-256 в качестве симметричного шифра.</p></article>
+<article><span class="crypto-step">03 · Режим пароля</span><h3>Argon2id + AES-256</h3><p class="crypto-spec">RFC 9106</p><p>Режим пароля не использует открытые ключи, поэтому его устройство остаётся прежним. Его надёжность зависит от длины и случайности пароля.</p></article>
+<article><span class="crypto-step">04 · Совместимость с прежними файлами</span><h3>Прежние файлы .sec открываются как раньше</h3><p class="crypto-spec">Формат .sec v1 сохранён</p><p>Формат файла не изменён — добавлен только новый способ защиты ключа. Все будущие приложения SecureBox сохранят возможность открывать прежние файлы.</p></article>
+</div>
+<h3 class="crypto-group">Статус по платформам (на декабрь 2026 г.)</h3>
+<table class="pq-status"><thead><tr><th scope="col">Платформа</th><th scope="col">Постквантовый режим открытого ключа получателя</th></tr></thead><tbody>
+<tr><th scope="row">Web</th><td>Разработано · идёт дополнительная проверка (ещё нет в публичном инструменте)</td></tr>
+<tr><th scope="row">Windows</th><td>В разработке</td></tr>
+<tr><th scope="row">macOS</th><td>Запланировано</td></tr>
+<tr><th scope="row">Android</th><td>Запланировано</td></tr>
+<tr><th scope="row">iOS</th><td>Запланировано</td></tr>
+<tr><th scope="row">iPadOS</th><td>Запланировано</td></tr>
+</tbody></table>
+<p class="incident-evidence-note"><strong>Как читать статус:</strong> «В разработке» и «Запланировано» означают, что пользоваться этим пока нельзя. В публичный бесплатный веб-инструмент функция будет добавлена после проверки в Firefox и Safari. Все платформы разрабатываются на одном криптографическом ядре и одном формате файла. Постквантовые алгоритмы не устраняют рисков слабого пароля, безопасности устройства или способа передачи файла.</p>
+<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer" class="incident-source">Официальный источник · NIST FIPS 203 (ML-KEM) <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="section-pad incident-next" id="adopters" aria-labelledby="adopters-title"><div class="container">
 <p class="section-kicker">WHO RELIES ON THE SAME STANDARDS</p><div class="section-intro"><div><h2 id="adopters-title">Те же алгоритмы<br/><span>используют такие организации.</span></h2></div>
 <p>Сведения ниже основаны на официальных документах каждой организации. Это значит, что они используют те же алгоритмы, а не то, что они используют SecureBox или поручаются за него.</p></div>

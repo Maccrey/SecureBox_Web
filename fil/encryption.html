@@ -20,6 +20,27 @@
 <article><span class="crypto-step">04 · Malalaking file at pagkakasunod-sunod</span><h3>STREAM chunk authentication</h3><p class="crypto-spec">Online Authenticated Encryption</p><p>Pinoproseso ang malalaking file nang tig-1 MiB na chunk, at natutukoy ang anumang pagbabago ng ayos, pagbura o pagputol ng dulo ng mga chunk. Ang orihinal na pangalan ng file at istruktura ng folder ay itinatago lamang sa loob ng naka-encrypt na bahagi.</p></article>
 </div>
 </div></section>
+<section class="section-pad incident-next" id="post-quantum" aria-labelledby="pq-title"><div class="container">
+<p class="section-kicker">POST-QUANTUM / RECIPIENT KEYS</p><div class="section-intro"><div><h2 id="pq-title">Para sa recipient public-key mode,<br/><span>gumagamit kami ng post-quantum hybrid key protection.</span></h2></div>
+<p>Inaasahang mababasag ang public-key cryptography na laganap ngayon (RSA at elliptic curves) kapag may sapat nang laking quantum computer. Para paghandaan ang panganib na ang ciphertext na nakuha ngayon ay ma-decrypt sa hinaharap, inilalapat namin ang NIST post-quantum standard sa mode na nagpoprotekta ng file key gamit ang public key.</p></div>
+<div class="crypto-layers">
+<article><span class="crypto-step">01 · Proteksyon ng key ng tatanggap</span><h3>X-Wing (ML-KEM-768 + X25519)</h3><p class="crypto-spec">NIST FIPS 203 · IETF draft (isinasagawa pa ang standardization)</p><p>Isang hybrid na sabay na gumagamit ng post-quantum standard na ML-KEM-768 at ng matagal nang sinusuring X25519. Dinisenyo ito para manatiling protektado ang file key basta't ligtas pa ang isa, kahit humina ang isa pa sa hinaharap, at ipinapatupad gamit ang mga sinuring open-source na library.</p></article>
+<article><span class="crypto-step">02 · Nilalaman ng file</span><h3>AES-256-GCM, walang pagbabago</h3><p class="crypto-spec">NIST FIPS 197 · SP 800-38D</p><p>Ang laman ng file ay ine-encrypt pa rin gamit ang parehong AES-256-GCM. Ang CNSA 2.0 ng NSA ng Estados Unidos, na naghahanda para sa post-quantum na panahon, ay nagtatakda rin ng AES-256 bilang symmetric cipher.</p></article>
+<article><span class="crypto-step">03 · Password mode</span><h3>Argon2id + AES-256</h3><p class="crypto-spec">RFC 9106</p><p>Hindi gumagamit ng public key ang password mode, kaya nananatili ang kasalukuyang istruktura nito. Nakadepende ang lakas nito sa haba at pagiging random ng password.</p></article>
+<article><span class="crypto-step">04 · Compatibility sa mga dating file</span><h3>Nabubuksan pa rin ang mga dating .sec file</h3><p class="crypto-spec">Pinananatili ang .sec v1 format</p><p>Hindi binago ang format ng file; nagdagdag lang ng bagong paraan ng proteksyon ng key. Lahat ng susunod na SecureBox app ay patuloy na makakapagbukas ng mga dating file.</p></article>
+</div>
+<h3 class="crypto-group">Status ayon sa platform (hanggang Disyembre 2026)</h3>
+<table class="pq-status"><thead><tr><th scope="col">Platform</th><th scope="col">Post-quantum recipient public-key mode</th></tr></thead><tbody>
+<tr><th scope="row">Web</th><td>Tapos na ang development · may karagdagang beripikasyon (wala pa sa pampublikong tool)</td></tr>
+<tr><th scope="row">Windows</th><td>Dine-develop pa</td></tr>
+<tr><th scope="row">macOS</th><td>Nakaplano</td></tr>
+<tr><th scope="row">Android</th><td>Nakaplano</td></tr>
+<tr><th scope="row">iOS</th><td>Nakaplano</td></tr>
+<tr><th scope="row">iPadOS</th><td>Nakaplano</td></tr>
+</tbody></table>
+<p class="incident-evidence-note"><strong>Paano basahin ang status:</strong> Ang “Dine-develop pa” at “Nakaplano” ay nangangahulugang hindi pa ito magagamit. Idaragdag ito sa pampublikong libreng web tool pagkatapos itong masuri sa Firefox at Safari. Lahat ng platform ay ginagawa sa iisang crypto core at iisang file format. Hindi inaalis ng mga post-quantum algorithm ang panganib mula sa mahinang password, seguridad ng device o paraan ng pagpapadala ng file.</p>
+<a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer" class="incident-source">Opisyal na sanggunian · NIST FIPS 203 (ML-KEM) <span aria-hidden="true">↗</span></a>
+</div></section>
 <section class="section-pad incident-next" id="adopters" aria-labelledby="adopters-title"><div class="container">
 <p class="section-kicker">WHO RELIES ON THE SAME STANDARDS</p><div class="section-intro"><div><h2 id="adopters-title">Ang parehong mga algorithm,<br/><span>ginagamit ng mga organisasyong ito.</span></h2></div>
 <p>Ang mga sumusunod ay batay sa opisyal na dokumentasyon ng bawat organisasyon. Ibig sabihin nito ay gumagamit sila ng parehong mga algorithm, hindi na gumagamit o nag-eendorso sila ng SecureBox.</p></div>
