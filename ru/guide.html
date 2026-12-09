@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#071721"/>
+<meta name="description" content="Как пользоваться SecureBox — в коротких анимациях: шифрование по паролю, шифрование открытым ключом получателя (постквантовое) и расшифровка полученного файла .sec, шаг за шагом."/>
+<meta name="robots" content="index, follow"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"/>
+<title>Как пользоваться — анимация | SecureBox</title>
+<link href="../favicon.ico?v=20261029-audit1" rel="icon" type="image/x-icon"/><link href="../favicon.svg?v=20261029-audit1" rel="icon" type="image/svg+xml" sizes="any"/>
+<link href="../styles.css?v=20261030-logo5" rel="stylesheet"/><script defer src="../script.js?v=20261030-logo5"></script>
+<!--hreflang--><link rel="alternate" hreflang="ko" href="https://www.securebox.com/guide.html"/><link rel="alternate" hreflang="en" href="https://www.securebox.com/en/guide.html"/><link rel="alternate" hreflang="ja" href="https://www.securebox.com/ja/guide.html"/><link rel="alternate" hreflang="zh-CN" href="https://www.securebox.com/zh-CN/guide.html"/><link rel="alternate" hreflang="zh-TW" href="https://www.securebox.com/zh-TW/guide.html"/><link rel="alternate" hreflang="fil" href="https://www.securebox.com/fil/guide.html"/><link rel="alternate" hreflang="th" href="https://www.securebox.com/th/guide.html"/><link rel="alternate" hreflang="ru" href="https://www.securebox.com/ru/guide.html"/><link rel="alternate" hreflang="x-default" href="https://www.securebox.com/guide.html"/><script src="../lang.js" data-alt='{"ko":"../guide.html","en":"../en/guide.html","ja":"../ja/guide.html","zh-CN":"../zh-CN/guide.html","zh-TW":"../zh-TW/guide.html","fil":"../fil/guide.html","th":"../th/guide.html","ru":"../ru/guide.html"}'></script><!--/hreflang--></head><body>
+<a class="skip-link" href="#main">Перейти к основному содержимому</a><div class="page-shell">
+<header class="site-header" id="top"><div class="nav-wrap container">
+<a aria-label="Главная SecureBox" class="brand brand-header" href="./index.html"><span aria-hidden="true" class="brand-mark brand-animated brand-final-lock"><span class="brand-glow"></span><svg class="brand-logo-svg" fill="none" viewBox="0 0 40 40"><path class="brand-shield" d="M20 3L34 9V19C34 27.7 28.3 33 20 37C11.7 33 6 27.7 6 19V9L20 3Z" stroke="currentColor" stroke-width="2.8"></path><rect class="brand-lock-body" height="8.5" rx="2" stroke="currentColor" stroke-width="2" width="9" x="15.5" y="18"></rect><path class="brand-open-shackle" d="M17.5 18V15.9C17.5 13.9 18.7 12.7 20.5 12.7C21.7 12.7 22.7 13.2 23.4 14.1" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path class="brand-closed-shackle" d="M17.5 18V15.8A2.5 2.5 0 0 1 22.5 15.8V18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><g class="brand-square-lock-glyph"><rect height="14" rx="3" fill="currentColor" width="18" x="11" y="19"></rect><path d="M14 19V14.5A6 6 0 0 1 26 14.5V19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path><circle cx="20" cy="25" fill="var(--mint)" r="1.5"></circle></g><g class="brand-final-lock-glyph"><rect height="17" rx="4" stroke="currentColor" stroke-width="3.2" width="22" x="9" y="18"></rect><path d="M13 18V13.5A7 7 0 0 1 27 13.5V18" stroke="currentColor" stroke-linecap="round" stroke-width="3.2"></path><circle cx="20" cy="25.5" fill="currentColor" r="1.8"></circle><path d="M20 27.2V30" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"></path></g></svg></span><span aria-hidden="true" class="brand-text-stage brand-morph"><span class="brand-kept">Sec</span><span class="brand-removed">ure</span><span class="brand-box">Box</span><span class="brand-original-dot">.</span><span class="brand-extension">.sec</span></span><span class="sr-only">SecureBox</span></a>
+<!--lang-switch--><details class="lang-switch"><summary aria-label="Язык: Русский"><span aria-hidden="true">🌐</span> Русский</summary><ul><li><a href="../guide.html" hreflang="ko" lang="ko">한국어</a></li><li><a href="../en/guide.html" hreflang="en" lang="en">English</a></li><li><a href="../ja/guide.html" hreflang="ja" lang="ja">日本語</a></li><li><a href="../zh-CN/guide.html" hreflang="zh-CN" lang="zh-CN">简体中文</a></li><li><a href="../zh-TW/guide.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a></li><li><a href="../fil/guide.html" hreflang="fil" lang="fil">Filipino</a></li><li><a href="../th/guide.html" hreflang="th" lang="th">ไทย</a></li><li><a href="../ru/guide.html" hreflang="ru" lang="ru" aria-current="true">Русский</a></li></ul></details><!--/lang-switch--><button aria-controls="nav-links" aria-expanded="false" aria-label="Открыть меню" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
+<nav aria-label="Главное меню" class="nav-links" id="nav-links"><a href="./index.html">О продукте</a><a href="./incidents.html">Реальные инциденты</a><a href="./features.html">Возможности</a><a href="./stories.html">Примеры использования</a><a href="./pricing.html">Тарифы</a><a href="./security.html">Безопасность</a><a aria-current="page" href="./guide.html">Как пользоваться</a><a href="./open-sec.html">Открыть файл SEC</a><a class="nav-cta" href="./app/">Зашифровать бесплатно <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main">
+<section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
+<h1>Наглядно в анимации:<br/><span>как пользоваться SecureBox.</span></h1>
+<p>Показываем два способа защитить файл и как открыть полученный файл — в том же порядке, что и на экранах. Все шаги выполняются в бесплатном веб-инструменте без регистрации, а файлы и пароли не покидают браузер.</p>
+<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">Шифрование по паролю <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">Шифрование открытым ключом получателя <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">Расшифровка полученного файла <span aria-hidden="true">↓</span></a></div>
+<p class="detail-limit">Экраны в анимации — упрощённые примеры для наглядности и могут немного отличаться от настоящих.</p>
+</div></section>
+
+<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<p class="section-kicker">01 / PASSWORD</p>
+<div class="section-intro"><div><h2 id="guide-password-title">Шифрование по паролю</h2></div><p>Самый простой способ. Получатель откроет файл в бесплатном веб-инструменте без регистрации — достаточно знать пароль.</p></div>
+<div class="howto" data-howto>
+<div class="howto-stage" aria-hidden="true">
+<div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<div class="mock-tabs"><span class="is-on">Шифрование</span><span>Расшифровка</span><span>Создать ключ [постквантовый]</span></div>
+<p class="mock-title">Выберите файлы для отправки</p>
+<div class="mock-drop anim-glow d3"><span class="mock-muted">Перетащите файлы сюда или воспользуйтесь кнопками ниже.</span><span class="mock-file anim-drop d1"><span class="mock-ext">PDF</span> договор.pdf</span></div>
+<p class="mock-count anim-fade d3">Элементов: 1 · всего 2.4 MB</p>
+</div></div></div>
+<div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<div class="mock-done-row"><span class="mock-check"></span> Выберите файлы для отправки <span class="mock-file is-small"><span class="mock-ext">PDF</span> договор.pdf</span></div>
+<p class="mock-title">Выберите способ защиты</p>
+<div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span> По паролю</div>
+<div class="mock-radio"><span class="mock-dot"></span> Открытый ключ получателя (постквантовый)</div>
+<p class="mock-hint anim-fade d3">Сообщите пароль получателю отдельно — по телефону или SMS.</p>
+</div></div></div>
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<p class="mock-title">Задайте пароль</p>
+<p class="mock-label">Пароль</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
+<p class="mock-label">Подтвердите пароль</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div>
+<p class="mock-hint anim-fade d5">Рекомендуем длинную случайную парольную фразу.</p>
+</div></div></div>
+<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<span class="mock-btn anim-tap d1">Зашифровать</span>
+<div class="mock-progress"><span class="anim-fill d1"></span></div>
+<p class="mock-muted anim-fade d1">Шифрование внутри этого браузера</p>
+<p class="mock-success anim-pop d4">Шифрование завершено.</p>
+<div class="mock-zip anim-pop d5"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> договор.zip</span><span class="mock-zip-items"><span class="mock-file is-small is-sec"><span class="mock-ext">SEC</span> договор.sec</span><span class="mock-file is-small"><span class="mock-ext">MD</span> инструкция-по-расшифровке.md</span></span></div>
+</div></div></div>
+<div class="howto-frame" data-frame="5"><div class="mock-people">
+<div class="mock-person"><span class="mock-avatar"></span><strong>Отправитель</strong></div>
+<div class="mock-lanes">
+<div class="mock-lane"><span class="mock-lane-label">Почта · мессенджер</span><span class="mock-travel anim-travel d1"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> договор.zip</span></span></div>
+<div class="mock-lane is-alt"><span class="mock-lane-label">Телефон · SMS</span><span class="mock-travel anim-travel d4"><span class="mock-bubble">Пароль</span></span></div>
+</div>
+<div class="mock-person is-other"><span class="mock-avatar"></span><strong>Получатель</strong></div>
+</div><p class="mock-caution anim-fade d6">Не отправляйте файл и пароль в одном письме.</p></div>
+</div>
+<div class="howto-side">
+<ol class="howto-steps">
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>На вкладке «Зашифровать» бесплатного веб-инструмента перетащите или выберите файлы для отправки.</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>В способе защиты выберите «По паролю».</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Введите пароль дважды. Рекомендуем длинную случайную парольную фразу.</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Нажмите «Зашифровать»: файл защищается внутри браузера, и вы скачиваете .zip с файлом .sec и инструкцией по расшифровке.</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>Отправьте .zip по почте или в мессенджере, а пароль сообщите отдельно, другим путём — например, по телефону или SMS.</span></button></li>
+</ol>
+<div class="howto-timer" aria-hidden="true"><span></span></div>
+<div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> Назад</button><button type="button" data-howto-toggle><span class="howto-label-pause">Пауза</span><span class="howto-label-play">Смотреть</span></button><button type="button" data-howto-next>Далее <span aria-hidden="true">→</span></button></div>
+<a class="btn btn-primary howto-cta" href="./app/#/encrypt">Попробовать шифрование по паролю <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</div></section>
+
+<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
+<div class="section-intro"><div><h2 id="guide-recipient-title">Шифрование открытым ключом получателя (постквантовое)</h2></div><p>Пароль передавать не нужно. Когда получатель создаст ключ и пришлёт вам открытый ключ, файл будет защищён так, что открыть его сможет только владелец этого ключа. Для защиты ключа используется гибрид ML-KEM-768 и X25519.</p></div>
+<div class="howto" data-howto>
+<div class="howto-stage" aria-hidden="true">
+<div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<span class="mock-who is-other">Экран получателя</span>
+<div class="mock-tabs"><span>Шифрование</span><span>Расшифровка</span><span class="is-on">Создать ключ [постквантовый]</span></div>
+<p class="mock-label">Пароль файла ключа</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
+<p class="mock-label">Подтвердите пароль файла ключа</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
+<span class="mock-btn anim-tap d5">Создать новый ключ</span>
+</div></div></div>
+<div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<span class="mock-who is-other">Экран получателя</span>
+<p class="mock-success anim-pop d1">Ключ создан.</p>
+<div class="mock-split">
+<div class="mock-card"><p class="mock-label">Закрытый ключ</p><span class="mock-file is-key anim-pop d2"><span class="mock-ext">KEY</span> мой-ключ.seckey</span><span class="mock-vault anim-fade d4">Хранится у меня · не отправляется</span></div>
+<div class="mock-card"><p class="mock-label">Открытый ключ</p><span class="mock-key anim-pop d3">SBPK1-7QX4…M2A</span><span class="mock-chip anim-fade d5">Открытые данные, можно отправлять</span></div>
+</div>
+<p class="mock-caution anim-fade d6">Если потерять файл ключа или его пароль, восстановить их не сможет никто.</p>
+</div></div></div>
+<div class="howto-frame" data-frame="3"><div class="mock-people">
+<div class="mock-person is-other"><span class="mock-avatar"></span><strong>Получатель</strong><span class="mock-file is-small is-key"><span class="mock-ext">KEY</span> мой-ключ.seckey</span></div>
+<div class="mock-lanes">
+<div class="mock-lane"><span class="mock-lane-label">Почта · мессенджер</span><span class="mock-travel anim-travel d1"><span class="mock-key">SBPK1-7QX4…</span></span></div>
+</div>
+<div class="mock-person"><span class="mock-avatar"></span><strong>Отправитель</strong></div>
+</div><p class="mock-caution anim-fade d5">Отправляйте только открытый ключ (или файл открытого ключа .secpub).</p></div>
+<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<span class="mock-who">Экран отправителя</span>
+<div class="mock-tabs"><span class="is-on">Шифрование</span><span>Расшифровка</span><span>Создать ключ [постквантовый]</span></div>
+<div class="mock-done-row"><span class="mock-check"></span> Выберите файлы для отправки <span class="mock-file is-small"><span class="mock-ext">PDF</span> договор.pdf</span></div>
+<div class="mock-radio"><span class="mock-dot"></span> По паролю</div>
+<div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span> Открытый ключ получателя (постквантовый)</div>
+<p class="mock-label">Добавьте открытый ключ получателя</p><div class="mock-field is-text"><span class="mock-paste anim-type d3">SBPK1-7QX4…M2A</span></div>
+</div></div></div>
+<div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<span class="mock-who">Экран отправителя</span>
+<span class="mock-btn anim-tap d1">Зашифровать</span>
+<div class="mock-progress"><span class="anim-fill d1"></span></div>
+<p class="mock-success anim-pop d4">Зашифровано так, что открыть могут только получатели с этими ключами.</p>
+<div class="mock-zip anim-pop d5"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> договор.zip</span><span class="mock-chip">Пароль передавать не нужно</span></div>
+</div></div></div>
+</div>
+<div class="howto-side">
+<ol class="howto-steps">
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Получатель: на вкладке «Создать ключ [постквантовый]» задайте пароль файла ключа и нажмите «Создать новый ключ».</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Получатель: скачайте файл ключа (.seckey) и надёжно храните его. Никому не отправляйте файл ключа.</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Получатель: передайте отправителю открытый ключ, начинающийся с SBPK1- (или файл открытого ключа .secpub).</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Отправитель: на вкладке «Зашифровать» выберите файлы, отметьте «Открытый ключ получателя (постквантовый)» и вставьте или загрузите открытый ключ.</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>Отправитель: отправьте .zip, созданный кнопкой «Зашифровать». Сообщать пароль отдельно не нужно.</span></button></li>
+</ol>
+<div class="howto-timer" aria-hidden="true"><span></span></div>
+<div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> Назад</button><button type="button" data-howto-toggle><span class="howto-label-pause">Пауза</span><span class="howto-label-play">Смотреть</span></button><button type="button" data-howto-next>Далее <span aria-hidden="true">→</span></button></div>
+<div class="howto-cta-row"><a class="btn btn-primary howto-cta" href="./app/#/keys">Получатель: создать ключ <span aria-hidden="true">↗</span></a><a class="btn btn-secondary howto-cta" href="./app/#/encrypt">Отправитель: зашифровать <span aria-hidden="true">↗</span></a></div>
+</div>
+</div>
+</div></section>
+
+<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<p class="section-kicker">03 / OPEN RECEIVED FILE</p>
+<div class="section-intro"><div><h2 id="guide-decrypt-title">Расшифровка полученного файла</h2></div><p>Получатель открывает файлы в бесплатном веб-инструменте без установки и регистрации. Для файлов по паролю и по открытому ключу используется одна и та же вкладка «Расшифровать».</p></div>
+<div class="howto" data-howto>
+<div class="howto-stage" aria-hidden="true">
+<div class="howto-frame" data-frame="1"><div class="mock-unzip">
+<span class="mock-file is-zip is-big anim-pop d1"><span class="mock-ext">ZIP</span> договор.zip</span>
+<span class="mock-out"><span class="mock-file is-sec anim-out d3"><span class="mock-ext">SEC</span> договор.sec</span><span class="mock-file anim-out d4"><span class="mock-ext">MD</span> инструкция-по-расшифровке.md</span></span>
+<p class="mock-muted anim-fade d5">Сначала откройте инструкцию и следуйте ей по шагам.</p>
+</div></div>
+<div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<div class="mock-tabs"><span>Шифрование</span><span class="is-on">Расшифровка</span><span>Создать ключ [постквантовый]</span></div>
+<p class="mock-title">Выбрать файл .sec</p>
+<div class="mock-drop anim-glow d3"><span class="mock-muted">Перетащите файлы сюда или воспользуйтесь кнопками ниже.</span><span class="mock-file is-sec anim-drop d1"><span class="mock-ext">SEC</span> договор.sec</span></div>
+</div></div></div>
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<div class="mock-split">
+<div class="mock-card"><span class="mock-chip">Файл с паролем</span><p class="mock-label">Пароль</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div></div>
+<div class="mock-card"><span class="mock-chip is-pq">Файл по открытому ключу (постквантовый)</span><p class="mock-label">Выбрать файл ключа (.seckey)</p><span class="mock-file is-small is-key anim-drop d2"><span class="mock-ext">KEY</span> мой-ключ.seckey</span><p class="mock-label">Пароль файла ключа</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div></div>
+</div>
+<p class="mock-hint anim-fade d6">Когда вы выберете файл .sec, экран подскажет, какого он типа.</p>
+</div></div></div>
+<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<span class="mock-btn anim-tap d1">Расшифровать</span>
+<div class="mock-progress"><span class="anim-fill d1"></span></div>
+<div class="mock-verify"><span class="mock-check anim-pop d3"></span> Проверка, что файл не изменён</div>
+<div class="mock-verify"><span class="mock-check anim-pop d5"></span> Содержимое — только после проверки</div>
+</div></div></div>
+<div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Бесплатный веб-инструмент SecureBox</span></div><div class="mock-body">
+<p class="mock-success anim-pop d1">Восстановлен 1 проверенный файл.</p>
+<span class="mock-file is-big anim-drop d2"><span class="mock-ext">PDF</span> договор.pdf</span>
+<span class="mock-btn is-light anim-tap d4">Скачать</span>
+<p class="mock-chip anim-fade d5">Отправлено на сервер файлов и паролей: 0</p>
+</div></div></div>
+</div>
+<div class="howto-side">
+<ol class="howto-steps">
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Распакуйте полученный .zip — внутри файл .sec и инструкция по расшифровке.</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>На вкладке «Расшифровать» бесплатного веб-инструмента выберите файл .sec.</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Для файла по паролю введите пароль. Для файла по открытому ключу добавьте свой файл ключа (.seckey) и пароль файла ключа.</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Нажмите «Расшифровать»: сначала проверяется, что файл не изменён. Если проверка не пройдена, содержимое не показывается.</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>После проверки скачайте исходный файл.</span></button></li>
+</ol>
+<div class="howto-timer" aria-hidden="true"><span></span></div>
+<div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> Назад</button><button type="button" data-howto-toggle><span class="howto-label-pause">Пауза</span><span class="howto-label-play">Смотреть</span></button><button type="button" data-howto-next>Далее <span aria-hidden="true">→</span></button></div>
+<a class="btn btn-primary howto-cta" href="./app/#/decrypt">Расшифровка полученного файла <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<p class="detail-limit">Управляемые файлы, которые отправитель зашифровал после входа в аккаунт, получатель тоже сможет открыть только после входа. Если потерять пароль или файл ключа, восстановить файл не сможет никто.</p>
+</div></section>
+</main><footer class="footer"><div class="container footer-grid">
+<div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>С момента, когда вы делитесь важным файлом.</p></div>
+<div class="footer-links"><a href="./app/">Бесплатное веб-шифрование</a><a href="./features.html">Возможности</a><a href="./stories.html">Примеры использования</a><a href="./pricing.html">Тарифы</a><a href="./open-sec.html">Открыть файл SEC</a><a href="./guide.html">Как пользоваться</a><a href="./incidents.html">Реальные инциденты</a></div>
+<div class="footer-note"><p>SecureBox — продукт в разработке. Бесплатный веб-инструмент шифрования и расшифровки для частных лиц доступен уже сейчас; устанавливаемые приложения, оплата и платные функции управления запланированы.</p><p>© 2026 SecureBox · рабочее название продукта</p></div>
+</div></footer></div></body></html>

@@ -1,0 +1,111 @@
+"""사용 방법 애니메이션 페이지(guide.html) 계약.
+
+비밀번호 방식 암호화, 받는 사람 공개키(양자내성) 암호화, 복호화를 단계별 애니메이션으로 보여 주고
+8개 언어로 생성된다. 애니메이션 문구는 HTML 텍스트로 두어 번역 빌드가 처리하게 한다(스크립트에 문구 없음).
+"""
+from pathlib import Path
+import re
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_i18n  # noqa: E402
+
+LANGS = ["en", "ja", "zh-CN", "zh-TW", "fil", "th", "ru"]
+GUIDES = ("guide-password", "guide-recipient", "guide-decrypt")
+NAV_PAGES = ("index.html", "incidents.html", "features.html", "stories.html", "pricing.html",
+             "security.html", "encryption.html", "open-sec.html", "guide.html")
+BANNED = ("군사급", "해킹 불가능", "완벽한 보안", "절대 뚫리지", "100% 안전")
+
+
+def read(p):
+    return (ROOT / p).read_text(encoding="utf-8")
+
+
+def section(html, sid):
+    m = re.search(r'<section[^>]*id="%s"[\s\S]*?</section>' % sid, html)
+    return m.group(0) if m else None
+
+
+class GuidePage(unittest.TestCase):
+    def setUp(self):
+        self.html = read("guide.html")
+
+    def test_part_of_multilingual_build(self):
+        self.assertIn("guide.html", build_i18n.PAGES)
+        for code in LANGS:
+            page = read(f"{code}/guide.html")
+            for sid in GUIDES:
+                self.assertIsNotNone(section(page, sid), f"{code}:{sid}")
+
+    def test_three_animated_guides_have_matching_frames_and_steps(self):
+        for sid in GUIDES:
+            with self.subTest(guide=sid):
+                body = section(self.html, sid)
+                self.assertIsNotNone(body, sid)
+                self.assertIn("data-howto", body)
+                frames = re.findall(r'class="howto-frame[^"]*" data-frame="(\d+)"', body)
+                steps = re.findall(r'data-howto-go="(\d+)"', body)
+                self.assertGreaterEqual(len(frames), 4)
+                self.assertEqual(frames, [str(i) for i in range(1, len(frames) + 1)])
+                self.assertEqual(steps, frames)
+                for ctl in ("data-howto-prev", "data-howto-toggle", "data-howto-next"):
+                    self.assertIn(ctl, body)
+
+    def test_describes_real_flows(self):
+        pw = section(self.html, "guide-password")
+        for term in ("비밀번호 방식", "암호화하기", ".zip", "전화·문자"):
+            self.assertIn(term, pw)
+        rc = section(self.html, "guide-recipient")
+        for term in ("키 만들기[양자내성]", "새 키 만들기", ".seckey", "SBPK1-", "받는 사람 공개키(양자내성)", "비밀번호를 따로 알려 줄 필요가 없습니다"):
+            self.assertIn(term, rc)
+        dc = section(self.html, "guide-decrypt")
+        for term in ("복호화하기", ".sec 파일", "키 파일 비밀번호", "바뀌지 않았는지"):
+            self.assertIn(term, dc)
+
+    def test_links_to_real_tool_tabs(self):
+        for href in ("./app/#/encrypt", "./app/#/decrypt", "./app/#/keys"):
+            self.assertIn(f'href="{href}"', self.html)
+
+    def test_strict_csp_without_inline_code_or_external_assets(self):
+        self.assertIn("connect-src 'none'", self.html)
+        self.assertIn("script-src 'self'", self.html)
+        self.assertNotRegex(self.html, r'\sstyle="')
+        self.assertIsNone(re.search(r"<style\b", self.html))
+        for tag in re.findall(r"<script\b[^>]*>", self.html):
+            self.assertIn("src=", tag)
+        self.assertIsNone(re.search(r'src="https?://', self.html))
+        self.assertIsNone(re.search(r'<link[^>]+rel="stylesheet"[^>]*href="https?://', self.html))
+
+    def test_no_exaggerated_copy(self):
+        for word in BANNED:
+            self.assertNotIn(word, self.html)
+
+    def test_script_drives_animation_without_hardcoded_copy(self):
+        js = read("script.js")
+        self.assertIn("[data-howto]", js)
+        self.assertIn("prefers-reduced-motion", js)
+        block = js[js.index("howto-guide:start"):js.index("howto-guide:end")]
+        self.assertIsNone(re.search(r"[가-힣]", block), "애니메이션 문구는 HTML에 둡니다")
+
+
+class GuideNavigation(unittest.TestCase):
+    def test_every_page_menu_links_guide_before_open_sec(self):
+        for page in NAV_PAGES:
+            with self.subTest(page=page):
+                nav = re.search(r'<nav aria-label="주 메뉴" class="nav-links" id="nav-links">([\s\S]*?)</nav>', read(page)).group(1)
+                self.assertIn('href="./guide.html"', nav)
+                self.assertLess(nav.index("사용 방법"), nav.index("SEC 파일 열기"))
+        self.assertIn('aria-current="page" href="./guide.html"', read("guide.html"))
+
+    def test_free_tool_menu_links_guide(self):
+        self.assertIn('href="../guide.html"', read("app/index.html"))
+
+    def test_entry_points(self):
+        self.assertIn('href="./guide.html"', read("index.html"))
+        self.assertIn('href="./guide.html#guide-decrypt"', read("open-sec.html"))
+
+
+if __name__ == "__main__":
+    unittest.main()
