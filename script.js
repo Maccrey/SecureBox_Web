@@ -31,13 +31,13 @@
     });
   }
 
-  // 메뉴 항목이 한 줄에 들어가지 않는 언어·화면 폭에서는 햄버거 메뉴로 접는다.
+  // 메뉴 항목이 한 줄에 들어가지 않는 언어·화면 폭에서는 햄버거로 접지 않고 헤더 둘째 줄로 내린다.
   const header = document.querySelector('.site-header');
   const navWrap = header && header.querySelector('.nav-wrap');
   if (header && navWrap && nav && menuButton) {
     const fitNav = () => {
-      header.classList.remove('nav-compact');
-      if (window.innerWidth > 850 && navWrap.scrollWidth > navWrap.clientWidth + 1) header.classList.add('nav-compact');
+      header.classList.remove('nav-two-row');
+      if (window.innerWidth > 850 && navWrap.scrollWidth > navWrap.clientWidth + 1) header.classList.add('nav-two-row');
     };
     fitNav();
     window.addEventListener('resize', fitNav);
@@ -133,19 +133,27 @@
   });
 
   // howto-guide:start (animated usage guide; all visible copy lives in the HTML so the i18n build translates it)
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Steps change only with prev/next or the step list; motion runs only after the play button is pressed.
   document.querySelectorAll('[data-howto]').forEach((root) => {
     const frames = Array.from(root.querySelectorAll('.howto-frame'));
     const steps = Array.from(root.querySelectorAll('[data-howto-go]'));
     const bar = root.querySelector('.howto-timer span');
     const toggle = root.querySelector('[data-howto-toggle]');
+    const prev = root.querySelector('[data-howto-prev]');
+    const next = root.querySelector('[data-howto-next]');
     if (!frames.length) return;
     const STEP_MS = 4600;
+    const last = frames.length - 1;
     let index = 0;
-    let playing = !reduceMotion;
+    let playing = false;
     let visible = !('IntersectionObserver' in window);
     let timer = 0;
 
+    const setPlaying = (value) => {
+      playing = value;
+      root.dataset.playing = String(playing);
+      root.classList.toggle('is-still', !playing);
+    };
     const schedule = () => {
       window.clearTimeout(timer);
       if (bar) {
@@ -153,13 +161,15 @@
         void bar.offsetWidth;
         bar.style.animationDuration = STEP_MS + 'ms';
       }
-      if (playing && visible) {
-        if (bar) bar.classList.add('is-running');
-        timer = window.setTimeout(() => show(index + 1), STEP_MS);
-      }
+      if (!playing || !visible) return;
+      if (bar) bar.classList.add('is-running');
+      timer = window.setTimeout(() => {
+        if (index < last) show(index + 1);
+        else setPlaying(false);
+      }, STEP_MS);
     };
-    const show = (next) => {
-      index = (next + frames.length) % frames.length;
+    const show = (target) => {
+      index = Math.max(0, Math.min(last, target));
       frames.forEach((frame, i) => {
         frame.classList.remove('is-active');
         if (i === index) {
@@ -171,25 +181,25 @@
         if (i === index) step.setAttribute('aria-current', 'step');
         else step.removeAttribute('aria-current');
       });
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === last;
       schedule();
-    };
-    const setPlaying = (value) => {
-      playing = value;
-      root.dataset.playing = String(playing);
     };
 
     root.classList.add('is-ready');
-    setPlaying(playing);
+    setPlaying(false);
     steps.forEach((step, i) => step.addEventListener('click', () => show(i)));
-    const prev = root.querySelector('[data-howto-prev]');
-    const next = root.querySelector('[data-howto-next]');
     if (prev) prev.addEventListener('click', () => show(index - 1));
     if (next) next.addEventListener('click', () => show(index + 1));
-    if (toggle) toggle.addEventListener('click', () => { setPlaying(!playing); show(index); });
+    if (toggle) toggle.addEventListener('click', () => {
+      if (playing) { setPlaying(false); schedule(); return; }
+      setPlaying(true);
+      show(index);
+    });
     if (!visible) {
       new IntersectionObserver((entries) => {
         const now = entries.some((entry) => entry.isIntersecting);
-        if (now !== visible) { visible = now; if (visible) show(index); else schedule(); }
+        if (now !== visible) { visible = now; if (!visible && playing) setPlaying(false); schedule(); }
       }, { threshold: 0.35 }).observe(root);
     }
     show(0);

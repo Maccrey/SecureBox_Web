@@ -799,5 +799,8 @@
  "cebb51bb88": "Sa file na naka-password, ilagay ang password. Sa file na naka-public key, idagdag ang iyong key file (.seckey) at ang password ng key file.",
  "f4178228ad": "Pindutin ang ‘I-decrypt’ at susuriin muna kung hindi nabago ang file. Kapag pumalya ang pagsusuri, walang ipapakita.",
  "8d2bb52cb0": "Kapag pumasa ang pagsusuri, i-download ang orihinal na file.",
- "ade3891144": "Ang mga managed file na in-encrypt ng nagpapadala habang naka-sign in ay mabubuksan lang kung mag-sign in din ang tatanggap. Kapag nawala ang password o key file, walang makakabawi ng file."
+ "ade3891144": "Ang mga managed file na in-encrypt ng nagpapadala habang naka-sign in ay mabubuksan lang kung mag-sign in din ang tatanggap. Kapag nawala ang password o key file, walang makakabawi ng file.",
+ "734589629e": "Panoorin ang animated na gabay",
+ "2a565fd650": "Unang beses mo ba? Panoorin muna sa maikling animation ang mga hakbang sa pag-encrypt at pag-decrypt.",
+ "05f88e3392": "Tingnan kung paano gamitin"
 }

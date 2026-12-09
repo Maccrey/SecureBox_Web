@@ -495,5 +495,27 @@ h1 span { color:var(--mint); }
 @media(max-width:650px){.howto-stage{min-height:420px;padding:12px;border-radius:14px}.mock-body{padding:14px 14px 18px}.mock-tabs span{font-size:9.5px;padding:7px 3px}.mock-split{grid-template-columns:1fr}.mock-people{grid-template-columns:1fr;justify-items:center;gap:14px}.mock-lanes{width:100%;gap:34px;padding-bottom:30px}.mock-person{flex-direction:row}.mock-avatar{width:44px;height:44px}.mock-avatar:before{top:8px;width:15px;height:15px;margin-left:-7.5px}.mock-avatar:after{top:26px;width:28px;height:24px;margin-left:-14px}.howto-steps button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.howto-frame *,.howto-frame *:after{animation:none!important}.howto.is-ready .howto-frame{transition:none}}
 .nav-links a{white-space:nowrap}
-@media(max-width:1320px) and (min-width:851px){.nav-links{gap:18px}.nav-wrap{gap:16px}}
-.site-header.nav-compact .menu-toggle{display:block;margin-left:auto}.site-header.nav-compact .nav-links{display:none;position:absolute;top:83px;left:0;right:0;padding:24px 23px 28px;background:#0a2029;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(255,255,255,.1);box-shadow:0 15px 25px rgba(0,0,0,.2)}.site-header.nav-compact .nav-links.is-open{display:flex}.site-header.nav-compact .nav-links a{padding:13px 6px;font-size:14px}.site-header.nav-compact .nav-links .nav-cta{margin-top:10px;text-align:center}
+@media(min-width:851px){.nav-links{gap:16px}.nav-wrap{gap:16px}}
+/* 상단 메뉴는 햄버거로 접지 않는다: 한 줄에 안 들어가면 헤더 둘째 줄로 내린다(2026-12-09 사용자 요청) */
+.nav-links a.nav-guide{background:var(--mint);color:var(--navy);border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 0 0 3px rgba(187,246,212,.18)}
+.nav-links a.nav-guide:hover{color:var(--navy);background:#d4fbe4}
+.nav-links a.nav-guide[aria-current="page"]{color:var(--navy)}.nav-links a.nav-guide[aria-current="page"]:after{display:none}
+.site-header.nav-two-row{height:auto}
+.site-header.nav-two-row .nav-wrap{flex-wrap:wrap;row-gap:0;padding-top:16px}
+.site-header.nav-two-row .nav-links{order:10;width:100%;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding:12px 0 14px;border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:850px){
+ .site-header{height:auto}
+ .nav-wrap{flex-wrap:wrap;row-gap:0;padding-top:14px}
+ .menu-toggle{display:none!important}
+ .nav-links,.nav-links.is-open{display:flex;position:static;order:10;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:12px;padding:10px 0 14px;background:none;box-shadow:none;border-top:1px solid rgba(255,255,255,.08)}
+ .nav-links a{padding:6px 2px;font-size:13px}
+ .nav-links a.nav-guide{padding:7px 12px}
+ .nav-links .nav-cta{margin-top:0;padding:8px 12px}
+}
+.btn-guide{background:#ffd166;color:#2b1d00;border:0;font-weight:850;box-shadow:0 8px 24px rgba(255,209,102,.28)}
+.btn-guide:hover{background:#ffdc85}
+.tool-guide-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 auto 22px;max-width:820px;padding:14px 18px;border-radius:12px;background:#fff6dc;border:1px solid #ffd166;color:#4a3a10;font-size:14px;font-weight:650}
+.tool-guide-bar a{color:#2b1d00;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.howto.is-still .howto-frame *,.howto.is-still .howto-frame *:after{animation:none!important}
+.howto-controls button:disabled{opacity:.4;cursor:default}
+.howto-controls [data-howto-toggle]{background:var(--navy);color:#fff;border-color:var(--navy)}
