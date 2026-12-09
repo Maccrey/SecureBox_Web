@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 I18N = ROOT / "i18n"
-PAGES = ["index.html", "incidents.html", "features.html", "stories.html", "pricing.html", "security.html", "encryption.html", "open-sec.html"]
+PAGES = ["index.html", "incidents.html", "features.html", "stories.html", "pricing.html", "security.html", "encryption.html", "open-sec.html", "guide.html"]
 APP_PAGE = "app/index.html"
 SITE = "https://www.securebox.com"
 
