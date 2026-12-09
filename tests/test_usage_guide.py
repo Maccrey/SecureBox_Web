@@ -140,5 +140,28 @@ class GuideFollowUp(unittest.TestCase):
         self.assertIn(".howto.is-still", read("styles.css"))
 
 
+class GuidePicker(unittest.TestCase):
+    """2026-12-09 사용자 요청: 한 페이지에 다 보이지 않고 선택한 애니메이션만, 기본은 비밀번호 방식."""
+
+    def test_picker_lists_three_guides_with_password_default(self):
+        html = read("guide.html")
+        picker = re.search(r'<div class="guide-picker"[\s\S]*?</div>', html)
+        self.assertIsNotNone(picker)
+        tabs = re.findall(r'data-guide-tab="([\w-]+)"', picker.group(0))
+        self.assertEqual(tabs, list(GUIDES))
+        self.assertRegex(picker.group(0), r'aria-selected="true"[^>]*data-guide-tab="guide-password"')
+        for sid in GUIDES:
+            self.assertRegex(section(html, sid), r'data-guide-panel')
+        for code in LANGS:
+            self.assertIn('class="guide-picker"', read(f"{code}/guide.html"), code)
+
+    def test_script_shows_only_selected_guide(self):
+        js = read("script.js")
+        block = js[js.index("howto-guide:start"):js.index("howto-guide:end")]
+        self.assertIn("[data-guide-tab]", block)
+        self.assertIn("hidden", block)
+        self.assertIn("guide-password", block)
+
+
 if __name__ == "__main__":
     unittest.main()

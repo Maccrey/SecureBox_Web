@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>애니메이션으로 보는<br/><span>SecureBox 사용 방법.</span></h1>
 <p>파일을 잠그는 두 가지 방법과 받은 파일을 여는 방법을 화면 순서대로 보여 드립니다. 모든 단계는 무료 웹 도구에서 가입 없이 따라 할 수 있고, 파일과 비밀번호는 브라우저 밖으로 전송되지 않습니다.</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">비밀번호 방식 암호화 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">받는 사람 공개키 암호화 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">받은 파일 복호화 <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">애니메이션 속 화면은 이해를 돕기 위해 단순하게 그린 예시이며 실제 화면과 조금 다를 수 있습니다.</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">보고 싶은 사용 방법을 고르세요</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>비밀번호 방식 암호화</strong><span class="guide-picker-desc">가장 간단한 방법, 비밀번호는 따로 전달</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>받는 사람 공개키 암호화</strong><span class="guide-picker-desc">비밀번호 없이 키 주인만 열기(양자내성)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>받은 파일 복호화</strong><span class="guide-picker-desc">받은 .sec 파일을 여는 방법</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">비밀번호 방식으로 암호화하기</h2></div><p>가장 간단한 방법입니다. 받는 사람은 가입하지 않아도 비밀번호만 알면 무료 웹 도구에서 열 수 있습니다.</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">받는 사람 공개키(양자내성)로 암호화하기</h2></div><p>비밀번호를 따로 전달하지 않아도 됩니다. 받는 사람이 먼저 키를 만들어 공개키를 보내 주면, 그 키의 주인만 열 수 있게 잠급니다. 키 보호에는 ML-KEM-768과 X25519를 함께 쓰는 하이브리드 방식을 씁니다.</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">받은 파일 복호화하기</h2></div><p>받는 사람은 설치나 가입 없이 무료 웹 도구에서 엽니다. 비밀번호 방식과 공개키 방식 모두 같은 ‘복호화’ 탭을 씁니다.</p></div>
 <div class="howto" data-howto>

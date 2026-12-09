@@ -519,3 +519,16 @@ h1 span { color:var(--mint); }
 .howto.is-still .howto-frame *,.howto.is-still .howto-frame *:after{animation:none!important}
 .howto-controls button:disabled{opacity:.4;cursor:default}
 .howto-controls [data-howto-toggle]{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* 사용 방법: 선택한 애니메이션만 보여 준다(기본 비밀번호 방식) */
+.guide-picker-bar{background:#f3f7f4;padding:44px 0 8px;border-bottom:1px solid #e3ebe8}
+.guide-picker-bar .section-kicker{margin-bottom:16px}
+.guide-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.guide-picker [role="tab"]{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:#fff;border:2px solid #dce7e2;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.guide-picker [role="tab"]:hover{border-color:#9bcfb6}
+.guide-picker [aria-selected="true"]{border-color:#2e9270;background:#e9f8ef;box-shadow:0 8px 22px rgba(46,146,112,.18)}
+.guide-picker-num{font-size:12px;font-weight:900;color:#2e9270;letter-spacing:1px}
+.guide-picker strong{font-size:17px;letter-spacing:-.3px}
+.guide-picker-desc{font-size:13px;color:#63717a;line-height:1.5}
+[data-guide-panel][hidden]{display:none!important}
+.guide-picker-bar+.howto-section{padding-top:56px}
+@media(max-width:650px){.guide-picker{grid-template-columns:1fr;gap:8px}.guide-picker [role="tab"]{padding:12px 14px}.guide-picker strong{font-size:15px}}

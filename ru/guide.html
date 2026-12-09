@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>Наглядно в анимации:<br/><span>как пользоваться SecureBox.</span></h1>
 <p>Показываем два способа защитить файл и как открыть полученный файл — в том же порядке, что и на экранах. Все шаги выполняются в бесплатном веб-инструменте без регистрации, а файлы и пароли не покидают браузер.</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">Шифрование по паролю <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">Шифрование открытым ключом получателя <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">Расшифровка полученного файла <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">Экраны в анимации — упрощённые примеры для наглядности и могут немного отличаться от настоящих.</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">Выберите, что хотите посмотреть</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Шифрование по паролю</strong><span class="guide-picker-desc">Самый простой способ; пароль — отдельно</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Шифрование открытым ключом получателя</strong><span class="guide-picker-desc">Без пароля; открыть может только владелец ключа (постквантовое)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>Расшифровка полученного файла</strong><span class="guide-picker-desc">Как открыть полученный файл .sec</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">Шифрование по паролю</h2></div><p>Самый простой способ. Получатель откроет файл в бесплатном веб-инструменте без регистрации — достаточно знать пароль.</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">Шифрование открытым ключом получателя (постквантовое)</h2></div><p>Пароль передавать не нужно. Когда получатель создаст ключ и пришлёт вам открытый ключ, файл будет защищён так, что открыть его сможет только владелец этого ключа. Для защиты ключа используется гибрид ML-KEM-768 и X25519.</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">Расшифровка полученного файла</h2></div><p>Получатель открывает файлы в бесплатном веб-инструменте без установки и регистрации. Для файлов по паролю и по открытому ключу используется одна и та же вкладка «Расшифровать».</p></div>
 <div class="howto" data-howto>

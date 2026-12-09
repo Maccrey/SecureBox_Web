@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>动画演示<br/><span>SecureBox 使用方法。</span></h1>
 <p>按界面顺序演示锁定文件的两种方法，以及打开收到的文件的方法。所有步骤都可以在免费网页工具中无需注册完成，文件和密码不会离开浏览器。</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">密码方式加密 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">收件人公钥加密 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">解密收到的文件 <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">动画中的界面是为便于理解而简化的示例，可能与实际界面略有不同。</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">选择想看的使用方法</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>密码方式加密</strong><span class="guide-picker-desc">最简单的方法，密码另行告知</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>收件人公钥加密</strong><span class="guide-picker-desc">无需密码，只有密钥持有者能打开（抗量子）</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>解密收到的文件</strong><span class="guide-picker-desc">打开收到的 .sec 文件的方法</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">用密码方式加密</h2></div><p>这是最简单的方法。收件人无需注册，只要知道密码就能在免费网页工具中打开。</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">用收件人公钥（抗量子）加密</h2></div><p>无需另行传递密码。收件人先创建密钥并把公钥发给你后，文件会被锁定为只有该密钥的持有者才能打开。密钥保护采用 ML-KEM-768 与 X25519 结合的混合方式。</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">解密收到的文件</h2></div><p>收件人无需安装或注册，在免费网页工具中即可打开。密码方式和公钥方式都使用同一个“解密”标签页。</p></div>
 <div class="howto" data-howto>

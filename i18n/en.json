@@ -802,5 +802,9 @@
  "ade3891144": "Managed files that the sender encrypted while signed in can only be opened if the recipient signs in too. If you lose the password or key file, no one can recover the file.",
  "734589629e": "Watch the how-to animation",
  "2a565fd650": "First time here? Watch the encryption and decryption steps in a short animation first.",
- "05f88e3392": "See how to use"
+ "05f88e3392": "See how to use",
+ "56a0acdf01": "Choose the guide you want to see",
+ "b68803f0e3": "The simplest way; share the password separately",
+ "c086e8462a": "No password; only the key owner can open it (post-quantum)",
+ "5114a0deeb": "How to open a .sec file you received"
 }
