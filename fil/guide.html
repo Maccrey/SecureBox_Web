@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>Panoorin:<br/><span>paano gamitin ang SecureBox.</span></h1>
 <p>Ipinapakita namin ang dalawang paraan ng pag-lock ng file at kung paano buksan ang natanggap na file, ayon sa pagkakasunod ng mga screen. Magagawa ang bawat hakbang sa libreng web tool nang walang sign-up, at hindi lumalabas sa browser ang iyong mga file at password.</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">Pag-encrypt gamit ang password <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">Pag-encrypt gamit ang public key ng tatanggap <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">I-decrypt ang natanggap na file <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">Ang mga screen sa animation ay pinasimpleng halimbawa para mas madaling maunawaan at maaaring bahagyang naiiba sa aktwal na screen.</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">Piliin ang gabay na gusto mong makita</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Pag-encrypt gamit ang password</strong><span class="guide-picker-desc">Pinakasimpleng paraan; hiwalay na ibigay ang password</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Pag-encrypt gamit ang public key ng tatanggap</strong><span class="guide-picker-desc">Walang password; ang may-ari lang ng susi ang makakabukas (post-quantum)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>I-decrypt ang natanggap na file</strong><span class="guide-picker-desc">Paano buksan ang natanggap na .sec file</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">Mag-encrypt gamit ang password</h2></div><p>Ito ang pinakasimpleng paraan. Mabubuksan ito ng tatanggap sa libreng web tool nang walang sign-up basta alam niya ang password.</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">Mag-encrypt gamit ang public key ng tatanggap (post-quantum)</h2></div><p>Hindi na kailangang ipasa ang password. Kapag gumawa ang tatanggap ng susi at ipinadala sa iyo ang kanyang public key, ila-lock ang file para ang may-ari lang ng susing iyon ang makakabukas. Gumagamit ang proteksyon ng susi ng hybrid ng ML-KEM-768 at X25519.</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">I-decrypt ang natanggap na file</h2></div><p>Binubuksan ng tatanggap ang file sa libreng web tool nang walang install o sign-up. Iisang tab na ‘I-decrypt’ ang gamit ng file na password at public key.</p></div>
 <div class="howto" data-howto>

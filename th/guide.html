@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>ดูเป็นแอนิเมชัน<br/><span>วิธีใช้ SecureBox</span></h1>
 <p>เราแสดงวิธีล็อกไฟล์ 2 แบบ และวิธีเปิดไฟล์ที่ได้รับ ตามลำดับหน้าจอ ทุกขั้นตอนทำได้ในเครื่องมือเว็บฟรีโดยไม่ต้องสมัคร และไฟล์กับรหัสผ่านจะไม่ถูกส่งออกนอกเบราว์เซอร์</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">เข้ารหัสแบบรหัสผ่าน <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">ถอดรหัสไฟล์ที่ได้รับ <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">หน้าจอในแอนิเมชันเป็นตัวอย่างแบบย่อเพื่อให้เข้าใจง่าย และอาจต่างจากหน้าจอจริงเล็กน้อย</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">เลือกวิธีใช้ที่อยากดู</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>เข้ารหัสแบบรหัสผ่าน</strong><span class="guide-picker-desc">วิธีที่ง่ายที่สุด แจ้งรหัสผ่านแยก</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ</strong><span class="guide-picker-desc">ไม่ต้องใช้รหัสผ่าน เปิดได้เฉพาะเจ้าของกุญแจ (ต้านควอนตัม)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>ถอดรหัสไฟล์ที่ได้รับ</strong><span class="guide-picker-desc">วิธีเปิดไฟล์ .sec ที่ได้รับ</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">เข้ารหัสแบบรหัสผ่าน</h2></div><p>วิธีที่ง่ายที่สุด ผู้รับเปิดไฟล์ได้ในเครื่องมือเว็บฟรีโดยไม่ต้องสมัคร เพียงรู้รหัสผ่าน</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ (ต้านควอนตัม)</h2></div><p>ไม่ต้องส่งรหัสผ่านแยก เมื่อผู้รับสร้างกุญแจและส่งกุญแจสาธารณะมาให้ ไฟล์จะถูกล็อกให้เปิดได้เฉพาะเจ้าของกุญแจนั้น การป้องกันกุญแจใช้แบบไฮบริดที่รวม ML-KEM-768 กับ X25519</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">ถอดรหัสไฟล์ที่ได้รับ</h2></div><p>ผู้รับเปิดไฟล์ได้ในเครื่องมือเว็บฟรีโดยไม่ต้องติดตั้งหรือสมัคร ไฟล์แบบรหัสผ่านและแบบกุญแจสาธารณะใช้แท็บ ‘ถอดรหัส’ เดียวกัน</p></div>
 <div class="howto" data-howto>

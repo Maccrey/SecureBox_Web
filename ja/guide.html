@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>アニメーションで見る<br/><span>SecureBox の使い方。</span></h1>
 <p>ファイルをロックする 2 つの方法と、受け取ったファイルを開く方法を画面の順番どおりに紹介します。すべての手順は無料ウェブツールで登録なしに行え、ファイルとパスワードはブラウザの外に送信されません。</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">パスワード方式で暗号化 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">受信者の公開鍵で暗号化 <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">受け取ったファイルを復号 <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">アニメーション内の画面は理解を助けるための簡略化した例で、実際の画面とは少し異なる場合があります。</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">見たい使い方を選んでください</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>パスワード方式で暗号化</strong><span class="guide-picker-desc">いちばん簡単な方法、パスワードは別に伝える</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>受信者の公開鍵で暗号化</strong><span class="guide-picker-desc">パスワードなしで、キーの持ち主だけが開ける(耐量子)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>受け取ったファイルを復号</strong><span class="guide-picker-desc">受け取った .sec ファイルを開く方法</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">パスワード方式で暗号化する</h2></div><p>いちばん簡単な方法です。受信者は登録しなくても、パスワードさえ分かれば無料ウェブツールで開けます。</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">受信者の公開鍵(耐量子)で暗号化する</h2></div><p>パスワードを別に伝える必要はありません。受信者が先にキーを作って公開鍵を送れば、そのキーの持ち主だけが開けるようにロックします。キーの保護には ML-KEM-768 と X25519 を組み合わせたハイブリッド方式を使います。</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">受け取ったファイルを復号する</h2></div><p>受信者はインストールや登録なしに無料ウェブツールで開けます。パスワード方式も公開鍵方式も同じ「復号」タブを使います。</p></div>
 <div class="howto" data-howto>

@@ -19,11 +19,14 @@
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
 <h1>See it in motion:<br/><span>how to use SecureBox.</span></h1>
 <p>We show the two ways to lock a file and how to open a file you received, in the same order as the screens. Every step works in the free web tool without signing up, and your files and passwords never leave the browser.</p>
-<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">Password encryption <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-recipient">Recipient public-key encryption <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">Decrypt a received file <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">The screens in the animations are simplified examples to aid understanding and may differ slightly from the actual screens.</p>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-password" aria-labelledby="guide-password-title"><div class="container">
+<section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
+<p class="section-kicker" id="guide-picker-title">Choose the guide you want to see</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Password encryption</strong><span class="guide-picker-desc">The simplest way; share the password separately</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Recipient public-key encryption</strong><span class="guide-picker-desc">No password; only the key owner can open it (post-quantum)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>Decrypt a received file</strong><span class="guide-picker-desc">How to open a .sec file you received</span></a></div>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
 <div class="section-intro"><div><h2 id="guide-password-title">Encrypt with a password</h2></div><p>The simplest way. The recipient can open the file in the free web tool without signing up, as long as they know the password.</p></div>
 <div class="howto" data-howto>
@@ -78,7 +81,7 @@
 </div>
 </div></section>
 
-<section class="section-pad howto-section howto-tint" id="guide-recipient" aria-labelledby="guide-recipient-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
 <p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
 <div class="section-intro"><div><h2 id="guide-recipient-title">Encrypt with the recipient's public key (post-quantum)</h2></div><p>No password needs to be passed along. Once the recipient creates a key and sends you their public key, the file is locked so that only the owner of that key can open it. Key protection uses a hybrid of ML-KEM-768 and X25519.</p></div>
 <div class="howto" data-howto>
@@ -137,7 +140,7 @@
 </div>
 </div></section>
 
-<section class="section-pad section-white howto-section" id="guide-decrypt" aria-labelledby="guide-decrypt-title"><div class="container">
+<section class="section-pad section-white howto-section" id="guide-decrypt" role="tabpanel" data-guide-panel aria-labelledby="guide-decrypt-title"><div class="container">
 <p class="section-kicker">03 / OPEN RECEIVED FILE</p>
 <div class="section-intro"><div><h2 id="guide-decrypt-title">Decrypt a received file</h2></div><p>Recipients open files in the free web tool without installing anything or signing up. Both password-mode and public-key files use the same ‘Decrypt’ tab.</p></div>
 <div class="howto" data-howto>

@@ -133,6 +133,43 @@
   });
 
   // howto-guide:start (animated usage guide; all visible copy lives in the HTML so the i18n build translates it)
+  // Guide picker: show only the selected guide (password guide by default).
+  const guideTabs = Array.from(document.querySelectorAll('[data-guide-tab]'));
+  if (guideTabs.length) {
+    const panels = guideTabs.map((tab) => document.getElementById(tab.dataset.guideTab)).filter(Boolean);
+    const selectGuide = (id) => {
+      const target = panels.some((panel) => panel.id === id) ? id : 'guide-password';
+      guideTabs.forEach((tab) => {
+        const on = tab.dataset.guideTab === target;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel) => { panel.hidden = panel.id !== target; });
+      return target;
+    };
+    guideTabs.forEach((tab, i) => {
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        const id = selectGuide(tab.dataset.guideTab);
+        if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+      });
+      tab.addEventListener('keydown', (event) => {
+        const step = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        const nextTab = guideTabs[(i + step + guideTabs.length) % guideTabs.length];
+        nextTab.focus();
+        nextTab.click();
+      });
+    });
+    const initial = window.location.hash.slice(1);
+    selectGuide(initial);
+    if (panels.some((panel) => panel.id === initial)) {
+      const bar = document.querySelector('.guide-picker-bar');
+      if (bar) bar.scrollIntoView();
+    }
+    window.addEventListener('hashchange', () => selectGuide(window.location.hash.slice(1)));
+  }
   // Steps change only with prev/next or the step list; motion runs only after the play button is pressed.
   document.querySelectorAll('[data-howto]').forEach((root) => {
     const frames = Array.from(root.querySelectorAll('.howto-frame'));

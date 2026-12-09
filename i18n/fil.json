@@ -802,5 +802,9 @@
  "ade3891144": "Ang mga managed file na in-encrypt ng nagpapadala habang naka-sign in ay mabubuksan lang kung mag-sign in din ang tatanggap. Kapag nawala ang password o key file, walang makakabawi ng file.",
  "734589629e": "Panoorin ang animated na gabay",
  "2a565fd650": "Unang beses mo ba? Panoorin muna sa maikling animation ang mga hakbang sa pag-encrypt at pag-decrypt.",
- "05f88e3392": "Tingnan kung paano gamitin"
+ "05f88e3392": "Tingnan kung paano gamitin",
+ "56a0acdf01": "Piliin ang gabay na gusto mong makita",
+ "b68803f0e3": "Pinakasimpleng paraan; hiwalay na ibigay ang password",
+ "c086e8462a": "Walang password; ang may-ari lang ng susi ang makakabukas (post-quantum)",
+ "5114a0deeb": "Paano buksan ang natanggap na .sec file"
 }
