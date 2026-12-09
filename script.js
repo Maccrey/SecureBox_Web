@@ -31,6 +31,19 @@
     });
   }
 
+  // 메뉴 항목이 한 줄에 들어가지 않는 언어·화면 폭에서는 햄버거 메뉴로 접는다.
+  const header = document.querySelector('.site-header');
+  const navWrap = header && header.querySelector('.nav-wrap');
+  if (header && navWrap && nav && menuButton) {
+    const fitNav = () => {
+      header.classList.remove('nav-compact');
+      if (window.innerWidth > 850 && navWrap.scrollWidth > navWrap.clientWidth + 1) header.classList.add('nav-compact');
+    };
+    fitNav();
+    window.addEventListener('resize', fitNav);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+  }
+
   let billing = 'monthly';
   const monthButton = document.getElementById('monthly');
   const yearButton = document.getElementById('yearly');
