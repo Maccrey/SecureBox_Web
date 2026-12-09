@@ -799,5 +799,8 @@
  "cebb51bb88": "For a password-mode file, enter the password. For a public-key file, add your key file (.seckey) and the key file password.",
  "f4178228ad": "Press ‘Decrypt’ and it first checks that the file hasn't been changed. If the check fails, nothing is shown.",
  "8d2bb52cb0": "Once the check passes, download the original file.",
- "ade3891144": "Managed files that the sender encrypted while signed in can only be opened if the recipient signs in too. If you lose the password or key file, no one can recover the file."
+ "ade3891144": "Managed files that the sender encrypted while signed in can only be opened if the recipient signs in too. If you lose the password or key file, no one can recover the file.",
+ "734589629e": "Watch the how-to animation",
+ "2a565fd650": "First time here? Watch the encryption and decryption steps in a short animation first.",
+ "05f88e3392": "See how to use"
 }

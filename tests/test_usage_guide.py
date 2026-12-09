@@ -97,7 +97,7 @@ class GuideNavigation(unittest.TestCase):
                 nav = re.search(r'<nav aria-label="주 메뉴" class="nav-links" id="nav-links">([\s\S]*?)</nav>', read(page)).group(1)
                 self.assertIn('href="./guide.html"', nav)
                 self.assertLess(nav.index("사용 방법"), nav.index("SEC 파일 열기"))
-        self.assertIn('aria-current="page" href="./guide.html"', read("guide.html"))
+        self.assertRegex(read("guide.html"), r'aria-current="page"[^>]*href="\./guide\.html"')
 
     def test_free_tool_menu_links_guide(self):
         self.assertIn('href="../guide.html"', read("app/index.html"))
@@ -105,6 +105,32 @@ class GuideNavigation(unittest.TestCase):
     def test_entry_points(self):
         self.assertIn('href="./guide.html"', read("index.html"))
         self.assertIn('href="./guide.html#guide-decrypt"', read("open-sec.html"))
+
+
+
+
+class GuideFollowUp(unittest.TestCase):
+    """2026-12-09 사용자 요청: 상단 메뉴 유지(햄버거로 접지 않음), 눈에 띄는 사용 방법 버튼, 재생을 눌러야만 움직임."""
+
+    def test_menu_is_not_collapsed_into_hamburger(self):
+        css = read("styles.css")
+        js = read("script.js")
+        self.assertNotIn("nav-compact", css + js)
+        self.assertIn("nav-two-row", css + js)
+
+    def test_guide_menu_item_is_highlighted_button(self):
+        for page in NAV_PAGES:
+            with self.subTest(page=page):
+                nav = re.search(r'<nav aria-label="주 메뉴" class="nav-links" id="nav-links">([\s\S]*?)</nav>', read(page)).group(1)
+                self.assertRegex(nav, r'<a (aria-current="page" )?class="nav-guide" href="\./guide\.html">')
+        self.assertIn(".nav-guide", read("styles.css"))
+
+    def test_free_tool_has_prominent_guide_buttons(self):
+        for path in ("app/index.html", "scripts/app_template.html"):
+            html = read(path)
+            hero = re.search(r'<section class="subhero tool-hero">[\s\S]*?</section>', html).group(0)
+            self.assertIn('class="btn btn-guide" href="../guide.html"', hero, path)
+            self.assertIn('class="tool-guide-bar"', html, path)
 
 
 if __name__ == "__main__":
