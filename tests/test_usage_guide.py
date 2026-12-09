@@ -132,6 +132,13 @@ class GuideFollowUp(unittest.TestCase):
             self.assertIn('class="btn btn-guide" href="../guide.html"', hero, path)
             self.assertIn('class="tool-guide-bar"', html, path)
 
+    def test_animation_waits_for_play(self):
+        js = read("script.js")
+        block = js[js.index("howto-guide:start"):js.index("howto-guide:end")]
+        self.assertIn("let playing = false", block)
+        self.assertNotIn("reduceMotion", block)
+        self.assertIn(".howto.is-still", read("styles.css"))
+
 
 if __name__ == "__main__":
     unittest.main()
