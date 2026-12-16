@@ -27,7 +27,14 @@ node scripts/verify_free_tool.cjs http://127.0.0.1:8765/SecureBox_Web/
 - 한국어 문구를 바꾼 뒤: `python scripts/build_i18n.py --extract`로 `i18n/source.ko.json`을 갱신하고, 새 id의 번역을 `i18n/<lang>.json`에 채운 다음 `python scripts/build_i18n.py`를 실행한다. 번역 누락이나 생성 페이지에 한글이 남으면 빌드가 실패한다.
 - 생성된 언어 폴더는 직접 고치지 않는다(다음 빌드에서 덮어씀). 검사: `python -m pytest tests/test_i18n_site.py`.
 - 첫 방문 언어: 모든 페이지 `<head>`의 `lang.js`가 브라우저 언어(`navigator.languages`)에 맞는 같은 페이지로 옮긴다. 지원하지 않는 언어는 영어. 언어 메뉴에서 고르면 `localStorage`(`securebox.lang`)에 기억해 그 언어를 따른다.
-- hreflang의 절대 주소는 임시 도메인 `https://www.securebox.com` 기준이다.
+- hreflang·canonical·공유 미리보기의 절대 주소는 `CNAME`의 공개 도메인(`https://sec.maccrey.com`) 기준이다.
+
+## 링크 공유 미리보기 (티스토리·카카오톡·페이스북·X 등)
+
+- `build_i18n.py`가 모든 페이지(8개 언어 × 10페이지) `<head>`에 canonical, Open Graph(`og:*`), Twitter 카드(`summary_large_image`)를 넣는다. 제목·설명은 각 페이지의 `<title>`·description을 그대로 쓴다.
+- 미리보기 이미지는 언어별 1200×630 JPEG `assets/social/og-<언어>.jpg`(각 100KB 이하). 대부분의 공유 서비스가 SVG·WebP를 카드 이미지로 쓰지 않으므로 JPEG를 쓴다. 이미지를 바꾸려면 `node scripts/build_og_images.cjs <글꼴 node_modules>`(파일 머리말의 설치 명령 참고)로 다시 만들고 `build_i18n.py`의 `OG_IMAGE_VERSION`을 올린 뒤 `python scripts/build_i18n.py`를 실행한다.
+- 공유 서비스는 미리보기를 캐시한다. 배포 후 예전 카드가 보이면 카카오 [공유 디버거](https://developers.kakao.com/tool/debugger/sharing), 페이스북 [공유 디버거](https://developers.facebook.com/tools/debug/)에서 캐시를 지우거나, 티스토리 글에서 링크를 지우고 다시 붙여 넣는다.
+- 검사: `python -m pytest tests/test_social_preview.py`.
 
 ## 미리보기
 
