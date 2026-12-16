@@ -22,7 +22,11 @@ ROOT = Path(__file__).resolve().parent.parent
 I18N = ROOT / "i18n"
 PAGES = ["index.html", "incidents.html", "features.html", "stories.html", "pricing.html", "security.html", "encryption.html", "open-sec.html", "guide.html"]
 APP_PAGE = "app/index.html"
-SITE = "https://www.securebox.com"
+# 공개 주소: GitHub Pages 사용자 도메인(CNAME)과 같아야 hreflang·canonical·og:url·og:image가 실제 사이트를 가리킨다.
+SITE = "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+# 링크 공유 미리보기 이미지(scripts/build_og_images.cjs). 이미지를 바꾸면 값을 올려 카카오·페이스북 등 캐시를 갱신한다.
+OG_IMAGE_VERSION = "20261216"
+OG_LOCALE = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW", "fil": "fil_PH", "th": "th_TH", "ru": "ru_RU"}
 
 # (폴더/코드, html lang, 언어 이름)
 LANGS = [
@@ -44,6 +48,8 @@ SWITCH_START = "<!--lang-switch-->"
 SWITCH_END = "<!--/lang-switch-->"
 ALT_START = "<!--hreflang-->"
 ALT_END = "<!--/hreflang-->"
+SOCIAL_START = "<!--social-->"
+SOCIAL_END = "<!--/social-->"
 
 
 def sid(text: str) -> str:
@@ -53,6 +59,7 @@ def sid(text: str) -> str:
 def strip_generated(src: str) -> str:
     src = re.sub(re.escape(SWITCH_START) + r".*?" + re.escape(SWITCH_END), "", src, flags=re.S)
     src = re.sub(re.escape(ALT_START) + r".*?" + re.escape(ALT_END), "", src, flags=re.S)
+    src = re.sub(re.escape(SOCIAL_START) + r".*?" + re.escape(SOCIAL_END), "", src, flags=re.S)
     return src
 
 
@@ -144,15 +151,59 @@ def lang_href(from_code: str, to_code: str, page: str) -> str:
     return (up or "./") + target
 
 
+def og_image_url(code: str) -> str:
+    return f"{SITE}/assets/social/og-{code}.jpg?v={OG_IMAGE_VERSION}"
+
+
+def social_meta(src: str, code: str, page: str) -> str:
+    """링크 공유 미리보기(Open Graph·Twitter 카드)와 canonical 태그.
+
+    티스토리·카카오톡·네이버·페이스북·X·슬랙·디스코드·텔레그램·라인은 og:* 를 읽는다.
+    크롤러는 JavaScript를 실행하지 않으므로 절대 주소의 JPEG 이미지와 크기를 정적으로 적는다.
+    """
+    title_m = re.search(r"<title>(.*?)</title>", src, re.S)
+    desc_m = re.search(r'<meta\s+content="([^"]*)"\s+name="description"', src) or re.search(
+        r'<meta\s+name="description"\s+content="([^"]*)"', src
+    )
+    if not title_m or not desc_m:
+        raise SystemExit(f"{code}/{page}: <title> 또는 description 메타 태그가 없습니다")
+    title, desc = title_m.group(1).strip(), desc_m.group(1)
+    url, image = page_url(code, page), og_image_url(code)
+    others = "".join(
+        f'<meta property="og:locale:alternate" content="{OG_LOCALE[c]}"/>' for c, _, _ in LANGS if c != code
+    )
+    return (
+        f'{SOCIAL_START}<link rel="canonical" href="{url}"/>'
+        f'<meta property="og:type" content="website"/>'
+        f'<meta property="og:site_name" content="SecureBox"/>'
+        f'<meta property="og:locale" content="{OG_LOCALE[code]}"/>{others}'
+        f'<meta property="og:url" content="{url}"/>'
+        f'<meta property="og:title" content="{title}"/>'
+        f'<meta property="og:description" content="{desc}"/>'
+        f'<meta property="og:image" content="{image}"/>'
+        f'<meta property="og:image:secure_url" content="{image}"/>'
+        f'<meta property="og:image:type" content="image/jpeg"/>'
+        f'<meta property="og:image:width" content="1200"/>'
+        f'<meta property="og:image:height" content="630"/>'
+        f'<meta property="og:image:alt" content="{title}"/>'
+        f'<meta name="twitter:card" content="summary_large_image"/>'
+        f'<meta name="twitter:title" content="{title}"/>'
+        f'<meta name="twitter:description" content="{desc}"/>'
+        f'<meta name="twitter:image" content="{image}"/>'
+        f'<meta name="twitter:image:alt" content="{title}"/>{SOCIAL_END}'
+    )
+
+
 def decorate(src: str, code: str, page: str) -> str:
-    """hreflang 대체 링크와 언어 선택 메뉴를 넣는다(모든 언어 공통)."""
+    """hreflang 대체 링크·공유 미리보기 메타 태그·언어 선택 메뉴를 넣는다(모든 언어 공통)."""
     alts = "".join(
         f'<link rel="alternate" hreflang="{hl}" href="{page_url(c, page)}"/>' for c, hl, _ in LANGS
     ) + f'<link rel="alternate" hreflang="x-default" href="{page_url("ko", page)}"/>'
     depth = page.count("/") + (0 if code == "ko" else 1)
     alt_map = json.dumps({c: lang_href(code, c, page) for c, _, _ in LANGS}, ensure_ascii=False, separators=(",", ":"))
     redirect = f"<script src=\"{'../' * depth}lang.js\" data-alt='{alt_map}'></script>"
-    src = src.replace("</head>", f"{ALT_START}{alts}{redirect}{ALT_END}</head>", 1)
+    social = social_meta(src, code, page)
+    src = src.replace("</head>", f"{social}{ALT_START}{alts}{redirect}{ALT_END}</head>", 1)
     current = next(name for c, _, name in LANGS if c == code)
     items = "".join(
         f'<li><a href="{lang_href(code, c, page)}" hreflang="{hl}" lang="{hl}"'
