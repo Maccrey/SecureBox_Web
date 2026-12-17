@@ -25,7 +25,7 @@ APP_PAGE = "app/index.html"
 # 공개 주소: GitHub Pages 사용자 도메인(CNAME)과 같아야 hreflang·canonical·og:url·og:image가 실제 사이트를 가리킨다.
 SITE = "https://" + (ROOT / "CNAME").read_text(encoding="utf-8").strip()
 # 링크 공유 미리보기 이미지(scripts/build_og_images.cjs). 이미지를 바꾸면 값을 올려 카카오·페이스북 등 캐시를 갱신한다.
-OG_IMAGE_VERSION = "20261216"
+OG_IMAGE_VERSION = "20261217"
 OG_LOCALE = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW", "fil": "fil_PH", "th": "th_TH", "ru": "ru_RU"}
 
 # (폴더/코드, html lang, 언어 이름)
