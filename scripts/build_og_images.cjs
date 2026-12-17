@@ -4,6 +4,7 @@
  *
  * 티스토리·카카오톡·페이스북·X·슬랙·디스코드·텔레그램 등은 링크를 붙여 넣으면 페이지의
  * og:image를 읽어 카드 이미지로 쓴다. 대부분이 SVG·WebP를 지원하지 않으므로 1200x630 JPEG를
+ * 카드가 정사각형·세로로 잘려도 자물쇠 로고와 브랜드가 보이도록 가운데 정렬한다.
  * 언어별로 만든다(assets/social/og-<언어>.jpg). 문구는 i18n 카탈로그의 기존 번역만 쓴다.
  *
  * 사용(이미지가 바뀔 때만, 결과 JPEG는 커밋한다 — 사이트 빌드에는 필요 없음):
@@ -79,24 +80,24 @@ function page(code) {
 html,body{width:1200px;height:630px;overflow:hidden}
 body{font-family:${fam};color:#f7f7f3;background:#071721;position:relative}
 .glow{position:absolute;inset:0;background:
-  radial-gradient(520px 380px at 82% 20%,rgba(122,229,173,.30),transparent 70%),
+  radial-gradient(460px 340px at 50% 28%,rgba(122,229,173,.30),transparent 70%),
   radial-gradient(600px 420px at 8% 100%,rgba(13,40,48,1),transparent 70%),
   linear-gradient(135deg,#071721 0%,#0d2830 100%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(187,246,212,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(187,246,212,.05) 1px,transparent 1px);background-size:48px 48px}
-.wrap{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:40px;letter-spacing:-.5px}
-.brand svg{width:60px;height:60px;color:#bbf6d4}
+.wrap{position:absolute;inset:0;padding:36px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.brand{margin-top:14px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:34px;letter-spacing:-.5px}
+.brand svg{width:46px;height:46px;color:#bbf6d4}
 .brand b{color:#7ae5ad}
 .sec{margin-left:14px;padding:6px 14px;border:2px solid rgba(187,246,212,.45);border-radius:999px;font-size:22px;color:#bbf6d4;font-weight:500}
-h1{margin-top:auto;font-weight:800;font-size:${code === "th" ? 66 : 72}px;line-height:1.18;letter-spacing:-1px;max-width:780px}
+h1{margin-top:22px;font-weight:800;font-size:${code === "th" ? 54 : 58}px;line-height:1.18;letter-spacing:-1px;max-width:1080px}
 h1 span{color:#bbf6d4;display:block}
-.pills{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;max-width:1060px}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(187,246,212,.10);border:1px solid rgba(187,246,212,.28);font-size:22px;font-weight:500;color:#e8fff1}
+.pills{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1080px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(187,246,212,.10);border:1px solid rgba(187,246,212,.28);font-size:20px;font-weight:500;color:#e8fff1}
 .pill i{width:10px;height:10px;border-radius:50%;background:#7ae5ad}
-.lock{position:absolute;right:84px;top:150px;width:250px;height:250px;color:#bbf6d4;opacity:.95}
+.lock{flex:none;width:190px;height:190px;color:#bbf6d4;opacity:.95}
 </style></head><body><div class="glow"></div><div class="grid"></div>
-<svg class="lock" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3L34 9V19C34 27.7 28.3 33 20 37C11.7 33 6 27.7 6 19V9L20 3Z" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="13" y="18.5" width="14" height="11" rx="2.6" fill="currentColor"/><path d="M15.6 18.5V15.4A4.4 4.4 0 0 1 24.4 15.4V18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="23.2" r="1.5" fill="#071721"/><path d="M20 24.4V26.6" stroke="#071721" stroke-width="1.6" stroke-linecap="round"/></svg>
 <div class="wrap">
+<svg class="lock" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3L34 9V19C34 27.7 28.3 33 20 37C11.7 33 6 27.7 6 19V9L20 3Z" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="13" y="18.5" width="14" height="11" rx="2.6" fill="currentColor"/><path d="M15.6 18.5V15.4A4.4 4.4 0 0 1 24.4 15.4V18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="23.2" r="1.5" fill="#071721"/><path d="M20 24.4V26.6" stroke="#071721" stroke-width="1.6" stroke-linecap="round"/></svg>
 <div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3L34 9V19C34 27.7 28.3 33 20 37C11.7 33 6 27.7 6 19V9L20 3Z" stroke="currentColor" stroke-width="2.8"/><rect x="15.5" y="18" width="9" height="8.5" rx="2" stroke="currentColor" stroke-width="2"/><path d="M17.5 18V15.8A2.5 2.5 0 0 1 22.5 15.8V18" stroke="currentColor" stroke-width="2"/></svg><span>SecureBox<b>.</b></span><span class="sec">.sec</span></div>
 <h1>${esc(t(TEXT.line1))}<span>${esc(t(TEXT.line2))}</span></h1>
 <div class="pills">${pills}</div>
