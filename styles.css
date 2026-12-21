@@ -532,3 +532,7 @@ h1 span { color:var(--mint); }
 [data-guide-panel][hidden]{display:none!important}
 .guide-picker-bar+.howto-section{padding-top:56px}
 @media(max-width:650px){.guide-picker{grid-template-columns:1fr;gap:8px}.guide-picker [role="tab"]{padding:12px 14px}.guide-picker strong{font-size:15px}}
+/* 요금제 5개(Contract Pass·Personal·Pro·Team·Business): 넓은 화면 3열, 태블릿 2열, 모바일 1열 */
+.price-grid.price-grid-5 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:1100px) { .price-grid.price-grid-5 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .price-grid.price-grid-5 { grid-template-columns:1fr; } }
