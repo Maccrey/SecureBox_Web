@@ -828,13 +828,13 @@
  "f701637cae": "5 sa $4.50",
  "164f7a00b0": "Libre ang preview · May bayad ang “Preview lang” · Malapit nang ilunsad",
  "d39177b903": "I-preview ang na-decrypt na dokumento nang hindi sine-save",
- "770b65696c": "Inihahanda namin ang pagtingin sa mga dokumentong PDF, Word, Excel, PowerPoint, Hangul (HWPX) at text sa screen pagkatapos i-decrypt, nang hindi sine-save bilang file. Kapag nag-e-encrypt, mapipili ng mga may bayad na user ang “Preview lang” para ipakita sa tatanggap ang nilalaman nang walang download.",
+ "3ea87a377b": "Inihahanda namin ang pagtingin sa mga dokumentong PDF, Word, Excel, PowerPoint, Hangul (HWPX) at text, at mga larawang PNG, JPG, GIF, WEBP at BMP, sa screen pagkatapos i-decrypt, nang hindi sine-save bilang file. Kapag nag-e-encrypt, mapipili ng mga may bayad na user ang “Preview lang” para ipakita sa tatanggap ang nilalaman nang walang download.",
  "f485f634dc": "Pumili ng file at piliin ang “Preview lang”",
  "4dbae70778": "Magla-log in ang tatanggap at ilalagay ang password",
  "3120257dc5": "Nilalaman lang ng dokumento ang makikita, walang download button",
  "55da58346b": "Sa device din ng tatanggap pinoproseso ang preview at hindi ipinapadala ang dokumento sa server. Hindi namin mapipigilan ang screenshot o pagkuha ng litrato sa screen.",
  "6a1e4d5011": "Preview lang (walang download, paparating)",
- "a62513ea72": "Preview ng na-decrypt na dokumento (paparating)",
+ "350a3966bf": "Preview ng na-decrypt na dokumento at larawan (paparating)",
  "cd84196b27": "Mapipigilan ko ba ang tatanggap na i-download ang dokumento?",
  "c87072fb1e": "Inihahanda ang feature na ito para sa mga planong may bayad (Contract Pass, Pro, Team at Business). Kapag pinili ang “Preview lang” sa pag-encrypt, nilalaman lang ng dokumento ang makikita ng tatanggap at walang iaalok na download. Hindi nito mapipigilan ang screenshot, pagkuha ng litrato sa screen, o pag-save gamit ang binagong program. Ipadala lang sa mga taong talagang nangangailangan."
 }

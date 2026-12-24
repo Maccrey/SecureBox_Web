@@ -19,11 +19,12 @@ class DocumentPreviewCopy(unittest.TestCase):
         self.assertIn("출시 준비 중", text)
         self.assertIn("미리보기만 허용", text)
         self.assertIn("화면 캡처", text)
+        self.assertIn("이미지(PNG·JPG", text)
 
     def test_pricing_lists_preview_as_upcoming(self):
         page = read("pricing.html")
         self.assertEqual(page.count("<li>미리보기만 허용(다운로드 없음, 출시 예정)</li>"), 3)
-        self.assertIn("<li>복호화한 문서 미리보기(출시 예정)</li>", page)
+        self.assertIn("<li>복호화한 문서·이미지 미리보기(출시 예정)</li>", page)
 
     def test_faq_does_not_promise_copy_protection(self):
         page = read("security.html")
