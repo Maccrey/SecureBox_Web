@@ -828,13 +828,13 @@
  "f701637cae": "5 for $4.50",
  "164f7a00b0": "Preview is free · Preview-only is a paid option · Launching soon",
  "d39177b903": "Preview decrypted documents without saving them",
- "770b65696c": "We are preparing a way to view PDF, Word, Excel, PowerPoint, Hangul (HWPX) and text documents on screen right after decryption, without saving them as files. When encrypting, paid users can choose “Preview only” to show recipients the content without offering a download.",
+ "3ea87a377b": "We are preparing a way to view PDF, Word, Excel, PowerPoint, Hangul (HWPX) and text documents, and images (PNG, JPG, GIF, WEBP, BMP), on screen right after decryption, without saving them as files. When encrypting, paid users can choose “Preview only” to show recipients the content without offering a download.",
  "f485f634dc": "Pick files and choose “Preview only”",
  "4dbae70778": "The recipient signs in and enters the password",
  "3120257dc5": "They see the document content with no download button",
  "55da58346b": "Previews are also processed on the recipient’s device, and documents are not sent to a server. We cannot prevent screenshots or photos of the screen.",
  "6a1e4d5011": "Preview only (no download, coming soon)",
- "a62513ea72": "Preview decrypted documents (coming soon)",
+ "350a3966bf": "Preview decrypted documents and images (coming soon)",
  "cd84196b27": "Can I stop recipients from downloading a document?",
  "c87072fb1e": "This feature is in preparation for the paid plans (Contract Pass, Pro, Team and Business). If you choose “Preview only” when encrypting, recipients see the document content but are not offered a download. It cannot prevent screenshots, photos of the screen, or saving with a tampered program. Send documents only to people who truly need them."
 }
