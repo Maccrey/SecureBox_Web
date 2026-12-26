@@ -522,7 +522,7 @@ h1 span { color:var(--mint); }
 /* 사용 방법: 선택한 애니메이션만 보여 준다(기본 비밀번호 방식) */
 .guide-picker-bar{background:#f3f7f4;padding:44px 0 8px;border-bottom:1px solid #e3ebe8}
 .guide-picker-bar .section-kicker{margin-bottom:16px}
-.guide-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.guide-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:36px}
 .guide-picker [role="tab"]{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:#fff;border:2px solid #dce7e2;color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
 .guide-picker [role="tab"]:hover{border-color:#9bcfb6}
 .guide-picker [aria-selected="true"]{border-color:#2e9270;background:#e9f8ef;box-shadow:0 8px 22px rgba(46,146,112,.18)}
@@ -569,3 +569,15 @@ html:lang(ja) body,html:lang(ja) body *,html:lang(zh) body,html:lang(zh) body *{
 .mock-qr{display:block;width:96px;margin:8px auto;padding:0;background:#fff;color:#071721;border-radius:8px;overflow:hidden}
 .howto-section .detail-limit+.detail-limit{margin-top:14px;font-size:14px;line-height:1.8;color:#5b6b70}
 .mock-qr svg{display:block;width:100%;height:auto}
+/* USB·NFC 열쇠 구매 사양 */
+.key-spec{margin-top:32px;padding:26px 28px;border:1px solid #dce7e2;border-radius:16px;background:#f6faf8}
+.key-spec h3{margin:0 0 10px;font-size:20px;color:#1d6f50}
+.key-spec dl{margin:0}
+.key-spec dl>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid #dfe9e4}
+.key-spec dt{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+.key-spec dd{margin:0;font-size:15px;line-height:1.75;color:#41525a}
+.key-spec.is-avoid{background:#fff8f5;border-color:#f0d9d0}
+.key-spec.is-avoid h3{color:#8a2a1a}
+.key-spec.is-avoid dl>div{border-color:#f0dfd8}
+.key-spec+.detail-limit{margin-top:24px;font-size:14px;line-height:1.8;color:#5b6b70}
+@media(max-width:650px){.key-spec{padding:18px 16px}.key-spec dl>div{grid-template-columns:1fr;gap:4px}}

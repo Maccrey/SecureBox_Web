@@ -34,7 +34,7 @@ class BeginnerGuide(unittest.TestCase):
         self.assertLess(self.html.index('id="guide-start"'), self.html.index('class="guide-picker"'))
 
     def test_every_guide_says_how_to_know_it_worked(self):
-        for sid in ("guide-password", "guide-recipient", "guide-decrypt", "guide-physical", "guide-phone"):
+        for sid in ("guide-password", "guide-recipient", "guide-decrypt", "guide-physical", "guide-nfc", "guide-phone"):
             self.assertIn('class="howto-ok"', block(self.html, "section", sid), sid)
 
     def test_zip_can_be_opened_without_unpacking(self):
@@ -42,7 +42,22 @@ class BeginnerGuide(unittest.TestCase):
 
     def test_unreleased_parts_are_marked(self):
         self.assertIn("출시 준비 중", block(self.html, "section", "guide-phone"))
-        self.assertIn("출시 준비 중", block(self.html, "section", "guide-physical"))
+        self.assertIn("출시 준비 중", block(self.html, "section", "guide-nfc"))
+
+    def test_usb_and_nfc_keys_have_separate_manuals(self):
+        # 2026-12-26 사용자 요청: USB와 NFC 설명서를 나누고 NFC 카드 구매 사양을 정확히 적는다.
+        usb, nfc = block(self.html, "section", "guide-physical"), block(self.html, "section", "guide-nfc")
+        self.assertNotIn("NFC", usb)
+        for term in ("exFAT", "FAT32", "98바이트", "두 개", "예비 열쇠"):
+            self.assertIn(term, usb)
+        for page in ["guide.html"] + [f"{c}/guide.html" for c in LANGS]:
+            body = block(read(page), "section", "guide-nfc")
+            for term in ("NTAG215", "NTAG213", "NTAG216", "128", "137", "492", "868", "13.56 MHz", "ISO/IEC 14443 Type A",
+                         "EM4100", "T5577", "MIFARE Classic", "Android 8.0", "25"):
+                self.assertIn(term, body, page)
+        # 실제 카드 시험 전이므로 확인된 제품처럼 적지 않는다.
+        for term in ("실제 카드로 하는 시험은 아직 마치지 않았습니다", "지금 많이 사 두지 마세요", "복사할 수 있습니다", "되돌릴 수 없"):
+            self.assertIn(term, nfc)
 
     def test_remembered_devices_keep_the_checks(self):
         # 자동 연결은 설치형 앱에서만 되고, 파일마다의 확인과 해제 방법을 함께 적는다.
@@ -72,7 +87,8 @@ class BeginnerGuide(unittest.TestCase):
             "guide-password": ["encrypt.run", "pw.generate", "encrypt.method.password", "encrypt.step.files"],
             "guide-recipient": ["nav.keys", "keys.generate", "keys.copy", "encrypt.method.recipient"],
             "guide-decrypt": ["decrypt.run", "nav.decrypt", "preview.open"],
-            "guide-physical": ["physical.usbWrite", "physical.nfcWrite", "decrypt.selectKey"],
+            "guide-physical": ["physical.usbWrite", "decrypt.selectKey"],
+            "guide-nfc": ["nav.keys", "keys.generate", "physical.nfcWrite", "physical.nfcRead", "decrypt.run"],
             "guide-phone": ["phone.heading", "phone.viaBluetooth", "nav.approve", "approve.listen", "approve.scan", "approve.run"],
         }
         for code, page in [("ko", "guide.html")] + [(c, f"{c}/guide.html") for c in LANGS]:
