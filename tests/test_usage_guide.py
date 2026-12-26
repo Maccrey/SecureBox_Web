@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_i18n  # noqa: E402
 
 LANGS = ["en", "ja", "zh-CN", "zh-TW", "fil", "th", "ru"]
-GUIDES = ("guide-password", "guide-recipient", "guide-decrypt", "guide-physical", "guide-phone")
+GUIDES = ("guide-password", "guide-recipient", "guide-decrypt", "guide-physical", "guide-nfc", "guide-phone")
 NAV_PAGES = ("index.html", "incidents.html", "features.html", "stories.html", "pricing.html",
              "security.html", "encryption.html", "open-sec.html", "guide.html")
 BANNED = ("군사급", "해킹 불가능", "완벽한 보안", "절대 뚫리지", "100% 안전")

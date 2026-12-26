@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"/>
 <title>วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox</title>
 <link href="../favicon.ico?v=20261029-audit1" rel="icon" type="image/x-icon"/><link href="../favicon.svg?v=20261029-audit1" rel="icon" type="image/svg+xml" sizes="any"/>
-<link href="../styles.css?v=20261030-logo5-guide3" rel="stylesheet"/><script defer src="../script.js?v=20261030-logo5-guide3"></script>
+<link href="../styles.css?v=20261030-logo5-guide4" rel="stylesheet"/><script defer src="../script.js?v=20261030-logo5-guide4"></script>
 <!--social--><link rel="canonical" href="https://sec.maccrey.com/th/guide.html"/><meta property="og:type" content="website"/><meta property="og:site_name" content="SecureBox"/><meta property="og:locale" content="th_TH"/><meta property="og:locale:alternate" content="ko_KR"/><meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="zh_CN"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="fil_PH"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:url" content="https://sec.maccrey.com/th/guide.html"/><meta property="og:title" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><meta property="og:description" content="วิธีใช้ SecureBox ที่ผู้เริ่มต้นทำตามได้ทันที แสดงตามลำดับหน้าจอ ทั้งการล็อกไฟล์ เปิดไฟล์ที่ได้รับ และทำกุญแจ USB"/><meta property="og:image" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta property="og:image:secure_url" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta property="og:image:type" content="image/jpeg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><meta name="twitter:description" content="วิธีใช้ SecureBox ที่ผู้เริ่มต้นทำตามได้ทันที แสดงตามลำดับหน้าจอ ทั้งการล็อกไฟล์ เปิดไฟล์ที่ได้รับ และทำกุญแจ USB"/><meta name="twitter:image" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta name="twitter:image:alt" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><!--/social--><!--hreflang--><link rel="alternate" hreflang="ko" href="https://sec.maccrey.com/guide.html"/><link rel="alternate" hreflang="en" href="https://sec.maccrey.com/en/guide.html"/><link rel="alternate" hreflang="ja" href="https://sec.maccrey.com/ja/guide.html"/><link rel="alternate" hreflang="zh-CN" href="https://sec.maccrey.com/zh-CN/guide.html"/><link rel="alternate" hreflang="zh-TW" href="https://sec.maccrey.com/zh-TW/guide.html"/><link rel="alternate" hreflang="fil" href="https://sec.maccrey.com/fil/guide.html"/><link rel="alternate" hreflang="th" href="https://sec.maccrey.com/th/guide.html"/><link rel="alternate" hreflang="ru" href="https://sec.maccrey.com/ru/guide.html"/><link rel="alternate" hreflang="x-default" href="https://sec.maccrey.com/guide.html"/><script src="../lang.js" data-alt='{"ko":"../guide.html","en":"../en/guide.html","ja":"../ja/guide.html","zh-CN":"../zh-CN/guide.html","zh-TW":"../zh-TW/guide.html","fil":"../fil/guide.html","th":"../th/guide.html","ru":"../ru/guide.html"}'></script><!--/hreflang--></head><body>
 <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a><div class="page-shell">
 <header class="site-header" id="top"><div class="nav-wrap container">
@@ -36,7 +36,7 @@
 </div></section>
 <section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
 <p class="section-kicker" id="guide-picker-title">เลือกสิ่งที่คุณต้องการทำตอนนี้</p>
-<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>เข้ารหัสแบบรหัสผ่าน</strong><span class="guide-picker-desc">ถ้าเพิ่งเริ่ม ให้ใช้วิธีนี้ก่อน</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ</strong><span class="guide-picker-desc">สำหรับคนที่รับส่งไฟล์กันบ่อย</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>ถอดรหัสไฟล์ที่ได้รับ</strong><span class="guide-picker-desc">เมื่อได้รับไฟล์ .zip หรือ .sec</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>ทำกุญแจ USB หรือ NFC</strong><span class="guide-picker-desc">ใช้ USB เหมือนกุญแจจริง</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">05</span><strong>เปิดไฟล์บน PC ด้วยโทรศัพท์</strong><span class="guide-picker-desc">เร็ว ๆ นี้</span></a></div>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>เข้ารหัสแบบรหัสผ่าน</strong><span class="guide-picker-desc">ถ้าเพิ่งเริ่ม ให้ใช้วิธีนี้ก่อน</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ</strong><span class="guide-picker-desc">สำหรับคนที่รับส่งไฟล์กันบ่อย</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>ถอดรหัสไฟล์ที่ได้รับ</strong><span class="guide-picker-desc">เมื่อได้รับไฟล์ .zip หรือ .sec</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>สร้างกุญแจ USB</strong><span class="guide-picker-desc">ใช้ USB เหมือนกุญแจจริง</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>สร้างกุญแจ NFC</strong><span class="guide-picker-desc">ตั้งแต่สเปกการ์ดที่ต้องซื้อจนถึงวิธีทำ</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>เปิดไฟล์บน PC ด้วยโทรศัพท์</strong><span class="guide-picker-desc">เร็ว ๆ นี้</span></a></div>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
@@ -207,7 +207,7 @@
 <p class="detail-limit">ไฟล์แบบจัดการที่ผู้ส่งเข้ารหัสขณะเข้าสู่ระบบ ผู้รับต้องเข้าสู่ระบบด้วยจึงจะเปิดได้ หากทำรหัสผ่านหรือไฟล์กุญแจหาย จะไม่มีใครกู้คืนไฟล์ได้</p>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-physical" role="tabpanel" data-guide-panel aria-labelledby="guide-physical-title"><div class="container">
-<p class="section-kicker">04 / PHYSICAL KEY</p>
+<p class="section-kicker">04 / USB KEY</p>
 <div class="section-intro"><div><h2 id="guide-physical-title">ใช้ USB เป็นกุญแจ</h2></div><p>เก็บไฟล์กุญแจไว้ใน USB แยกต่างหาก แทนที่จะเก็บในคอมพิวเตอร์ เมื่อเปิดไฟล์ที่ล็อกด้วยกุญแจสาธารณะของคุณ ต้องมีทั้ง USB และรหัสผ่าน</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
@@ -234,7 +234,7 @@
 <div class="howto-side">
 <ol class="howto-steps">
 <li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>เสียบ USB เข้ากับคอมพิวเตอร์ ในแท็บ ‘สร้างกุญแจ [ต้านควอนตัม]’ ของ Chrome หรือ Edge ตั้งรหัสผ่านไฟล์กุญแจ แล้วกด ‘สร้างกุญแจใหม่’</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ในขั้นที่ 2 กด ‘เก็บลง USB’ แล้วเลือก USB ในหน้าต่างบันทึกและบันทึก ในแอป Android จะใช้ ‘เก็บลงแท็ก NFC’ เพื่อเก็บลงแท็กได้ (เร็ว ๆ นี้)</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ในขั้นที่ 2 กด “เก็บลง USB” แล้วเลือกโฟลเดอร์บนสุดของ USB ในหน้าต่างบันทึกและบันทึก</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>เก็บลง USB อีกอันเป็นกุญแจสำรอง แล้วเก็บสองอันไว้คนละที่ ลบไฟล์กุญแจที่ดาวน์โหลดไว้ในคอมพิวเตอร์</span></button></li>
 <li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>เมื่อเปิดไฟล์ ให้เสียบ USB กด ‘เลือกไฟล์กุญแจ (.seckey)’ เลือกไฟล์ใน USB แล้วใส่รหัสผ่านไฟล์กุญแจ</span></button></li>
 </ol>
@@ -244,11 +244,89 @@
 <a class="btn btn-primary howto-cta" href="./app/#/keys">ไปทำกุญแจ USB <span aria-hidden="true">↗</span></a>
 </div>
 </div>
-<p class="detail-limit"><strong>กุญแจแท็ก NFC จะมาเร็ว ๆ นี้</strong> เมื่อแอป Android เปิดตัว ให้กด ‘เก็บลงแท็ก NFC’ แล้วแตะแท็กที่หลังโทรศัพท์เพื่อทำกุญแจ เนื้อหาในแท็กและ USB ทั่วไปคัดลอกได้ จึงควรตั้งรหัสผ่านไฟล์กุญแจให้ยาว และอย่าวางกุญแจทิ้งไว้</p>
+<div class="key-spec"><h3>วิธีเลือก USB</h3><dl>
+<div><dt>ความจุ</dt><dd>ใช้ความจุใดก็ได้ ไฟล์กุญแจมีขนาดเพียง 98 ไบต์ รุ่นเล็กที่สุดก็เพียงพอ</dd></div>
+<div><dt>หัวต่อ</dt><dd>เลือก USB-A หรือ USB-C ให้ตรงกับ PC ของคุณ หากจะใช้กับโทรศัพท์ด้วย ต้องเป็นรุ่นที่มีหัว USB-C</dd></div>
+<div><dt>ฟอร์แมต</dt><dd>แนะนำ exFAT หรือ FAT32 ซึ่งใช้ได้ทั้ง Windows และ Mac การฟอร์แมตจะลบไฟล์ทั้งหมด จึงควรตรวจสอบก่อน</dd></div>
+<div><dt>จำนวน</dt><dd>เตรียมสองอัน อันหนึ่งใช้ประจำ อีกอันเป็นกุญแจสำรองเก็บไว้ที่อื่น</dd></div>
+<div><dt>การใช้งาน</dt><dd>ใช้เป็นกุญแจเท่านั้น อย่าใช้ขนย้ายไฟล์อื่น วางไฟล์กุญแจไว้ชั้นบนสุด ไม่ใช่ในโฟลเดอร์ แอปจึงจะหาเจอ</dd></div>
+</dl></div>
+<p class="detail-limit"><strong>โปรดปฏิบัติตาม</strong> เนื้อหาใน USB คัดลอกได้ ตั้งรหัสผ่านไฟล์กุญแจให้ยาว และอย่าเขียนไว้บน USB หรือเก็บไว้ด้วยกัน ในเบราว์เซอร์อื่นที่ไม่ใช่ Chrome หรือ Edge ให้ดาวน์โหลดไฟล์กุญแจ ย้ายไปชั้นบนสุดของ USB แล้วลบไฟล์ที่เหลือในคอมพิวเตอร์</p>
+<p class="detail-limit"><strong>หากทำหาย ให้สร้างกุญแจใหม่ทันที</strong> แจ้งกุญแจสาธารณะใหม่ให้ผู้ที่ส่งไฟล์ถึงคุณ และเปิดไฟล์เดิมด้วยกุญแจสำรอง หากไม่มีกุญแจสำรอง ก็ไม่มีใครเปิดได้ ตรวจสอบปีละครั้งว่ากุญแจทั้งสองยังเปิดไฟล์ได้</p>
+</div></section>
+<section class="section-pad section-white howto-section" id="guide-nfc" role="tabpanel" data-guide-panel aria-labelledby="guide-nfc-title"><div class="container">
+<p class="section-kicker">05 / NFC KEY · COMING SOON</p>
+<div class="section-intro"><div><h2 id="guide-nfc-title">ใช้การ์ด NFC เป็นกุญแจ</h2></div><p>เก็บไฟล์กุญแจที่ล็อกด้วยรหัสผ่านลงในการ์ดหรือแท็ก NFC แล้วแตะด้านหลังโทรศัพท์เพื่อเปิดไฟล์ กำลังเตรียมเปิดตัวพร้อมแอป Android</p></div>
+<div class="howto" data-howto>
+<div class="howto-stage" aria-hidden="true">
+<div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>ตรวจสอบก่อนซื้อ</span></div><div class="mock-body">
+<span class="mock-file is-key anim-pop d1"><span class="mock-ext">NFC</span>NTAG215</span>
+<div class="mock-done-row anim-pop d2"><span class="mock-check anim-check d2"></span>13.56 MHz</div>
+<div class="mock-done-row anim-pop d3"><span class="mock-check anim-check d3"></span> การ์ดเปล่า</div>
+<div class="mock-done-row anim-pop d4"><span class="mock-check anim-check d4"></span> ไม่ล็อกการเขียน</div>
+<div class="mock-done-row anim-pop d5"><span class="mock-check anim-check d5"></span> สองใบขึ้นไป</div>
+</div></div></div>
+<div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>แอป SecureBox บนโทรศัพท์</span></div><div class="mock-body">
+<div class="mock-tabs"><span class="is-on">สร้างกุญแจ [ต้านควอนตัม]</span><span>เข้ารหัส</span><span>ถอดรหัส</span></div>
+<p class="mock-label">รหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
+<p class="mock-label">ยืนยันรหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
+<span class="mock-btn anim-tap d5">สร้างกุญแจใหม่</span>
+</div></div></div>
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>แอป SecureBox บนโทรศัพท์</span></div><div class="mock-body">
+<p class="mock-success anim-pop d1">สร้างกุญแจแล้ว</p>
+<span class="mock-btn anim-tap d2">เก็บลงแท็ก NFC</span>
+<div class="mock-drop anim-glow d4"><span class="mock-chip">NFC</span><span class="mock-file is-key anim-drop d3"><span class="mock-ext">KEY</span>NTAG215</span></div>
+<p class="mock-hint anim-fade d5">แตะการ์ดที่ด้านหลังโทรศัพท์ค้างไว้</p>
+</div></div></div>
+<div class="howto-frame" data-frame="4"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">NFC</span> กุญแจที่ใช้ประจำ</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">NFC</span> กุญแจสำรอง</span></div></div><p class="mock-caution anim-fade d5">เก็บสองอันไว้คนละที่ ถ้าหายทั้งคู่จะไม่มีใครเปิดได้</p></div>
+<div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>แอป SecureBox บนโทรศัพท์</span></div><div class="mock-body">
+<div class="mock-tabs"><span>สร้างกุญแจ [ต้านควอนตัม]</span><span>เข้ารหัส</span><span class="is-on">ถอดรหัส</span></div>
+<span class="mock-btn is-light anim-tap d1">อ่านจากแท็ก NFC</span>
+<p class="mock-label">รหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
+<span class="mock-btn anim-tap d5">ถอดรหัส</span>
+</div></div></div>
+</div>
+<div class="howto-side">
+<ol class="howto-steps">
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>เตรียมการ์ด NFC เปล่าสองใบที่ตรงกับสเปกด้านล่าง แนะนำรุ่นที่ใช้ชิป NTAG215</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>เปิด NFC ในการตั้งค่าโทรศัพท์ ในแท็บ “สร้างกุญแจ [ต้านควอนตัม]” ของแอป SecureBox ให้ตั้งรหัสผ่านไฟล์กุญแจแล้วกด “สร้างกุญแจใหม่”</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>กด “เก็บลงแท็ก NFC” แล้วแตะการ์ดเพียงใบเดียวที่ด้านหลังโทรศัพท์ อย่ายกออกจนกว่าจะมีข้อความยืนยัน</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>เก็บกุญแจลงการ์ดใบที่สองแบบเดียวกันเป็นกุญแจสำรอง แล้วเก็บสองใบไว้คนละที่</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>เมื่อต้องการเปิดไฟล์ ให้กด “อ่านจากแท็ก NFC” ในแท็บ “ถอดรหัส” แล้วแตะการ์ด ใส่รหัสผ่านไฟล์กุญแจแล้วกด “ถอดรหัส”</span></button></li>
+</ol>
+<p class="howto-ok"><strong>เห็นแบบนี้แปลว่าสำเร็จ</strong><span>จะเห็นข้อความ “เก็บแล้วและอ่านซ้ำเพื่อยืนยัน” หากแจ้งว่าการ์ดมีเนื้อหาอื่นอยู่แล้ว ให้ตรวจก่อนว่าไม่ใช่การ์ดที่เก็บกุญแจอื่น ลบแล้วเรียกคืนไม่ได้</span></p>
+<div class="howto-timer" aria-hidden="true"><span></span></div>
+<div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> ขั้นตอนก่อนหน้า</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> หยุดชั่วคราว</span><span class="howto-label-play"><span aria-hidden="true">▶</span> เล่น</span></button><button type="button" data-howto-next>ขั้นตอนถัดไป <span aria-hidden="true">→</span></button></div>
+<a class="btn btn-primary howto-cta" href="./security.html#security-layers">ดูว่าต้องยืนยันกี่ขั้น <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<p class="detail-limit"><strong>ตอนนี้อย่าเพิ่งซื้อจำนวนมาก</strong> กุญแจ NFC กำลังเตรียมเปิดตัว สเปกนี้กำหนดจากพื้นที่ที่แอปใช้และเอกสารของผู้ผลิตชิป ยังทดสอบกับการ์ดจริงไม่เสร็จ ตอนนี้ใช้กุญแจ USB ได้</p>
+<div class="key-spec"><h3>สเปกการ์ดและแท็ก NFC ที่ควรซื้อ</h3><dl>
+<div><dt>ชิป</dt><dd>แนะนำ NTAG215 ใช้ NTAG216 ก็ได้ ส่วน NTAG213 เป็นสเปกขั้นต่ำที่แทบไม่มีพื้นที่เหลือ</dd></div>
+<div><dt>ความจุ</dt><dd>กุญแจหนึ่งดอกใช้ 128 ไบต์ NTAG213 เก็บได้ 137 ไบต์ NTAG215 เก็บได้ 492 ไบต์ และ NTAG216 เก็บได้ 868 ไบต์ หน้าสินค้าอาจระบุเป็น 144, 504 และ 888 ไบต์</dd></div>
+<div><dt>มาตรฐาน</dt><dd>13.56 MHz, ISO/IEC 14443 Type A, NFC Forum Type 2</dd></div>
+<div><dt>สภาพ</dt><dd>ต้องเป็นการ์ดเปล่า ใช้รุ่นที่ล็อกการเขียนหรือตั้งรหัสผ่านไว้ไม่ได้</dd></div>
+<div><dt>รูปทรงและขนาด</dt><dd>แนะนำการ์ดขนาดเท่าบัตรเครดิต หากเป็นสติกเกอร์หรือพวงกุญแจ ให้เลือกขนาด 25 มม. ขึ้นไป ยิ่งเล็กโทรศัพท์ยิ่งหายาก</dd></div>
+<div><dt>โลหะ</dt><dd>หากจะติดบนโลหะ ให้ซื้อแท็กแบบ “on-metal” แท็กทั่วไปอ่านบนโลหะได้ไม่ดี</dd></div>
+<div><dt>อายุการใช้งาน</dt><dd>ข้อมูลผู้ผลิตชิประบุว่าเก็บข้อมูลได้ 10 ปี และเขียนได้ 100,000 ครั้ง (ที่ 22°C) ควรเปลี่ยนการ์ดที่ใช้มานาน</dd></div>
+<div><dt>จำนวน</dt><dd>ซื้ออย่างน้อยสองใบ ใบหนึ่งใช้ประจำ อีกใบเป็นกุญแจสำรองเก็บไว้ที่อื่น</dd></div>
+<div><dt>โทรศัพท์</dt><dd>ต้องใช้ Android 8.0 ขึ้นไปที่มี NFC ยังไม่มีแอป iPhone ส่วน PC และเว็บเบราว์เซอร์อ่านการ์ดโดยตรงไม่ได้ จึงใช้การอนุมัติด้วยโทรศัพท์</dd></div>
+</dl></div>
+<div class="key-spec is-avoid"><h3>อย่าซื้อสินค้าเหล่านี้</h3><dl>
+<div><dt>การ์ด 125 kHz</dt><dd>การ์ดเข้าออกอย่าง EM4100, TK4100 และ T5577 ใช้คลื่นความถี่ต่างกัน โทรศัพท์จึงอ่านไม่ได้</dd></div>
+<div><dt>MIFARE Classic 1K, 4K (S50, S70)</dt><dd>แม้ระบุว่า 13.56 MHz แต่โทรศัพท์บางรุ่นอ่านหรือเขียนไม่ได้ มักขายในชื่อ “การ์ด IC”</dd></div>
+<div><dt>NTAG210, MIFARE Ultralight, ICODE SLIX</dt><dd>เก็บได้น้อยกว่า 128 ไบต์ จึงใส่กุญแจไม่ได้</dd></div>
+<div><dt>บัตรโดยสาร บัตรเครดิต บัตรพนักงาน</dt><dd>ใช้งานอย่างอื่นอยู่แล้วหรือถูกล็อกไว้ อย่าพยายามเก็บกุญแจลงไป</dd></div>
+<div><dt>สินค้าที่ไม่ระบุชื่อชิป</dt><dd>หากเขียนแค่ “การ์ด NFC” จะไม่รู้ว่าใช้ได้หรือไม่ ให้เลือกสินค้าที่ระบุชื่อชิป</dd></div>
+</dl></div>
+<p class="detail-limit"><strong>ถามผู้ขายแบบนี้</strong> “นี่เป็นการ์ดเปล่าที่ใช้ชิป NTAG215 ใช่ไหม ไม่ได้ล็อกการเขียนใช่ไหม” เมื่อได้รับการ์ด ก่อนเก็บกุญแจ ให้ใช้แอปที่แสดงข้อมูลแท็กตรวจชื่อชิปและดูว่าเขียนได้หรือไม่</p>
+<p class="detail-limit"><strong>โปรดปฏิบัติตาม</strong> เนื้อหาในการ์ด NFC ทั่วไปคัดลอกได้ ตั้งรหัสผ่านไฟล์กุญแจให้ยาว และอย่าเขียนไว้บนการ์ดหรือเก็บไว้ด้วยกัน หากใช้แอปอื่นล็อกการ์ดเป็น “อ่านอย่างเดียว” จะย้อนกลับไม่ได้ และเก็บกุญแจใหม่ไม่ได้อีก</p>
+<p class="detail-limit"><strong>หากทำหาย ให้สร้างกุญแจใหม่ทันที</strong> แจ้งกุญแจสาธารณะใหม่ให้ผู้ที่ส่งไฟล์ถึงคุณ และเปิดไฟล์เดิมด้วยกุญแจสำรอง หากไม่มีกุญแจสำรอง ก็ไม่มีใครเปิดได้ ตรวจสอบปีละครั้งว่ากุญแจทั้งสองยังเปิดไฟล์ได้</p>
+<p class="detail-limit"><a class="text-link" href="https://www.nxp.com/products/NTAG213_215_216" target="_blank" rel="noopener noreferrer">ดูข้อมูลทางการของผู้ผลิตชิป <span aria-hidden="true">↗</span></a></p>
 </div></section>
 
 <section class="section-pad section-white howto-section" id="guide-phone" role="tabpanel" data-guide-panel aria-labelledby="guide-phone-title"><div class="container">
-<p class="section-kicker">05 / PHONE APPROVAL · COMING SOON</p>
+<p class="section-kicker">06 / PHONE APPROVAL · COMING SOON</p>
 <div class="section-intro"><div><h2 id="guide-phone-title">เปิดไฟล์บน PC ด้วยกุญแจที่โทรศัพท์</h2></div><p>เมื่อ PC ไม่มีเครื่องอ่าน NFC ให้แตะกุญแจที่โทรศัพท์เพื่อเปิดไฟล์บน PC กุญแจส่วนตัวจะไม่ออกจากโทรศัพท์ ฟีเจอร์นี้จะมาพร้อมแอปโทรศัพท์เร็ว ๆ นี้</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
