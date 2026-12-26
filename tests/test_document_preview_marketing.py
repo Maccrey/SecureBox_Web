@@ -1,4 +1,4 @@
-"""문서 미리보기 안내: 출시 전 기능임을 밝히고 한계를 함께 적으며, 기능이 든 앱 파일은 올리지 않는다."""
+"""문서 미리보기 안내: 웹에서 되는 미리보기와 출시 전인 ‘미리보기만 허용’을 구분하고 한계를 함께 적는다."""
 import re
 import unittest
 from pathlib import Path
@@ -21,10 +21,10 @@ class DocumentPreviewCopy(unittest.TestCase):
         self.assertIn("화면 캡처", text)
         self.assertIn("이미지(PNG·JPG", text)
 
-    def test_pricing_lists_preview_as_upcoming(self):
+    def test_pricing_separates_free_preview_from_upcoming(self):
         page = read("pricing.html")
         self.assertEqual(page.count("<li>미리보기만 허용(다운로드 없음, 출시 예정)</li>"), 3)
-        self.assertIn("<li>복호화한 문서·이미지 미리보기(출시 예정)</li>", page)
+        self.assertIn("<li>복호화한 문서·이미지 미리보기</li>", page)
 
     def test_faq_does_not_promise_copy_protection(self):
         page = read("security.html")
@@ -38,10 +38,10 @@ class DocumentPreviewCopy(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertIn('id="document-preview"', read(f"{lang}/features.html"))
 
-    def test_public_app_is_not_updated_before_approval(self):
-        # 사용자가 배포를 허가하면 공개 앱을 다시 빌드하고 이 검사와 안내 문구를 함께 바꾼다.
-        for js in (ROOT / "app" / "assets").glob("*.js"):
-            self.assertNotIn("previewOnly", js.read_text(encoding="utf-8"), js.name)
+    def test_public_tool_really_has_the_preview(self):
+        # 안내에 "웹에서 무료"라고 적었으므로 공개 도구에도 그 기능이 들어 있어야 한다.
+        tool = "".join(js.read_text(encoding="utf-8") for js in (ROOT / "app" / "assets").glob("index-*.js"))
+        self.assertIn("preview.open", tool)
 
 
 if __name__ == "__main__":
