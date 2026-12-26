@@ -2,14 +2,14 @@
 <html lang="th"><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#071721"/>
-<meta name="description" content="ดูวิธีใช้ SecureBox ผ่านแอนิเมชัน: การเข้ารหัสแบบรหัสผ่าน การเข้ารหัสด้วยกุญแจสาธารณะของผู้รับ (ต้านควอนตัม) และการถอดรหัสไฟล์ .sec ที่ได้รับ ทีละขั้นตอน"/>
+<meta name="description" content="วิธีใช้ SecureBox ที่ผู้เริ่มต้นทำตามได้ทันที แสดงตามลำดับหน้าจอ ทั้งการล็อกไฟล์ เปิดไฟล์ที่ได้รับ และทำกุญแจ USB"/>
 <meta name="robots" content="index, follow"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"/>
-<title>วิธีใช้แบบแอนิเมชัน | SecureBox</title>
+<title>วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox</title>
 <link href="../favicon.ico?v=20261029-audit1" rel="icon" type="image/x-icon"/><link href="../favicon.svg?v=20261029-audit1" rel="icon" type="image/svg+xml" sizes="any"/>
-<link href="../styles.css?v=20261030-logo5" rel="stylesheet"/><script defer src="../script.js?v=20261030-logo5"></script>
-<!--social--><link rel="canonical" href="https://sec.maccrey.com/th/guide.html"/><meta property="og:type" content="website"/><meta property="og:site_name" content="SecureBox"/><meta property="og:locale" content="th_TH"/><meta property="og:locale:alternate" content="ko_KR"/><meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="zh_CN"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="fil_PH"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:url" content="https://sec.maccrey.com/th/guide.html"/><meta property="og:title" content="วิธีใช้แบบแอนิเมชัน | SecureBox"/><meta property="og:description" content="ดูวิธีใช้ SecureBox ผ่านแอนิเมชัน: การเข้ารหัสแบบรหัสผ่าน การเข้ารหัสด้วยกุญแจสาธารณะของผู้รับ (ต้านควอนตัม) และการถอดรหัสไฟล์ .sec ที่ได้รับ ทีละขั้นตอน"/><meta property="og:image" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta property="og:image:secure_url" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta property="og:image:type" content="image/jpeg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="วิธีใช้แบบแอนิเมชัน | SecureBox"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="วิธีใช้แบบแอนิเมชัน | SecureBox"/><meta name="twitter:description" content="ดูวิธีใช้ SecureBox ผ่านแอนิเมชัน: การเข้ารหัสแบบรหัสผ่าน การเข้ารหัสด้วยกุญแจสาธารณะของผู้รับ (ต้านควอนตัม) และการถอดรหัสไฟล์ .sec ที่ได้รับ ทีละขั้นตอน"/><meta name="twitter:image" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta name="twitter:image:alt" content="วิธีใช้แบบแอนิเมชัน | SecureBox"/><!--/social--><!--hreflang--><link rel="alternate" hreflang="ko" href="https://sec.maccrey.com/guide.html"/><link rel="alternate" hreflang="en" href="https://sec.maccrey.com/en/guide.html"/><link rel="alternate" hreflang="ja" href="https://sec.maccrey.com/ja/guide.html"/><link rel="alternate" hreflang="zh-CN" href="https://sec.maccrey.com/zh-CN/guide.html"/><link rel="alternate" hreflang="zh-TW" href="https://sec.maccrey.com/zh-TW/guide.html"/><link rel="alternate" hreflang="fil" href="https://sec.maccrey.com/fil/guide.html"/><link rel="alternate" hreflang="th" href="https://sec.maccrey.com/th/guide.html"/><link rel="alternate" hreflang="ru" href="https://sec.maccrey.com/ru/guide.html"/><link rel="alternate" hreflang="x-default" href="https://sec.maccrey.com/guide.html"/><script src="../lang.js" data-alt='{"ko":"../guide.html","en":"../en/guide.html","ja":"../ja/guide.html","zh-CN":"../zh-CN/guide.html","zh-TW":"../zh-TW/guide.html","fil":"../fil/guide.html","th":"../th/guide.html","ru":"../ru/guide.html"}'></script><!--/hreflang--></head><body>
+<link href="../styles.css?v=20261030-logo5-guide2" rel="stylesheet"/><script defer src="../script.js?v=20261030-logo5-guide2"></script>
+<!--social--><link rel="canonical" href="https://sec.maccrey.com/th/guide.html"/><meta property="og:type" content="website"/><meta property="og:site_name" content="SecureBox"/><meta property="og:locale" content="th_TH"/><meta property="og:locale:alternate" content="ko_KR"/><meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="zh_CN"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="fil_PH"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:url" content="https://sec.maccrey.com/th/guide.html"/><meta property="og:title" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><meta property="og:description" content="วิธีใช้ SecureBox ที่ผู้เริ่มต้นทำตามได้ทันที แสดงตามลำดับหน้าจอ ทั้งการล็อกไฟล์ เปิดไฟล์ที่ได้รับ และทำกุญแจ USB"/><meta property="og:image" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta property="og:image:secure_url" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta property="og:image:type" content="image/jpeg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><meta name="twitter:description" content="วิธีใช้ SecureBox ที่ผู้เริ่มต้นทำตามได้ทันที แสดงตามลำดับหน้าจอ ทั้งการล็อกไฟล์ เปิดไฟล์ที่ได้รับ และทำกุญแจ USB"/><meta name="twitter:image" content="https://sec.maccrey.com/assets/social/og-th.jpg?v=20261217"/><meta name="twitter:image:alt" content="วิธีใช้ทีละขั้นสำหรับผู้เริ่มต้น | SecureBox"/><!--/social--><!--hreflang--><link rel="alternate" hreflang="ko" href="https://sec.maccrey.com/guide.html"/><link rel="alternate" hreflang="en" href="https://sec.maccrey.com/en/guide.html"/><link rel="alternate" hreflang="ja" href="https://sec.maccrey.com/ja/guide.html"/><link rel="alternate" hreflang="zh-CN" href="https://sec.maccrey.com/zh-CN/guide.html"/><link rel="alternate" hreflang="zh-TW" href="https://sec.maccrey.com/zh-TW/guide.html"/><link rel="alternate" hreflang="fil" href="https://sec.maccrey.com/fil/guide.html"/><link rel="alternate" hreflang="th" href="https://sec.maccrey.com/th/guide.html"/><link rel="alternate" hreflang="ru" href="https://sec.maccrey.com/ru/guide.html"/><link rel="alternate" hreflang="x-default" href="https://sec.maccrey.com/guide.html"/><script src="../lang.js" data-alt='{"ko":"../guide.html","en":"../en/guide.html","ja":"../ja/guide.html","zh-CN":"../zh-CN/guide.html","zh-TW":"../zh-TW/guide.html","fil":"../fil/guide.html","th":"../th/guide.html","ru":"../ru/guide.html"}'></script><!--/hreflang--></head><body>
 <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a><div class="page-shell">
 <header class="site-header" id="top"><div class="nav-wrap container">
 <a aria-label="หน้าแรก SecureBox" class="brand brand-header" href="./index.html"><span aria-hidden="true" class="brand-mark brand-animated brand-final-lock"><span class="brand-glow"></span><svg class="brand-logo-svg" fill="none" viewBox="0 0 40 40"><path class="brand-shield" d="M20 3L34 9V19C34 27.7 28.3 33 20 37C11.7 33 6 27.7 6 19V9L20 3Z" stroke="currentColor" stroke-width="2.8"></path><rect class="brand-lock-body" height="8.5" rx="2" stroke="currentColor" stroke-width="2" width="9" x="15.5" y="18"></rect><path class="brand-open-shackle" d="M17.5 18V15.9C17.5 13.9 18.7 12.7 20.5 12.7C21.7 12.7 22.7 13.2 23.4 14.1" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><path class="brand-closed-shackle" d="M17.5 18V15.8A2.5 2.5 0 0 1 22.5 15.8V18" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path><g class="brand-square-lock-glyph"><rect height="14" rx="3" fill="currentColor" width="18" x="11" y="19"></rect><path d="M14 19V14.5A6 6 0 0 1 26 14.5V19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path><circle cx="20" cy="25" fill="var(--mint)" r="1.5"></circle></g><g class="brand-final-lock-glyph"><rect height="17" rx="4" stroke="currentColor" stroke-width="3.2" width="22" x="9" y="18"></rect><path d="M13 18V13.5A7 7 0 0 1 27 13.5V18" stroke="currentColor" stroke-linecap="round" stroke-width="3.2"></path><circle cx="20" cy="25.5" fill="currentColor" r="1.8"></circle><path d="M20 27.2V30" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"></path></g></svg></span><span aria-hidden="true" class="brand-text-stage brand-morph"><span class="brand-kept">Sec</span><span class="brand-removed">ure</span><span class="brand-box">Box</span><span class="brand-original-dot">.</span><span class="brand-extension">.sec</span></span><span class="sr-only">SecureBox</span></a>
@@ -17,14 +17,26 @@
 <nav aria-label="เมนูหลัก" class="nav-links" id="nav-links"><a href="./index.html">แนะนำผลิตภัณฑ์</a><a href="./incidents.html">เหตุการณ์จริง</a><a href="./features.html">ฟีเจอร์หลัก</a><a href="./stories.html">ตัวอย่างการใช้งาน</a><a href="./pricing.html">แพ็กเกจราคา</a><a href="./security.html">ความปลอดภัย</a><a aria-current="page" class="nav-guide" href="./guide.html">วิธีใช้</a><a href="./open-sec.html">เปิดไฟล์ SEC</a><a class="nav-cta" href="./app/">เข้ารหัสฟรี <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="main">
 <section class="subhero"><div class="container"><p class="section-kicker light-kicker">HOW TO USE / ANIMATED GUIDE</p>
-<h1>ดูเป็นแอนิเมชัน<br/><span>วิธีใช้ SecureBox</span></h1>
-<p>เราแสดงวิธีล็อกไฟล์ 2 แบบ และวิธีเปิดไฟล์ที่ได้รับ ตามลำดับหน้าจอ ทุกขั้นตอนทำได้ในเครื่องมือเว็บฟรีโดยไม่ต้องสมัคร และไฟล์กับรหัสผ่านจะไม่ถูกส่งออกนอกเบราว์เซอร์</p>
+<h1>ครั้งแรกก็ไม่เป็นไร<br/><span>แค่ทำตามได้เลย</span></h1>
+<p>ไม่ต้องสมัครและไม่ต้องติดตั้ง เปิดเครื่องมือเว็บฟรีใน Chrome หรือ Edge แล้วกดตามลำดับด้านล่าง ไฟล์และรหัสผ่านจะไม่ออกนอกเบราว์เซอร์</p>
+<div class="subhero-actions"><a class="btn btn-primary" href="#guide-password">ฉันอยากส่งไฟล์ <span aria-hidden="true">↓</span></a><a class="btn btn-secondary" href="#guide-decrypt">ฉันอยากเปิดไฟล์ที่ได้รับ <span aria-hidden="true">↓</span></a></div>
 <p class="detail-limit">หน้าจอในแอนิเมชันเป็นตัวอย่างแบบย่อเพื่อให้เข้าใจง่าย และอาจต่างจากหน้าจอจริงเล็กน้อย</p>
 </div></section>
 
+<section class="section-pad section-white guide-start" id="guide-start" aria-labelledby="guide-start-title"><div class="container">
+<p class="section-kicker">BEFORE YOU START</p>
+<div class="section-intro"><div><h2 id="guide-start-title">รู้แค่ห้าคำ<br/><span class="subtle-heading">ก็พร้อมแล้ว</span></h2></div><p>เราอธิบายคำที่เจอบ่อยบนหน้าจอด้วยภาษาง่าย ๆ ไม่ต้องท่องจำ สับสนเมื่อไรค่อยกลับมาดู</p></div>
+<dl class="guide-words">
+<div><dt>ไฟล์ .sec</dt><dd>ไฟล์ที่ล็อกไว้ ถ้าไม่มีรหัสผ่านหรือกุญแจจะดูเนื้อหาไม่ได้</dd></div>
+<div><dt>ไฟล์ .zip</dt><dd>ซองที่ใส่ไฟล์ที่ล็อกไว้พร้อมคู่มือวิธีเปิด ส่งแค่ไฟล์นี้ไฟล์เดียวก็พอ</dd></div>
+<div><dt>รหัสผ่าน</dt><dd>คำลับที่ใช้เปิดไฟล์ที่ล็อกไว้ ส่งไฟล์ทางอีเมล ส่วนรหัสผ่านให้แจ้งแยกทางโทรศัพท์หรือ SMS</dd></div>
+<div><dt>กุญแจสาธารณะ</dt><dd>แม่กุญแจของคุณที่แจกให้คนอื่นได้ ใครก็ใช้ล็อกได้ แต่ใช้เปิดไม่ได้</dd></div>
+<div><dt>ไฟล์กุญแจ (.seckey)</dt><dd>ลูกกุญแจของคุณที่ใช้เปิดแม่กุญแจนั้น อย่าส่งให้ใคร</dd></div>
+</dl>
+</div></section>
 <section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
-<p class="section-kicker" id="guide-picker-title">เลือกวิธีใช้ที่อยากดู</p>
-<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>เข้ารหัสแบบรหัสผ่าน</strong><span class="guide-picker-desc">วิธีที่ง่ายที่สุด แจ้งรหัสผ่านแยก</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ</strong><span class="guide-picker-desc">ไม่ต้องใช้รหัสผ่าน เปิดได้เฉพาะเจ้าของกุญแจ (ต้านควอนตัม)</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>ถอดรหัสไฟล์ที่ได้รับ</strong><span class="guide-picker-desc">วิธีเปิดไฟล์ .sec ที่ได้รับ</span></a></div>
+<p class="section-kicker" id="guide-picker-title">เลือกสิ่งที่คุณต้องการทำตอนนี้</p>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>เข้ารหัสแบบรหัสผ่าน</strong><span class="guide-picker-desc">ถ้าเพิ่งเริ่ม ให้ใช้วิธีนี้ก่อน</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>เข้ารหัสด้วยกุญแจสาธารณะของผู้รับ</strong><span class="guide-picker-desc">สำหรับคนที่รับส่งไฟล์กันบ่อย</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>ถอดรหัสไฟล์ที่ได้รับ</strong><span class="guide-picker-desc">เมื่อได้รับไฟล์ .zip หรือ .sec</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>ทำกุญแจ USB หรือ NFC</strong><span class="guide-picker-desc">ใช้ USB เหมือนกุญแจจริง</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">05</span><strong>เปิดไฟล์บน PC ด้วยโทรศัพท์</strong><span class="guide-picker-desc">เร็ว ๆ นี้</span></a></div>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
@@ -68,12 +80,13 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>ในแท็บ ‘เข้ารหัส’ ของเครื่องมือเว็บฟรี ลากหรือเลือกไฟล์ที่จะส่ง</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ในวิธีล็อก ให้เลือก ‘แบบรหัสผ่าน’</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>ป้อนรหัสผ่านสองครั้ง แนะนำให้ใช้วลีรหัสผ่านที่ยาวและสุ่ม</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>กด ‘เข้ารหัส’ ไฟล์จะถูกล็อกภายในเบราว์เซอร์ แล้วดาวน์โหลด .zip ที่มีไฟล์ .sec และคู่มือถอดรหัส</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>ส่ง .zip ทางอีเมลหรือแมสเซนเจอร์ และแจ้งรหัสผ่านแยกผ่านช่องทางอื่น เช่น โทรศัพท์หรือข้อความ</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>เปิดเครื่องมือเว็บฟรีแล้วกดแท็บ ‘เข้ารหัส’ ลากไฟล์มาวางที่ ‘เลือกไฟล์ที่จะส่ง’ หรือกดปุ่มเพื่อเลือกไฟล์</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>กด ‘แบบรหัสผ่าน’ แล้วช่องใส่รหัสผ่านจะปรากฏขึ้น</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>ใส่รหัสผ่านเดียวกันที่ยาวอย่างน้อย 12 ตัวในทั้งสองช่อง ถ้านึกไม่ออก ให้กด ‘สร้างวลีรหัสผ่านแบบสุ่ม’ แล้วจดรหัสผ่านที่ได้ลงกระดาษ</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>กด ‘เข้ารหัส’ รอสักครู่ แล้วกดปุ่มดาวน์โหลดที่ปรากฏเพื่อรับไฟล์ .zip</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>แนบไฟล์ .zip ไปกับอีเมลหรือแอปแชตแล้วส่ง ส่วนรหัสผ่านให้แจ้งด้วยวิธีอื่น เช่น โทรศัพท์หรือ SMS</span></button></li>
 </ol>
+<p class="howto-ok"><strong>เห็นแบบนี้แปลว่าสำเร็จ</strong><span>จะเห็นข้อความ ‘เข้ารหัสเสร็จแล้ว’ และปุ่มดาวน์โหลด เมื่อมีไฟล์ .zip ในโฟลเดอร์ดาวน์โหลดก็เสร็จแล้ว ไฟล์ต้นฉบับยังอยู่ที่เดิม</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> ขั้นตอนก่อนหน้า</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> หยุดชั่วคราว</span><span class="howto-label-play"><span aria-hidden="true">▶</span> เล่น</span></button><button type="button" data-howto-next>ขั้นตอนถัดไป <span aria-hidden="true">→</span></button></div>
 <a class="btn btn-primary howto-cta" href="./app/#/encrypt">ลองเข้ารหัสแบบรหัสผ่าน <span aria-hidden="true">↗</span></a>
@@ -127,12 +140,13 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>ผู้รับ: ในแท็บ ‘สร้างกุญแจ [ต้านควอนตัม]’ ตั้งรหัสผ่านไฟล์กุญแจ แล้วกด ‘สร้างกุญแจใหม่’</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ผู้รับ: ดาวน์โหลดไฟล์กุญแจ (.seckey) แล้วเก็บไว้อย่างปลอดภัย ห้ามส่งไฟล์กุญแจให้ใคร</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>ผู้รับ: ส่งกุญแจสาธารณะที่ขึ้นต้นด้วย SBPK1- (หรือไฟล์กุญแจสาธารณะ .secpub) ให้ผู้ส่ง</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>ผู้ส่ง: ในแท็บ ‘เข้ารหัส’ เลือกไฟล์ เลือก ‘กุญแจสาธารณะของผู้รับ (ทนควอนตัม)’ แล้ววางหรือโหลดกุญแจสาธารณะ</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>ผู้ส่ง: ส่ง .zip ที่สร้างด้วย ‘เข้ารหัส’ ไม่ต้องแจ้งรหัสผ่านแยก</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>ผู้รับ: ในแท็บ ‘สร้างกุญแจ [ต้านควอนตัม]’ ใส่รหัสผ่านไฟล์กุญแจสองครั้ง แล้วกด ‘สร้างกุญแจใหม่’</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ผู้รับ: ดาวน์โหลดไฟล์กุญแจ (.seckey) แล้วเก็บให้ดี เหมือนกุญแจบ้าน อย่าส่งให้ใคร</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>ผู้รับ: กด ‘คัดลอกกุญแจสาธารณะ’ แล้วส่งข้อความยาวที่ขึ้นต้นด้วย SBPK1- ให้ผู้ส่ง กุญแจสาธารณะส่งทางแอปแชตได้</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>ผู้ส่ง: ในแท็บ ‘เข้ารหัส’ เลือกไฟล์ กด ‘กุญแจสาธารณะของผู้รับ (ทนควอนตัม)’ แล้ววางกุญแจสาธารณะที่ได้รับ</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>ผู้ส่ง: กด ‘เข้ารหัส’ ดาวน์โหลด .zip แล้วส่งไป ไม่ต้องแจ้งรหัสผ่านแยก</span></button></li>
 </ol>
+<p class="howto-ok"><strong>เห็นแบบนี้แปลว่าสำเร็จ</strong><span>จะเห็นข้อความ ‘ไม่ต้องส่งรหัสผ่านแยก’ ไฟล์นี้เปิดได้เฉพาะคนที่ให้กุญแจสาธารณะ แม้แต่คุณที่เป็นผู้ส่งก็เปิดไม่ได้ ถ้าคุณต้องเปิดด้วย ให้ใส่กุญแจสาธารณะของคุณไปพร้อมกัน</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> ขั้นตอนก่อนหน้า</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> หยุดชั่วคราว</span><span class="howto-label-play"><span aria-hidden="true">▶</span> เล่น</span></button><button type="button" data-howto-next>ขั้นตอนถัดไป <span aria-hidden="true">→</span></button></div>
 <div class="howto-cta-row"><a class="btn btn-primary howto-cta" href="./app/#/keys">ผู้รับ: สร้างกุญแจ <span aria-hidden="true">↗</span></a><a class="btn btn-secondary howto-cta" href="./app/#/encrypt">ผู้ส่ง: เข้ารหัส <span aria-hidden="true">↗</span></a></div>
@@ -146,21 +160,22 @@
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-unzip">
+<span class="mock-lane-label is-static">อีเมล · แมสเซนเจอร์</span>
 <span class="mock-file is-zip is-big anim-pop d1"><span class="mock-ext">ZIP</span> สัญญา.zip</span>
-<span class="mock-out"><span class="mock-file is-sec anim-out d3"><span class="mock-ext">SEC</span> สัญญา.sec</span><span class="mock-file anim-out d4"><span class="mock-ext">MD</span> คู่มือถอดรหัส.md</span></span>
-<p class="mock-muted anim-fade d5">เปิดคู่มือก่อน แล้วทำตามทีละขั้นตอน</p>
+<span class="mock-out"><span class="mock-chip anim-pop d3">บันทึกในโฟลเดอร์ดาวน์โหลด</span></span>
+<p class="mock-muted anim-fade d4">ใส่ได้เลยโดยไม่ต้องแตกไฟล์</p>
 </div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
 <div class="mock-tabs"><span>สร้างกุญแจ [ต้านควอนตัม]</span><span>เข้ารหัส</span><span class="is-on">ถอดรหัส</span></div>
 <p class="mock-title">เลือกไฟล์ .sec</p>
-<div class="mock-drop anim-glow d3"><span class="mock-muted">ลากไฟล์มาวางที่นี่ หรือใช้ปุ่มด้านล่าง</span><span class="mock-file is-sec anim-drop d1"><span class="mock-ext">SEC</span> สัญญา.sec</span></div>
+<div class="mock-drop anim-glow d3"><span class="mock-muted">ลากไฟล์มาวางที่นี่ หรือใช้ปุ่มด้านล่าง</span><span class="mock-file is-zip anim-drop d1"><span class="mock-ext">ZIP</span> สัญญา.zip</span></div>
 </div></div></div>
 <div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
 <div class="mock-split">
 <div class="mock-card"><span class="mock-chip">ไฟล์แบบรหัสผ่าน</span><p class="mock-label">รหัสผ่าน</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div></div>
 <div class="mock-card"><span class="mock-chip is-pq">ไฟล์แบบกุญแจสาธารณะ (ต้านควอนตัม)</span><p class="mock-label">เลือกไฟล์กุญแจ (.seckey)</p><span class="mock-file is-small is-key anim-drop d2"><span class="mock-ext">KEY</span> กุญแจของฉัน.seckey</span><p class="mock-label">รหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div></div>
 </div>
-<p class="mock-hint anim-fade d6">เมื่อเลือกไฟล์ .sec หน้าจอจะบอกว่าเป็นแบบใด</p>
+<p class="mock-hint anim-fade d6">เมื่อใส่ไฟล์แล้ว หน้าจอจะบอกว่าเป็นแบบไหน</p>
 </div></div></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
 <span class="mock-btn anim-tap d1">ถอดรหัส</span>
@@ -171,18 +186,19 @@
 <div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
 <p class="mock-success anim-pop d1">กู้คืนไฟล์ที่ตรวจสอบแล้ว 1 ไฟล์</p>
 <span class="mock-file is-big anim-drop d2"><span class="mock-ext">PDF</span> สัญญา.pdf</span>
-<span class="mock-btn is-light anim-tap d4">ดาวน์โหลด</span>
+<span class="mock-btn-row"><span class="mock-btn anim-tap d4">ดูตัวอย่าง</span><span class="mock-btn is-light">ดาวน์โหลด</span></span>
 <p class="mock-chip anim-fade d5">ไฟล์และรหัสผ่านที่ส่งไปเซิร์ฟเวอร์ 0 รายการ</p>
 </div></div></div>
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>แตกไฟล์ .zip ที่ได้รับ จะพบไฟล์ .sec และคู่มือถอดรหัส</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ในแท็บ ‘ถอดรหัส’ ของเครื่องมือเว็บฟรี ให้เลือกไฟล์ .sec</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>ไฟล์แบบรหัสผ่านให้ใส่รหัสผ่าน ไฟล์แบบกุญแจสาธารณะให้ใส่ไฟล์กุญแจของคุณ (.seckey) และรหัสผ่านไฟล์กุญแจ</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>กด ‘ถอดรหัส’ ระบบจะตรวจก่อนว่าไฟล์ไม่ถูกเปลี่ยนแปลง หากตรวจไม่ผ่านจะไม่แสดงเนื้อหา</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>เมื่อตรวจเสร็จ ให้ดาวน์โหลดไฟล์ต้นฉบับ</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>บันทึก .zip ที่ได้รับทางอีเมลหรือแอปแชตลงในคอมพิวเตอร์หรือโทรศัพท์ ไม่ต้องแตกไฟล์</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>กดแท็บ ‘ถอดรหัส’ ของเครื่องมือเว็บฟรี แล้วใส่ไฟล์ .zip หรือ .sec ที่ได้รับได้เลย</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>ใส่รหัสผ่านที่ผู้ส่งบอก ถ้าหน้าจอให้เลือกไฟล์กุญแจ ให้เลือกไฟล์กุญแจของคุณ (.seckey) แล้วใส่รหัสผ่านไฟล์กุญแจ</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>กด ‘ถอดรหัส’ แล้วรอ ถ้าไฟล์ถูกแก้ไขระหว่างทาง จะหยุดตรงนี้และไม่แสดงเนื้อหา</span></button></li>
+<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>กด ‘ดูตัวอย่าง’ เพื่อดูเนื้อหาทันที หรือกดปุ่มดาวน์โหลดเพื่อรับไฟล์ต้นฉบับ</span></button></li>
 </ol>
+<p class="howto-ok"><strong>เห็นแบบนี้แปลว่าสำเร็จ</strong><span>จะเห็นข้อความว่ากู้คืนไฟล์ที่ตรวจสอบแล้ว พร้อมชื่อไฟล์ต้นฉบับ</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> ขั้นตอนก่อนหน้า</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> หยุดชั่วคราว</span><span class="howto-label-play"><span aria-hidden="true">▶</span> เล่น</span></button><button type="button" data-howto-next>ขั้นตอนถัดไป <span aria-hidden="true">→</span></button></div>
 <a class="btn btn-primary howto-cta" href="./app/#/decrypt">ถอดรหัสไฟล์ที่ได้รับ <span aria-hidden="true">↗</span></a>
@@ -190,6 +206,93 @@
 </div>
 <p class="detail-limit">ไฟล์แบบจัดการที่ผู้ส่งเข้ารหัสขณะเข้าสู่ระบบ ผู้รับต้องเข้าสู่ระบบด้วยจึงจะเปิดได้ หากทำรหัสผ่านหรือไฟล์กุญแจหาย จะไม่มีใครกู้คืนไฟล์ได้</p>
 </div></section>
+<section class="section-pad section-white howto-section" id="guide-physical" role="tabpanel" data-guide-panel aria-labelledby="guide-physical-title"><div class="container">
+<p class="section-kicker">04 / PHYSICAL KEY</p>
+<div class="section-intro"><div><h2 id="guide-physical-title">ใช้ USB เป็นกุญแจ</h2></div><p>เก็บไฟล์กุญแจไว้ใน USB แยกต่างหาก แทนที่จะเก็บในคอมพิวเตอร์ เมื่อเปิดไฟล์ที่ล็อกด้วยกุญแจสาธารณะของคุณ ต้องมีทั้ง USB และรหัสผ่าน</p></div>
+<div class="howto" data-howto>
+<div class="howto-stage" aria-hidden="true">
+<div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
+<div class="mock-tabs"><span class="is-on">สร้างกุญแจ [ต้านควอนตัม]</span><span>เข้ารหัส</span><span>ถอดรหัส</span></div>
+<p class="mock-label">รหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
+<p class="mock-label">ยืนยันรหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
+<span class="mock-btn anim-tap d5">สร้างกุญแจใหม่</span>
+</div></div></div>
+<div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
+<p class="mock-success anim-pop d1">สร้างกุญแจแล้ว</p>
+<span class="mock-btn anim-tap d2">เก็บลง USB</span>
+<div class="mock-drop anim-glow d4"><span class="mock-chip">USB</span><span class="mock-file is-key anim-drop d3"><span class="mock-ext">KEY</span> กุญแจของฉัน.seckey</span></div>
+<p class="mock-hint anim-fade d5">ในหน้าต่างบันทึก ให้เลือก USB ที่เสียบไว้</p>
+</div></div></div>
+<div class="howto-frame" data-frame="3"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">USB</span> กุญแจที่ใช้ประจำ</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">USB</span> กุญแจสำรอง</span></div></div><p class="mock-caution anim-fade d5">เก็บสองอันไว้คนละที่ ถ้าหายทั้งคู่จะไม่มีใครเปิดได้</p></div>
+<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>เครื่องมือเว็บฟรี SecureBox</span></div><div class="mock-body">
+<div class="mock-tabs"><span>สร้างกุญแจ [ต้านควอนตัม]</span><span>เข้ารหัส</span><span class="is-on">ถอดรหัส</span></div>
+<p class="mock-label">เลือกไฟล์กุญแจ (.seckey)</p><span class="mock-file is-key is-small anim-drop d1"><span class="mock-ext">KEY</span> กุญแจของฉัน.seckey</span>
+<p class="mock-label">รหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
+<span class="mock-btn anim-tap d5">ถอดรหัส</span>
+</div></div></div>
+</div>
+<div class="howto-side">
+<ol class="howto-steps">
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>เสียบ USB เข้ากับคอมพิวเตอร์ ในแท็บ ‘สร้างกุญแจ [ต้านควอนตัม]’ ของ Chrome หรือ Edge ตั้งรหัสผ่านไฟล์กุญแจ แล้วกด ‘สร้างกุญแจใหม่’</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ในขั้นที่ 2 กด ‘เก็บลง USB’ แล้วเลือก USB ในหน้าต่างบันทึกและบันทึก ในแอป Android จะใช้ ‘เก็บลงแท็ก NFC’ เพื่อเก็บลงแท็กได้ (เร็ว ๆ นี้)</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>เก็บลง USB อีกอันเป็นกุญแจสำรอง แล้วเก็บสองอันไว้คนละที่ ลบไฟล์กุญแจที่ดาวน์โหลดไว้ในคอมพิวเตอร์</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>เมื่อเปิดไฟล์ ให้เสียบ USB กด ‘เลือกไฟล์กุญแจ (.seckey)’ เลือกไฟล์ใน USB แล้วใส่รหัสผ่านไฟล์กุญแจ</span></button></li>
+</ol>
+<p class="howto-ok"><strong>เห็นแบบนี้แปลว่าสำเร็จ</strong><span>จะเห็นข้อความ ‘เก็บแล้วและอ่านซ้ำเพื่อยืนยัน’ เมื่อเห็นข้อความนี้แล้วจึงถอด USB อย่างปลอดภัย</span></p>
+<div class="howto-timer" aria-hidden="true"><span></span></div>
+<div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> ขั้นตอนก่อนหน้า</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> หยุดชั่วคราว</span><span class="howto-label-play"><span aria-hidden="true">▶</span> เล่น</span></button><button type="button" data-howto-next>ขั้นตอนถัดไป <span aria-hidden="true">→</span></button></div>
+<a class="btn btn-primary howto-cta" href="./app/#/keys">ไปทำกุญแจ USB <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<p class="detail-limit"><strong>กุญแจแท็ก NFC จะมาเร็ว ๆ นี้</strong> เมื่อแอป Android เปิดตัว ให้กด ‘เก็บลงแท็ก NFC’ แล้วแตะแท็กที่หลังโทรศัพท์เพื่อทำกุญแจ เนื้อหาในแท็กและ USB ทั่วไปคัดลอกได้ จึงควรตั้งรหัสผ่านไฟล์กุญแจให้ยาว และอย่าวางกุญแจทิ้งไว้</p>
+</div></section>
+
+<section class="section-pad section-white howto-section" id="guide-phone" role="tabpanel" data-guide-panel aria-labelledby="guide-phone-title"><div class="container">
+<p class="section-kicker">05 / PHONE APPROVAL · COMING SOON</p>
+<div class="section-intro"><div><h2 id="guide-phone-title">เปิดไฟล์บน PC ด้วยกุญแจที่โทรศัพท์</h2></div><p>เมื่อ PC ไม่มีเครื่องอ่าน NFC ให้แตะกุญแจที่โทรศัพท์เพื่อเปิดไฟล์บน PC กุญแจส่วนตัวจะไม่ออกจากโทรศัพท์ ฟีเจอร์นี้จะมาพร้อมแอปโทรศัพท์เร็ว ๆ นี้</p></div>
+<div class="howto" data-howto>
+<div class="howto-stage" aria-hidden="true">
+<div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>หน้าจอ PC</span></div><div class="mock-body">
+<span class="mock-chip">เร็ว ๆ นี้</span>
+<p class="mock-title">เปิดด้วยกุญแจในโทรศัพท์</p>
+<span class="mock-file is-sec anim-drop d1"><span class="mock-ext">SEC</span> สัญญา.sec</span>
+<span class="mock-btn anim-tap d3">ขอผ่าน Bluetooth</span>
+</div></div></div>
+<div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>หน้าจอโทรศัพท์</span></div><div class="mock-body">
+<p class="mock-title">อนุมัติให้เปิดไฟล์บน PC</p>
+<span class="mock-btn anim-tap d1">รอผ่าน Bluetooth</span>
+<span class="mock-key anim-pop d3">7K2M</span>
+<p class="mock-hint anim-fade d4">บน PC ให้เลือกหมายเลขเดียวกับบนโทรศัพท์</p>
+</div></div></div>
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>หน้าจอโทรศัพท์</span></div><div class="mock-body">
+<p class="mock-title">รหัสบนหน้าจอ PC (12 ตัว)</p>
+<div class="mock-field is-text"><span class="mock-paste anim-type d1">K7QX-4M2A-9TRW</span></div>
+<p class="mock-hint anim-fade d3">ใส่เฉพาะรหัสบนหน้าจอ PC ที่อยู่ตรงหน้าคุณ</p>
+</div></div></div>
+<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>หน้าจอโทรศัพท์</span></div><div class="mock-body">
+<span class="mock-file is-key anim-drop d1"><span class="mock-ext">NFC</span> แตะแท็กที่หลังโทรศัพท์</span>
+<p class="mock-label">รหัสผ่านไฟล์กุญแจ</p><div class="mock-field"><span class="mock-dots anim-type d2"></span></div>
+<span class="mock-btn anim-tap d4">อนุมัติไฟล์นี้ไฟล์เดียว</span>
+<p class="mock-success anim-pop d5">ไฟล์เปิดบน PC</p>
+</div></div></div>
+</div>
+<div class="howto-side">
+<ol class="howto-steps">
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>บน PC ใส่ไฟล์ที่ล็อกด้วยกุญแจสาธารณะของคุณ แล้วกด ‘ขอผ่าน Bluetooth’ ใต้ ‘เปิดด้วยกุญแจในโทรศัพท์’</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>ในหน้า ‘อนุมัติ PC’ ของแอปโทรศัพท์ กด ‘รอผ่าน Bluetooth’ แล้วเลือกหมายเลขเดียวกับบนโทรศัพท์จากรายการบน PC</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>พิมพ์รหัสยืนยัน 12 ตัวบนหน้าจอ PC ลงในโทรศัพท์ด้วยตัวเอง</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>แตะแท็ก NFC ที่โทรศัพท์หรือเสียบกุญแจ USB ใส่รหัสผ่านไฟล์กุญแจ แล้วกด ‘อนุมัติไฟล์นี้ไฟล์เดียว’</span></button></li>
+</ol>
+<p class="howto-ok"><strong>เห็นแบบนี้แปลว่าสำเร็จ</strong><span>ไฟล์ต้นฉบับจะปรากฏบนหน้าจอ PC ถ้าไม่อนุมัติภายใน 3 นาที คำขอจะหายไป ให้เริ่มใหม่ตั้งแต่ต้น</span></p>
+<div class="howto-timer" aria-hidden="true"><span></span></div>
+<div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> ขั้นตอนก่อนหน้า</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> หยุดชั่วคราว</span><span class="howto-label-play"><span aria-hidden="true">▶</span> เล่น</span></button><button type="button" data-howto-next>ขั้นตอนถัดไป <span aria-hidden="true">→</span></button></div>
+<a class="btn btn-primary howto-cta" href="./security.html#security-layers">ดูว่าต้องยืนยันกี่ขั้น <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<p class="detail-limit">อย่าใส่รหัสที่คนอื่นบอกทางโทรศัพท์หรือแอปแชตเด็ดขาด ใส่เฉพาะรหัสจากหน้าจอ PC ที่คุณเปิดเองเท่านั้นจึงจะปลอดภัย การอนุมัติหนึ่งครั้งเปิดได้เฉพาะไฟล์เดียวที่เลือก และไฟล์ที่เปิดแล้วเรียกคืนไม่ได้</p>
+</div></section>
+
+<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">ถ้าติดขัด<br/> ดูตรงนี้</h2><p>จุดที่ผู้เริ่มต้นมักติดและวิธีแก้</p></div><div class="faq-list"><details><summary>กด ‘เข้ารหัส’ แล้วไม่ไปต่อ <span aria-hidden="true">+</span></summary><p>เกิดขึ้นเมื่อรหัสผ่านสั้นกว่า 12 ตัว สองช่องไม่ตรงกัน หรือรหัสผ่านง่ายเกินไป เช่น 1234 เหตุผลจะแสดงใกล้ปุ่ม ถ้าคิดไม่ออก ให้กด ‘สร้างวลีรหัสผ่านแบบสุ่ม’</p></details><details><summary>หาไฟล์ที่ดาวน์โหลดไม่เจอ <span aria-hidden="true">+</span></summary><p>ปกติจะอยู่ในโฟลเดอร์ดาวน์โหลด กดลูกศรชี้ลงที่มุมขวาบนของเบราว์เซอร์เพื่อดูไฟล์ที่เพิ่งได้รับ บนโทรศัพท์ให้ดูในส่วนดาวน์โหลดของแอป Files หรือ My Files</p></details><details><summary>ทำรหัสผ่านหรือไฟล์กุญแจหาย <span aria-hidden="true">+</span></summary><p>ไม่มีใครกู้คืนได้ รวมถึง SecureBox ถ้าผู้ส่งยังมีไฟล์ต้นฉบับ ให้ขอให้ล็อกใหม่ด้วยรหัสผ่านใหม่</p></details><details><summary>รหัสผ่านถูกแต่เปิดไม่ได้ <span aria-hidden="true">+</span></summary><p>ตรวจตัวพิมพ์ใหญ่และเล็ก ช่องว่างหน้าและหลัง และภาษาของแป้นพิมพ์ เปิด ‘แสดงรหัสผ่าน’ เพื่อดูตัวอักษรที่พิมพ์ ถ้ายังไม่ได้ ไฟล์อาจดาวน์โหลดไม่ครบ ให้ดาวน์โหลดใหม่</p></details><details><summary>แนบไฟล์ต้นฉบับในอีเมลไม่ได้หรือ <span aria-hidden="true">+</span></summary><p>การส่งไฟล์ต้นฉบับก็เหมือนไม่ได้ล็อก ให้แนบเฉพาะไฟล์ .zip ที่ดาวน์โหลดใหม่ ไฟล์ต้นฉบับไม่ถูกลบและยังอยู่ในคอมพิวเตอร์ของคุณ</p></details><details><summary>ทำบนโทรศัพท์ได้ไหม <span aria-hidden="true">+</span></summary><p>ได้ ล็อกและเปิดไฟล์ในเบราว์เซอร์บนโทรศัพท์ได้เช่นกัน ถ้าไฟล์ใหญ่ หน่วยความจำของโทรศัพท์อาจไม่พอ ให้ใช้คอมพิวเตอร์ กุญแจ USB ทำได้ง่ายที่สุดใน Chrome หรือ Edge บนคอมพิวเตอร์</p></details></div></div></section>
 </main><footer class="footer"><div class="container footer-grid">
 <div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>ตั้งแต่วินาทีที่แชร์ไฟล์สำคัญ</p></div>
 <div class="footer-links"><a href="./app/">เข้ารหัสบนเว็บฟรี</a><a href="./features.html">ฟีเจอร์หลัก</a><a href="./stories.html">ตัวอย่างการใช้งาน</a><a href="./pricing.html">แพ็กเกจราคา</a><a href="./open-sec.html">เปิดไฟล์ SEC</a><a href="./guide.html">วิธีใช้</a><a href="./incidents.html">เหตุการณ์จริง</a></div>
