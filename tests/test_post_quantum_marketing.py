@@ -39,7 +39,9 @@ class PostQuantumDetail(unittest.TestCase):
         rows = dict(re.findall(r'<th scope="row">([^<]+)</th><td>([^<]+)</td>', self.body))
         self.assertEqual(rows.get("Web"), "적용 완료 · 추가 검증 중 (Chrome에서 확인)")
         self.assertEqual(rows.get("Windows"), "개발 중")
-        for name in ("macOS", "Android", "iOS", "iPadOS"):
+        for name in ("macOS", "Android"):
+            self.assertEqual(rows.get(name), "개발 중", name)
+        for name in ("iOS", "iPadOS"):
             self.assertEqual(rows.get(name), "지원 예정", name)
 
     def test_public_tool_gate_matches_user_decision(self):

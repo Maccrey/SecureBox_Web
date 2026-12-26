@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_i18n  # noqa: E402
 
 LANGS = ["en", "ja", "zh-CN", "zh-TW", "fil", "th", "ru"]
-GUIDES = ("guide-password", "guide-recipient", "guide-decrypt")
+GUIDES = ("guide-password", "guide-recipient", "guide-decrypt", "guide-physical", "guide-phone")
 NAV_PAGES = ("index.html", "incidents.html", "features.html", "stories.html", "pricing.html",
              "security.html", "encryption.html", "open-sec.html", "guide.html")
 BANNED = ("군사급", "해킹 불가능", "완벽한 보안", "절대 뚫리지", "100% 안전")
@@ -39,7 +39,7 @@ class GuidePage(unittest.TestCase):
             for sid in GUIDES:
                 self.assertIsNotNone(section(page, sid), f"{code}:{sid}")
 
-    def test_three_animated_guides_have_matching_frames_and_steps(self):
+    def test_animated_guides_have_matching_frames_and_steps(self):
         for sid in GUIDES:
             with self.subTest(guide=sid):
                 body = section(self.html, sid)
@@ -143,7 +143,7 @@ class GuideFollowUp(unittest.TestCase):
 class GuidePicker(unittest.TestCase):
     """2026-12-09 사용자 요청: 한 페이지에 다 보이지 않고 선택한 애니메이션만, 기본은 비밀번호 방식."""
 
-    def test_picker_lists_three_guides_with_password_default(self):
+    def test_picker_lists_all_guides_with_password_default(self):
         html = read("guide.html")
         picker = re.search(r'<div class="guide-picker"[\s\S]*?</div>', html)
         self.assertIsNotNone(picker)

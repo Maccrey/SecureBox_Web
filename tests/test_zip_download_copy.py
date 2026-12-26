@@ -27,9 +27,9 @@ class ZipDownloadCopy(unittest.TestCase):
                 self.assertIn(".zip 다운로드 후 첨부", page)
                 self.assertIn("설명서", page)
 
-    def test_recipient_guide_unzips_first(self):
+    def test_recipient_guide_takes_zip_as_is(self):
         page = read("open-sec.html")
-        self.assertIn("받은 .zip 풀기", page)
+        self.assertIn("압축을 풀지 않아도", page)
         self.assertIn("복호화 설명서", page)
 
     def test_faq_and_pricing_mention_zip(self):

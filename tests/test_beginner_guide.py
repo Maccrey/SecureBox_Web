@@ -1,0 +1,102 @@
+"""초보자용 사용 방법과 새 기능 안내 계약.
+
+- 사용 방법은 쉬운 말 풀이, 5가지 상황별 안내, 막힐 때 해결 방법을 함께 준다.
+- 화면 단추 이름은 실제 앱 문구와 같아야 그대로 따라 할 수 있다.
+- 출시 전 기능(NFC·휴대폰 승인·주소록)은 '출시 준비 중'으로만 적고, 한계를 함께 적는다.
+"""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LANGS = ["en", "ja", "zh-CN", "zh-TW", "fil", "th", "ru"]
+BANNED = ("군사급", "해킹 불가능", "완벽한 보안", "복제 불가", "복제할 수 없", "하드월렛과 같은 보안", "100% 안전")
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def block(html, tag, eid):
+    m = re.search(r'<%s\b[^>]*id="%s"[\s\S]*?</%s>' % (tag, eid, tag), html)
+    return m.group(0) if m else ""
+
+
+class BeginnerGuide(unittest.TestCase):
+    def setUp(self):
+        self.html = read("guide.html")
+
+    def test_plain_words_come_before_the_steps(self):
+        start = block(self.html, "section", "guide-start")
+        for word in (".sec 파일", ".zip 파일", "비밀번호", "공개키", "키 파일(.seckey)"):
+            self.assertIn(f"<dt>{word}</dt>", start)
+        self.assertLess(self.html.index('id="guide-start"'), self.html.index('class="guide-picker"'))
+
+    def test_every_guide_says_how_to_know_it_worked(self):
+        for sid in ("guide-password", "guide-recipient", "guide-decrypt", "guide-physical", "guide-phone"):
+            self.assertIn('class="howto-ok"', block(self.html, "section", sid), sid)
+
+    def test_zip_can_be_opened_without_unpacking(self):
+        self.assertIn("압축을 풀지 않아도", block(self.html, "section", "guide-decrypt"))
+
+    def test_unreleased_parts_are_marked(self):
+        self.assertIn("출시 준비 중", block(self.html, "section", "guide-phone"))
+        self.assertIn("출시 준비 중", block(self.html, "section", "guide-physical"))
+
+    def test_common_problems_have_answers(self):
+        help_ = block(self.html, "section", "guide-help")
+        self.assertGreaterEqual(help_.count("<details>"), 6)
+        for term in ("12자", "다운로드 폴더", "복구할 수 없습니다", "무작위 패스프레이즈 만들기"):
+            self.assertIn(term, help_)
+
+    def test_button_names_match_the_tool(self):
+        # 앱 저장소가 옆에 있을 때만 확인한다(이 저장소만 받은 곳에서는 건너뛴다).
+        path = ROOT.parent / "SecureBox" / "apps/web/src/i18n"
+        if not path.exists():
+            self.skipTest("SecureBox 저장소 없음")
+        keys = {
+            "guide-password": ["encrypt.run", "pw.generate", "encrypt.method.password", "encrypt.step.files"],
+            "guide-recipient": ["nav.keys", "keys.generate", "keys.copy", "encrypt.method.recipient"],
+            "guide-decrypt": ["decrypt.run", "nav.decrypt", "preview.open"],
+            "guide-physical": ["physical.usbWrite", "physical.nfcWrite", "decrypt.selectKey"],
+            "guide-phone": ["phone.heading", "phone.viaBluetooth", "nav.approve", "approve.listen", "approve.run"],
+        }
+        for code, page in [("ko", "guide.html")] + [(c, f"{c}/guide.html") for c in LANGS]:
+            words, html = json.loads((path / f"{code}.json").read_text(encoding="utf-8")), read(page)
+            for sid, names in keys.items():
+                steps = re.search(r'<ol class="howto-steps">[\s\S]*?</ol>', block(html, "section", sid)).group(0)
+                steps = steps.replace("&amp;", "&")
+                for k in names:
+                    with self.subTest(lang=code, key=k):
+                        self.assertIn(words[k], steps)
+
+
+class NewFeatureCopy(unittest.TestCase):
+    def test_feature_cards_state_release_status(self):
+        page = read("features.html")
+        for eid in ("physical-key", "phone-approval", "key-contacts", "my-public-key"):
+            card = block(page, "article", eid)
+            self.assertIn("출시 준비 중", card, eid)
+            self.assertIn('class="detail-limit"', card, eid)
+        for lang in LANGS:
+            self.assertIn('id="phone-approval"', read(f"{lang}/features.html"))
+
+    def test_layers_are_explained_with_limits(self):
+        layers = block(read("security.html"), "section", "security-layers")
+        for term in ("가진 것", "아는 것", "12자", "2단계", "3단계", "복사할 수 있", "악성코드"):
+            self.assertIn(term, layers)
+
+    def test_home_introduces_new_features(self):
+        news = block(read("index.html"), "section", "whats-new")
+        self.assertIn('href="./guide.html"', news)
+        self.assertIn("출시 준비 중", news)
+
+    def test_no_exaggeration(self):
+        for page in ("guide.html", "features.html", "security.html", "index.html"):
+            for word in BANNED:
+                self.assertNotIn(word, read(page), page)
+
+
+if __name__ == "__main__":
+    unittest.main()
