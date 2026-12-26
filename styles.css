@@ -566,3 +566,6 @@ html:lang(ja) body,html:lang(ja) body *,html:lang(zh) body,html:lang(zh) body *{
 .howto-section .howto+.detail-limit{margin-top:26px;font-size:14px;line-height:1.8;color:#5b6b70}
 .subhero .subhero-actions+.detail-limit{margin-top:22px}
 @media(max-width:650px){.feature-grid.is-two{grid-template-columns:1fr}}
+.mock-qr{display:block;width:96px;margin:8px auto;padding:0;background:#fff;color:#071721;border-radius:8px;overflow:hidden}
+.howto-section .detail-limit+.detail-limit{margin-top:14px;font-size:14px;line-height:1.8;color:#5b6b70}
+.mock-qr svg{display:block;width:100%;height:auto}

@@ -44,6 +44,19 @@ class BeginnerGuide(unittest.TestCase):
         self.assertIn("출시 준비 중", block(self.html, "section", "guide-phone"))
         self.assertIn("출시 준비 중", block(self.html, "section", "guide-physical"))
 
+    def test_remembered_devices_keep_the_checks(self):
+        # 자동 연결은 설치형 앱에서만 되고, 파일마다의 확인과 해제 방법을 함께 적는다.
+        phone = block(self.html, "section", "guide-phone")
+        for term in ("QR 코드와 열쇠, 비밀번호는 파일마다 다시 확인", "‘관리’에서", "‘연결 해제’", "웹 브라우저에서는 매번", "카메라를 쓸 수 없으면"):
+            self.assertIn(term, phone)
+        path = ROOT.parent / "SecureBox" / "apps/web/src/i18n"
+        if not path.exists():
+            self.skipTest("SecureBox 저장소 없음")
+        for code in LANGS:
+            words, html = json.loads((path / f"{code}.json").read_text(encoding="utf-8")), block(read(f"{code}/guide.html"), "section", "guide-phone")
+            for k in ("nav.manage", "paired.forget"):
+                self.assertIn(words[k], html, code)
+
     def test_common_problems_have_answers(self):
         help_ = block(self.html, "section", "guide-help")
         self.assertGreaterEqual(help_.count("<details>"), 6)
@@ -60,7 +73,7 @@ class BeginnerGuide(unittest.TestCase):
             "guide-recipient": ["nav.keys", "keys.generate", "keys.copy", "encrypt.method.recipient"],
             "guide-decrypt": ["decrypt.run", "nav.decrypt", "preview.open"],
             "guide-physical": ["physical.usbWrite", "physical.nfcWrite", "decrypt.selectKey"],
-            "guide-phone": ["phone.heading", "phone.viaBluetooth", "nav.approve", "approve.listen", "approve.run"],
+            "guide-phone": ["phone.heading", "phone.viaBluetooth", "nav.approve", "approve.listen", "approve.scan", "approve.run"],
         }
         for code, page in [("ko", "guide.html")] + [(c, f"{c}/guide.html") for c in LANGS]:
             words, html = json.loads((path / f"{code}.json").read_text(encoding="utf-8")), read(page)
@@ -84,7 +97,7 @@ class NewFeatureCopy(unittest.TestCase):
 
     def test_layers_are_explained_with_limits(self):
         layers = block(read("security.html"), "section", "security-layers")
-        for term in ("가진 것", "아는 것", "12자", "2단계", "3단계", "복사할 수 있", "악성코드"):
+        for term in ("가진 것", "아는 것", "QR 코드", "2단계", "3단계", "복사할 수 있", "악성코드"):
             self.assertIn(term, layers)
 
     def test_home_introduces_new_features(self):
