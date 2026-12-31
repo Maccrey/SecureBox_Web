@@ -36,7 +36,7 @@
 </div></section>
 <section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
 <p class="section-kicker" id="guide-picker-title">請選擇現在要做的事</p>
-<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>密碼方式加密</strong><span class="guide-picker-desc">第一次用，先看這個</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>收件人公鑰加密</strong><span class="guide-picker-desc">經常與同一個人往來時</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>解密收到的檔案</strong><span class="guide-picker-desc">收到 .zip 或 .sec 檔案時</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>製作隨身碟鑰匙</strong><span class="guide-picker-desc">把隨身碟當成真正的鑰匙</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>製作 NFC 鑰匙</strong><span class="guide-picker-desc">從購卡規格到製作步驟</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>用手機開啟電腦上的檔案</strong><span class="guide-picker-desc">即將推出</span></a></div>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>密碼方式加密</strong><span class="guide-picker-desc">第一次用，先看這個</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>收件人公鑰加密</strong><span class="guide-picker-desc">現在可建立金鑰 · 鎖定即將推出</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>解密收到的檔案</strong><span class="guide-picker-desc">收到 .zip 或 .sec 檔案時</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>製作隨身碟鑰匙</strong><span class="guide-picker-desc">把隨身碟當成真正的鑰匙</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>製作 NFC 鑰匙</strong><span class="guide-picker-desc">從購卡規格到製作步驟</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>用手機開啟電腦上的檔案</strong><span class="guide-picker-desc">即將推出</span></a></div>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
@@ -44,32 +44,25 @@
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
-<div class="mock-tabs"><span>建立金鑰［抗量子］</span><span class="is-on">加密</span><span>解密</span></div>
+<div class="mock-tabs"><span class="is-on">加密</span><span>解密</span><span>建立金鑰［抗量子］</span></div>
 <p class="mock-title">選擇要傳送的檔案</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">將檔案拖曳到這裡，或使用下方按鈕選擇。</span><span class="mock-file anim-drop d1"><span class="mock-ext">PDF</span>合約.pdf</span></div>
 <p class="mock-count anim-fade d3">1 個項目 · 共 2.4 MB</p>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
-<div class="mock-done-row"><span class="mock-check"></span>選擇要傳送的檔案<span class="mock-file is-small"><span class="mock-ext">PDF</span>合約.pdf</span></div>
-<p class="mock-title">選擇上鎖方式</p>
-<div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span>密碼方式</div>
-<div class="mock-radio"><span class="mock-dot"></span>收件人公鑰（抗量子）</div>
-<p class="mock-hint anim-fade d3">透過電話或簡訊另外把密碼告訴收件人。</p>
-</div></div></div>
-<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
 <p class="mock-title">設定密碼</p>
 <p class="mock-label">密碼</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">確認密碼</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div>
-<p class="mock-hint anim-fade d5">建議使用較長的隨機密語。</p>
+<p class="mock-hint anim-fade d5">想不出來時，應用程式會幫您產生。</p>
 </div></div></div>
-<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
 <span class="mock-btn anim-tap d1">加密</span>
 <div class="mock-progress"><span class="anim-fill d1"></span></div>
 <p class="mock-muted anim-fade d1">正在此瀏覽器內加密</p>
 <p class="mock-success anim-pop d4">加密完成。</p>
 <div class="mock-zip anim-pop d5"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span>合約.zip</span><span class="mock-zip-items"><span class="mock-file is-small is-sec"><span class="mock-ext">SEC</span>合約.sec</span><span class="mock-file is-small"><span class="mock-ext">MD</span>解密說明.md</span></span></div>
 </div></div></div>
-<div class="howto-frame" data-frame="5"><div class="mock-people">
+<div class="howto-frame" data-frame="4"><div class="mock-people">
 <div class="mock-person"><span class="mock-avatar"></span><strong>寄件人</strong></div>
 <div class="mock-lanes">
 <div class="mock-lane"><span class="mock-lane-label">郵件·通訊軟體</span><span class="mock-travel anim-travel d1"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span>合約.zip</span></span></div>
@@ -80,11 +73,10 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>開啟免費網頁工具，點選「加密」分頁。把檔案拖到「選擇要傳送的檔案」，或按按鈕選擇。</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>按「密碼方式」，隨後會出現輸入密碼的欄位。</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>在兩個欄位中輸入相同的、至少 12 個字元的密碼。想不出來時，按「產生隨機密碼片語」，並把產生的密碼寫在紙上。</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>按「加密」，稍等片刻，再按出現的下載按鈕，取得 .zip 檔案。</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>把 .zip 檔案附在郵件或即時通訊中傳送。密碼請用電話、簡訊等其他方式另外告知。</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>開啟免費網頁工具，點選「加密」分頁。把檔案拖到「選擇要傳送的檔案」，或按按鈕選擇，然後按「下一步」。</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>在兩個欄位中輸入相同的、至少 12 個字元的密碼。想不出來時，按「幫我產生安全的密碼」，並把產生的密碼寫在紙上。都填好後按「下一步」。</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>在「確認並加密」中查看所選內容，然後按「加密」。稍等片刻，再按出現的下載按鈕，取得 .zip 檔案。</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>把 .zip 檔案附在郵件或即時通訊中傳送。密碼請用電話、簡訊等其他方式另外告知。</span></button></li>
 </ol>
 <p class="howto-ok"><strong>看到這個就成功了</strong><span>會出現「加密完成。」和下載按鈕。下載資料夾裡有 .zip 檔案就完成了。原始檔案仍保留在原處。</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
@@ -95,13 +87,13 @@
 </div></section>
 
 <section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
-<p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
-<div class="section-intro"><div><h2 id="guide-recipient-title">用收件人公鑰（抗量子）加密</h2></div><p>不必另外傳遞密碼。收件人先建立金鑰並把公鑰傳給你後，檔案會被鎖定為只有該金鑰的持有者能開啟。金鑰保護採用 ML-KEM-768 與 X25519 結合的混合方式。</p></div>
+<p class="section-kicker">02 / RECIPIENT PUBLIC KEY · LOCKING COMING SOON</p>
+<div class="section-intro"><div><h2 id="guide-recipient-title">用收件人公鑰（抗量子）加密</h2></div><p>不必另外傳遞密碼。收件人先建立金鑰並把公鑰傳給你後，檔案會被鎖定為只有該金鑰的持有者能開啟。建立金鑰和開啟收到的檔案現在就能在免費網頁工具中完成，用公鑰鎖定的功能將與登入功能一起推出。金鑰保護採用 ML-KEM-768 與 X25519 結合的混合方式。</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
 <span class="mock-who is-other">收件人的畫面</span>
-<div class="mock-tabs"><span class="is-on">建立金鑰［抗量子］</span><span>加密</span><span>解密</span></div>
+<div class="mock-tabs"><span>加密</span><span>解密</span><span class="is-on">建立金鑰［抗量子］</span></div>
 <p class="mock-label">金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">確認金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">建立新金鑰</span>
@@ -124,7 +116,7 @@
 </div><p class="mock-caution anim-fade d5">只傳送公鑰（或公鑰檔案 .secpub）。</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
 <span class="mock-who">寄件人的畫面</span>
-<div class="mock-tabs"><span>建立金鑰［抗量子］</span><span class="is-on">加密</span><span>解密</span></div>
+<div class="mock-tabs"><span class="is-on">加密</span><span>解密</span><span>建立金鑰［抗量子］</span></div>
 <div class="mock-done-row"><span class="mock-check"></span>選擇要傳送的檔案<span class="mock-file is-small"><span class="mock-ext">PDF</span>合約.pdf</span></div>
 <div class="mock-radio"><span class="mock-dot"></span>密碼方式</div>
 <div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span>收件人公鑰（抗量子）</div>
@@ -143,13 +135,13 @@
 <li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>收件人：在「建立金鑰［抗量子］」分頁輸入兩次金鑰檔案密碼，然後按「建立新金鑰」。</span></button></li>
 <li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>收件人：下載金鑰檔案（.seckey）並妥善保管。它就像家裡的鑰匙，不要傳給任何人。</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>收件人：按「複製公鑰」，把以 SBPK1- 開頭的一長串文字傳給寄件人。公鑰可以透過即時通訊傳送。</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>寄件人：在「加密」分頁選擇檔案，按「收件人公鑰（抗量子）」，再貼上收到的公鑰。</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>寄件人（即將推出）：登入後在「加密」分頁選擇檔案，按「收件人公鑰（抗量子）」，再貼上收到的公鑰。</span></button></li>
 <li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>寄件人：按「加密」，下載 .zip 並傳送。不需要另外告知密碼。</span></button></li>
 </ol>
 <p class="howto-ok"><strong>看到這個就成功了</strong><span>會出現「不必另外傳送密碼。」。只有給您公鑰的人才能開啟這個檔案，連您自己也打不開。如果自己也要開啟，請把自己的公鑰一起放入。</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> 上一步</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> 暫停</span><span class="howto-label-play"><span aria-hidden="true">▶</span> 播放</span></button><button type="button" data-howto-next>下一步 <span aria-hidden="true">→</span></button></div>
-<div class="howto-cta-row"><a class="btn btn-primary howto-cta" href="./app/#/keys">收件人：建立金鑰 <span aria-hidden="true">↗</span></a><a class="btn btn-secondary howto-cta" href="./app/#/encrypt">寄件人：加密 <span aria-hidden="true">↗</span></a></div>
+<a class="btn btn-primary howto-cta" href="./app/#/keys">提前建立金鑰 <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </div></section>
@@ -166,7 +158,7 @@
 <p class="mock-muted anim-fade d4">不解壓縮，直接放入也可以。</p>
 </div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
-<div class="mock-tabs"><span>建立金鑰［抗量子］</span><span>加密</span><span class="is-on">解密</span></div>
+<div class="mock-tabs"><span>加密</span><span class="is-on">解密</span><span>建立金鑰［抗量子］</span></div>
 <p class="mock-title">選擇 .sec 檔案</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">將檔案拖曳到這裡，或使用下方按鈕選擇。</span><span class="mock-file is-zip anim-drop d1"><span class="mock-ext">ZIP</span>合約.zip</span></div>
 </div></div></div>
@@ -208,11 +200,11 @@
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-physical" role="tabpanel" data-guide-panel aria-labelledby="guide-physical-title"><div class="container">
 <p class="section-kicker">04 / USB KEY</p>
-<div class="section-intro"><div><h2 id="guide-physical-title">把隨身碟當作鑰匙使用</h2></div><p>把金鑰檔案存入隨身碟而不是電腦，並另外保管。開啟用自己公鑰鎖定的檔案時，隨身碟和密碼兩樣都需要。</p></div>
+<div class="section-intro"><div><h2 id="guide-physical-title">把隨身碟當作鑰匙使用</h2></div><p>把金鑰檔案存入隨身碟而不是電腦，並另外保管。開啟用自己公鑰鎖定的檔案時，隨身碟和密碼兩樣都需要。製作鑰匙和開啟檔案現在就可以使用。讓別人用您的公鑰鎖定檔案的功能將與登入功能一起推出。</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">建立金鑰［抗量子］</span><span>加密</span><span>解密</span></div>
+<div class="mock-tabs"><span>加密</span><span>解密</span><span class="is-on">建立金鑰［抗量子］</span></div>
 <p class="mock-label">金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">確認金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">建立新金鑰</span>
@@ -225,7 +217,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="3"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">USB</span>平時用的鑰匙</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">USB</span>備用鑰匙</span></div></div><p class="mock-caution anim-fade d5">請把兩把放在不同的地方。如果都遺失了，誰也打不開。</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 免費網頁工具</span></div><div class="mock-body">
-<div class="mock-tabs"><span>建立金鑰［抗量子］</span><span>加密</span><span class="is-on">解密</span></div>
+<div class="mock-tabs"><span>加密</span><span class="is-on">解密</span><span>建立金鑰［抗量子］</span></div>
 <p class="mock-label">選擇金鑰檔案（.seckey）</p><span class="mock-file is-key is-small anim-drop d1"><span class="mock-ext">KEY</span>我的金鑰.seckey</span>
 <p class="mock-label">金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">解密</span>
@@ -267,7 +259,7 @@
 <div class="mock-done-row anim-pop d5"><span class="mock-check anim-check d5"></span>兩張以上</div>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 手機應用程式</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">建立金鑰［抗量子］</span><span>加密</span><span>解密</span></div>
+<div class="mock-tabs"><span>加密</span><span>解密</span><span class="is-on">建立金鑰［抗量子］</span></div>
 <p class="mock-label">金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">確認金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">建立新金鑰</span>
@@ -280,7 +272,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="4"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">NFC</span>平時用的鑰匙</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">NFC</span>備用鑰匙</span></div></div><p class="mock-caution anim-fade d5">請把兩把放在不同的地方。如果都遺失了，誰也打不開。</p></div>
 <div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 手機應用程式</span></div><div class="mock-body">
-<div class="mock-tabs"><span>建立金鑰［抗量子］</span><span>加密</span><span class="is-on">解密</span></div>
+<div class="mock-tabs"><span>加密</span><span class="is-on">解密</span><span>建立金鑰［抗量子］</span></div>
 <span class="mock-btn is-light anim-tap d1">從 NFC 標籤讀取</span>
 <p class="mock-label">金鑰檔案密碼</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">解密</span>
@@ -310,7 +302,7 @@
 <div><dt>金屬</dt><dd>如需貼在金屬物品上，請購買「抗金屬」產品。一般標籤在金屬上無法正常讀取。</dd></div>
 <div><dt>壽命</dt><dd>晶片廠商資料顯示，資料保存 10 年、可寫入 10 萬次（22°C 條件下）。用久的卡請更換新卡。</dd></div>
 <div><dt>數量</dt><dd>請購買兩張以上。一張日常使用，另一張作為備用鑰匙放在別處。</dd></div>
-<div><dt>手機</dt><dd>需要有 NFC 的 Android 8.0 或更新版本。目前還沒有 iPhone 應用程式。電腦和網頁瀏覽器無法直接讀卡，需使用手機核准。</dd></div>
+<div><dt>手機</dt><dd>需要有 NFC 的 Android 8.0 或更新版本。iPhone 應用程式也即將推出。電腦和網頁瀏覽器無法直接讀卡，需使用手機核准。</dd></div>
 </dl></div>
 <div class="key-spec is-avoid"><h3>請勿購買這些產品</h3><dl>
 <div><dt>125 kHz 卡</dt><dd>如 EM4100、TK4100、T5577 等門禁卡。頻率不同，手機無法讀取。</dd></div>
@@ -327,7 +319,7 @@
 
 <section class="section-pad section-white howto-section" id="guide-phone" role="tabpanel" data-guide-panel aria-labelledby="guide-phone-title"><div class="container">
 <p class="section-kicker">06 / PHONE APPROVAL · COMING SOON</p>
-<div class="section-intro"><div><h2 id="guide-phone-title">用手機上的鑰匙開啟電腦檔案</h2></div><p>電腦沒有 NFC 讀卡機時，把鑰匙靠近手機來開啟電腦上的檔案。私鑰不會離開手機。將與手機應用程式一起推出。</p></div>
+<div class="section-intro"><div><h2 id="guide-phone-title">用手機上的鑰匙開啟電腦檔案</h2></div><p>電腦沒有 NFC 讀卡機時，把鑰匙靠近手機來開啟電腦上的檔案。私鑰不會離開手機。手機應用程式中的這個畫面叫作「硬體錢包」。這是提供給已登入的 Pro 以上使用者的功能，將與手機應用程式一起推出。</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>電腦畫面</span></div><div class="mock-body">
@@ -337,7 +329,7 @@
 <span class="mock-btn anim-tap d3">透過藍牙請求</span>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>手機畫面</span></div><div class="mock-body">
-<p class="mock-title">核准在電腦上開啟檔案</p>
+<p class="mock-title">硬體錢包</p>
 <span class="mock-btn anim-tap d1">透過藍牙等待</span>
 <span class="mock-key anim-pop d3">4821</span>
 <p class="mock-hint anim-fade d4">在電腦上選擇與手機相同的編號。</p>
@@ -357,8 +349,8 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>在電腦上放入用您的公鑰鎖定的檔案，按「用手機上的金鑰開啟」下方的「透過藍牙請求」。</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>在手機應用程式的「核准電腦」畫面按下「透過藍牙等待」。在電腦顯示的清單中選擇與手機相同的號碼。只有第一次需要選擇號碼。</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>在電腦和手機上分別登入。在電腦上放入用您的公鑰鎖定的檔案，按「用手機上的金鑰開啟」下方的「透過藍牙請求」。</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>在手機應用程式的「硬體錢包」畫面按下「透過藍牙等待」。在電腦顯示的清單中選擇與手機相同的號碼。只有第一次需要選擇號碼。</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>在手機上按下「用相機掃描 QR 碼」，對準電腦畫面上的 QR 碼。如果無法使用相機，請輸入 QR 碼下方的 12 碼代碼。</span></button></li>
 <li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>把 NFC 標籤靠近手機或插入隨身碟鑰匙，輸入金鑰檔案密碼，然後按「僅核准這一個檔案」。</span></button></li>
 </ol>
@@ -368,11 +360,12 @@
 <a class="btn btn-primary howto-cta" href="./security.html#security-layers">查看具體要確認幾次 <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<p class="detail-limit"><strong>從第二次起不必選擇號碼。</strong> 電腦應用程式和手機應用程式會記住核准過一次的裝置，只要開啟「核准電腦」畫面就會直接連線。每個檔案仍會重新確認 QR 碼、金鑰和密碼。可在應用程式的「管理」中選擇已記住的裝置並「解除連線」。在網頁瀏覽器中每次都需要選擇裝置。</p>
+<p class="detail-limit"><strong>從第二次起不必選擇號碼。</strong> 電腦應用程式和手機應用程式會記住核准過一次的裝置，只要開啟「硬體錢包」畫面就會直接連線。每個檔案仍會重新確認 QR 碼、金鑰和密碼。可在應用程式的「設定」中選擇已記住的裝置並「解除連線」。在網頁瀏覽器中每次都需要選擇裝置。</p>
+<p class="detail-limit"><strong>如果是自己常用的電腦，請登記手機。</strong> 在電腦的「設定」中按「登記手機」，用手機掃描 QR 碼，再把手機上顯示的 6 位數字輸入電腦。之後不需要 QR 碼，只要在手機上確認鑰匙並核准。請不要在多人共用的電腦上登記。</p>
 <p class="detail-limit">切勿使用他人透過訊息傳來的 QR 碼或電話中告訴您的確認碼。只有您親自開啟的電腦畫面上的才安全。每次核准只會開啟所選的一個檔案，已開啟的檔案無法收回。</p>
 </div></section>
 
-<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">遇到問題，<br/>看這裡。</h2><p>新手常卡住的地方和解決方法。</p></div><div class="faq-list"><details><summary>按「加密」沒有反應<span aria-hidden="true">+</span></summary><p>密碼少於 12 個字元、兩個欄位不一致，或者密碼像 1234 那樣簡單時會這樣。按鈕附近會顯示原因。不好決定時，請按「產生隨機密碼片語」。</p></details><details><summary>找不到下載的檔案<span aria-hidden="true">+</span></summary><p>通常在下載資料夾裡。按瀏覽器右上角的向下箭頭，就能看到剛下載的檔案。在手機上，請在「檔案」或「我的檔案」應用程式的下載中尋找。</p></details><details><summary>密碼或金鑰檔案遺失了<span aria-hidden="true">+</span></summary><p>包括 SecureBox 在內，誰也無法復原。如果寄件人還保留著原始檔案，請對方用新密碼重新鎖定。</p></details><details><summary>密碼正確卻打不開<span aria-hidden="true">+</span></summary><p>請檢查大小寫、前後空格和輸入法語言。開啟「顯示密碼」可以看到輸入的內容。如果仍然不行，可能是檔案沒有下載完整，請重新下載。</p></details><details><summary>不能直接在郵件裡附上原始檔案嗎？<span aria-hidden="true">+</span></summary><p>傳送原始檔案等於沒有上鎖。請只附上新下載的 .zip 檔案。原始檔案不會被刪除，仍保留在您的電腦上。</p></details><details><summary>手機上也可以嗎？<span aria-hidden="true">+</span></summary><p>可以。在手機瀏覽器中也能鎖定和開啟檔案。檔案較大時手機記憶體可能不夠，請使用電腦。隨身碟鑰匙用電腦上的 Chrome 或 Edge 製作最方便。</p></details></div></div></section>
+<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">遇到問題，<br/>看這裡。</h2><p>新手常卡住的地方和解決方法。</p></div><div class="faq-list"><details><summary>「下一步」按鈕按不了<span aria-hidden="true">+</span></summary><p>按鈕旁邊會顯示還需要什麼。還沒有選擇檔案、密碼少於 12 個字元、兩個欄位不一致，或者密碼像 1234 那樣簡單時會這樣。不好決定時，請按「幫我產生安全的密碼」。</p></details><details><summary>找不到下載的檔案<span aria-hidden="true">+</span></summary><p>通常在下載資料夾裡。按瀏覽器右上角的向下箭頭，就能看到剛下載的檔案。在手機上，請在「檔案」或「我的檔案」應用程式的下載中尋找。</p></details><details><summary>密碼或金鑰檔案遺失了<span aria-hidden="true">+</span></summary><p>包括 SecureBox 在內，誰也無法復原。如果寄件人還保留著原始檔案，請對方用新密碼重新鎖定。</p></details><details><summary>密碼正確卻打不開<span aria-hidden="true">+</span></summary><p>請檢查大小寫、前後空格和輸入法語言。開啟「顯示密碼」可以看到輸入的內容。如果仍然不行，可能是檔案沒有下載完整，請重新下載。</p></details><details><summary>不能直接在郵件裡附上原始檔案嗎？<span aria-hidden="true">+</span></summary><p>傳送原始檔案等於沒有上鎖。請只附上新下載的 .zip 檔案。原始檔案不會被刪除，仍保留在您的電腦上。</p></details><details><summary>手機上也可以嗎？<span aria-hidden="true">+</span></summary><p>可以。在手機瀏覽器中也能鎖定和開啟檔案。檔案較大時手機記憶體可能不夠，請使用電腦。隨身碟鑰匙用電腦上的 Chrome 或 Edge 製作最方便。</p></details></div></div></section>
 </main><footer class="footer"><div class="container footer-grid">
 <div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>從分享重要檔案的那一刻起。</p></div>
 <div class="footer-links"><a href="./app/">免費網頁加密</a><a href="./features.html">主要功能</a><a href="./stories.html">應用情境</a><a href="./pricing.html">價格方案</a><a href="./open-sec.html">開啟 SEC 檔案</a><a href="./guide.html">使用方式</a><a href="./incidents.html">真實事故案例</a></div>

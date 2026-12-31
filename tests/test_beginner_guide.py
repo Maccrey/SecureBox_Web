@@ -62,20 +62,20 @@ class BeginnerGuide(unittest.TestCase):
     def test_remembered_devices_keep_the_checks(self):
         # 자동 연결은 설치형 앱에서만 되고, 파일마다의 확인과 해제 방법을 함께 적는다.
         phone = block(self.html, "section", "guide-phone")
-        for term in ("QR 코드와 열쇠, 비밀번호는 파일마다 다시 확인", "‘관리’에서", "‘연결 해제’", "웹 브라우저에서는 매번", "카메라를 쓸 수 없으면"):
+        for term in ("QR 코드와 열쇠, 비밀번호는 파일마다 다시 확인", "‘설정’에서", "‘연결 해제’", "웹 브라우저에서는 매번", "카메라를 쓸 수 없으면"):
             self.assertIn(term, phone)
         path = ROOT.parent / "SecureBox" / "apps/web/src/i18n"
         if not path.exists():
             self.skipTest("SecureBox 저장소 없음")
         for code in LANGS:
             words, html = json.loads((path / f"{code}.json").read_text(encoding="utf-8")), block(read(f"{code}/guide.html"), "section", "guide-phone")
-            for k in ("nav.manage", "paired.forget"):
+            for k in ("nav.settings", "paired.forget"):
                 self.assertIn(words[k], html, code)
 
     def test_common_problems_have_answers(self):
         help_ = block(self.html, "section", "guide-help")
         self.assertGreaterEqual(help_.count("<details>"), 6)
-        for term in ("12자", "다운로드 폴더", "복구할 수 없습니다", "무작위 패스프레이즈 만들기"):
+        for term in ("12자", "다운로드 폴더", "복구할 수 없습니다", "안전한 비밀번호 만들어 주기"):
             self.assertIn(term, help_)
 
     def test_button_names_match_the_tool(self):
@@ -84,7 +84,7 @@ class BeginnerGuide(unittest.TestCase):
         if not path.exists():
             self.skipTest("SecureBox 저장소 없음")
         keys = {
-            "guide-password": ["encrypt.run", "pw.generate", "encrypt.method.password", "encrypt.step.files"],
+            "guide-password": ["encrypt.run", "pw.generate", "encrypt.step.files", "encrypt.step.run", "steps.next"],
             "guide-recipient": ["nav.keys", "keys.generate", "keys.copy", "encrypt.method.recipient"],
             "guide-decrypt": ["decrypt.run", "nav.decrypt", "preview.open"],
             "guide-physical": ["physical.usbWrite", "decrypt.selectKey"],
@@ -104,12 +104,37 @@ class BeginnerGuide(unittest.TestCase):
 class NewFeatureCopy(unittest.TestCase):
     def test_feature_cards_state_release_status(self):
         page = read("features.html")
-        for eid in ("physical-key", "phone-approval", "key-contacts", "my-public-key"):
+        for eid in ("physical-key", "phone-approval", "key-contacts", "my-public-key", "phone-wallet", "folder-autolock", "large-files", "app-language"):
             card = block(page, "article", eid)
             self.assertIn("출시 준비 중", card, eid)
             self.assertIn('class="detail-limit"', card, eid)
         for lang in LANGS:
             self.assertIn('id="phone-approval"', read(f"{lang}/features.html"))
+
+    def test_new_cards_tell_the_plan_and_the_limits(self):
+        # 2026-12-31: 하드월렛, 지정 폴더 자동 암호화, 큰 파일의 범위와 한계를 앱과 같게 적는다.
+        page = read("features.html")
+        for eid, terms in {
+            "phone-wallet": ("하드월렛", "로그인", "Pro 이상", "20MB", "Wi-Fi", "개인키는 휴대폰을 떠나지 않습니다"),
+            "folder-autolock": ("Pro 이상", "원본을 지웁니다", "500MB", "앱이 닫혀 있는 동안", "누구도"),
+            "large-files": ("1GB", "20GB", "빈 공간"),
+            "app-language": ("8개 언어",),
+        }.items():
+            card = block(page, "article", eid)
+            for term in terms:
+                self.assertIn(term, card, eid)
+            for lang in LANGS:
+                self.assertIn(f'id="{eid}"', read(f"{lang}/features.html"))
+
+    def test_public_key_locking_waits_for_login(self):
+        # 2026-12-30 사용자 결정: 받는 사람 공개키로 잠그기는 로그인 사용자만. 공개 도구에는 아직 로그인이 없다.
+        recipient = block(read("guide.html"), "section", "guide-recipient")
+        self.assertIn("출시 준비 중", recipient)
+        self.assertNotIn('href="./app/#/encrypt"', recipient)
+        self.assertIn('href="./app/#/keys"', recipient)
+        for text in (block(read("encryption.html"), "section", "post-quantum"), block(read("guide.html"), "section", "guide-physical"),
+                     block(read("features.html"), "article", "physical-key"), read("app/index.html")):
+            self.assertRegex(text, r"공개키로 잠그[^.]*로그인[^.]*출시 준비 중")
 
     def test_layers_are_explained_with_limits(self):
         layers = block(read("security.html"), "section", "security-layers")
@@ -120,6 +145,8 @@ class NewFeatureCopy(unittest.TestCase):
         news = block(read("index.html"), "section", "whats-new")
         self.assertIn('href="./guide.html"', news)
         self.assertIn("출시 준비 중", news)
+        for eid in ("phone-wallet", "folder-autolock", "large-files"):
+            self.assertIn(f'href="./features.html#{eid}"', news)
 
     def test_no_exaggeration(self):
         for page in ("guide.html", "features.html", "security.html", "index.html"):
