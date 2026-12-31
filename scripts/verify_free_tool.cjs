@@ -15,7 +15,8 @@ const SECRET = "합성 테스트 계약서 내용 2026";
   const browser = await chromium.launch();
   const failures = [];
   for (const vp of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
-    const page = await browser.newPage({ viewport: vp, acceptDownloads: true });
+    const page = await browser.newPage({ viewport: vp, acceptDownloads: true, locale: "ko-KR" });
+    page.setDefaultTimeout(15000);
     const errors = [];
     const reqs = [];
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -24,22 +25,28 @@ const SECRET = "합성 테스트 계약서 내용 2026";
 
     await page.goto(BASE + "app/#/encrypt");
     await page.getByLabel("파일 선택").setInputFiles({ name: "계약서.txt", mimeType: "text/plain", buffer: Buffer.from(SECRET) });
+    const next = page.getByRole("button", { name: "다음", exact: true });
+    await next.click();
     await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD);
     await page.getByLabel("비밀번호 확인").fill(PASSWORD);
+    await next.click();
     await page.getByRole("button", { name: "암호화하기" }).click();
-    let dl = page.waitForEvent("download");
+    let dl = page.waitForEvent("download", { timeout: 20000 });
     await page.getByRole("button", { name: /다운로드 · / }).click({ timeout: 60000 });
-    const sec = fs.readFileSync(await (await dl).path());
-    if (sec.subarray(0, 8).toString("latin1") !== "SECBOX\r\n") failures.push(`${vp.width}: .sec 매직 불일치`);
+    // 기본은 .sec와 설명서를 묶은 .zip이다. 받는 사람처럼 풀지 않고 그대로 연다.
+    const pack = await dl;
+    const sec = fs.readFileSync(await pack.path());
+    if (!pack.suggestedFilename().endsWith(".zip")) failures.push(`${vp.width}: 전달 패키지가 .zip이 아님`);
+    if (!sec.includes(Buffer.from("SECBOX\r\n", "latin1"))) failures.push(`${vp.width}: .sec 매직 불일치`);
     if (sec.includes(Buffer.from(SECRET))) failures.push(`${vp.width}: 평문 노출`);
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `encrypt-${vp.width}.png`), fullPage: true });
 
     await page.goto(BASE + "app/#/decrypt");
-    await page.getByLabel(".sec 파일 선택").setInputFiles({ name: "계약서.sec", mimeType: "application/octet-stream", buffer: sec });
+    await page.getByLabel(".sec 파일 선택").setInputFiles({ name: "계약서.zip", mimeType: "application/zip", buffer: sec });
     await page.getByLabel("비밀번호", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "복호화하기" }).click();
     await page.getByText("인증이 끝난 파일 1개를 복원했습니다.").waitFor({ timeout: 60000 });
-    dl = page.waitForEvent("download");
+    dl = page.waitForEvent("download", { timeout: 20000 });
     await page.getByRole("button", { name: "다운로드: 계약서.txt" }).click();
     const plain = fs.readFileSync(await (await dl).path()).toString("utf8");
     if (plain !== SECRET) failures.push(`${vp.width}: 복호화 결과 불일치`);
@@ -58,7 +65,7 @@ const SECRET = "합성 테스트 계약서 내용 2026";
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `home-${vp.width}.png`), fullPage: true });
     await page.goto(BASE + "open-sec.html");
     await page.locator('a[href="./app/#/decrypt"]').first().click();
-    await page.getByRole("button", { name: "복호화하기" }).waitFor();
+    await page.getByText(".sec 파일 고르기").first().waitFor({ timeout: 10000 });
     await page.close();
     console.log(`viewport ${vp.width}: 요청 ${reqs.length}건 검사`);
   }

@@ -36,7 +36,7 @@
 </div></section>
 <section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
 <p class="section-kicker" id="guide-picker-title">いましたいことを選んでください</p>
-<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>パスワード方式で暗号化</strong><span class="guide-picker-desc">はじめてならこの方法から</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>受信者の公開鍵で暗号化</strong><span class="guide-picker-desc">同じ相手とよくやり取りするとき</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>受け取ったファイルを復号</strong><span class="guide-picker-desc">.zip や .sec ファイルを受け取ったとき</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>USBの鍵を作る</strong><span class="guide-picker-desc">USBメモリを本物の鍵のように使う</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>NFCの鍵を作る</strong><span class="guide-picker-desc">買うカードの仕様から作り方まで</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>スマートフォンでPCのファイルを開く</strong><span class="guide-picker-desc">公開準備中</span></a></div>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>パスワード方式で暗号化</strong><span class="guide-picker-desc">はじめてならこの方法から</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>受信者の公開鍵で暗号化</strong><span class="guide-picker-desc">キー作成は今すぐ ・ ロックは準備中</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>受け取ったファイルを復号</strong><span class="guide-picker-desc">.zip や .sec ファイルを受け取ったとき</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>USBの鍵を作る</strong><span class="guide-picker-desc">USBメモリを本物の鍵のように使う</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>NFCの鍵を作る</strong><span class="guide-picker-desc">買うカードの仕様から作り方まで</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>スマートフォンでPCのファイルを開く</strong><span class="guide-picker-desc">公開準備中</span></a></div>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
@@ -44,32 +44,25 @@
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
-<div class="mock-tabs"><span>キー作成［耐量子］</span><span class="is-on">暗号化</span><span>復号</span></div>
+<div class="mock-tabs"><span class="is-on">暗号化</span><span>復号</span><span>キー作成［耐量子］</span></div>
 <p class="mock-title">送るファイルを選ぶ</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">ここにファイルをドラッグするか、下のボタンで選択してください。</span><span class="mock-file anim-drop d1"><span class="mock-ext">PDF</span>契約書.pdf</span></div>
 <p class="mock-count anim-fade d3">1 件 · 合計 2.4 MB</p>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
-<div class="mock-done-row"><span class="mock-check"></span>送るファイルを選ぶ<span class="mock-file is-small"><span class="mock-ext">PDF</span>契約書.pdf</span></div>
-<p class="mock-title">ロック方法を選ぶ</p>
-<div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span>パスワード方式</div>
-<div class="mock-radio"><span class="mock-dot"></span>受信者の公開鍵(耐量子)</div>
-<p class="mock-hint anim-fade d3">受信者にはパスワードを電話や SMS で別に伝えます。</p>
-</div></div></div>
-<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
 <p class="mock-title">パスワードを決める</p>
 <p class="mock-label">パスワード</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">パスワード(確認)</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div>
-<p class="mock-hint anim-fade d5">長くランダムなパスフレーズをおすすめします。</p>
+<p class="mock-hint anim-fade d5">思いつかないときは、アプリが作ります。</p>
 </div></div></div>
-<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
 <span class="mock-btn anim-tap d1">暗号化する</span>
 <div class="mock-progress"><span class="anim-fill d1"></span></div>
 <p class="mock-muted anim-fade d1">このブラウザ内で暗号化しています</p>
 <p class="mock-success anim-pop d4">暗号化が完了しました。</p>
 <div class="mock-zip anim-pop d5"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span>契約書.zip</span><span class="mock-zip-items"><span class="mock-file is-small is-sec"><span class="mock-ext">SEC</span>契約書.sec</span><span class="mock-file is-small"><span class="mock-ext">MD</span>復号の説明書.md</span></span></div>
 </div></div></div>
-<div class="howto-frame" data-frame="5"><div class="mock-people">
+<div class="howto-frame" data-frame="4"><div class="mock-people">
 <div class="mock-person"><span class="mock-avatar"></span><strong>送信者</strong></div>
 <div class="mock-lanes">
 <div class="mock-lane"><span class="mock-lane-label">メール・メッセンジャー</span><span class="mock-travel anim-travel d1"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span>契約書.zip</span></span></div>
@@ -80,11 +73,10 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>無料 Web ツールを開き、「暗号化」タブを押します。「送るファイルを選ぶ」にファイルをドラッグするか、ボタンを押して選びます。</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>「パスワード方式」を押します。すると、パスワードを入れる欄が出ます。</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>12文字以上の同じパスワードを、2つの欄に入れます。思いつかないときは「ランダムなパスフレーズを作る」を押し、できたパスワードを紙に書いておきます。</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>「暗号化する」を押して少し待ち、出てきたダウンロードボタンを押して .zip ファイルを受け取ります。</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>メールやメッセンジャーに .zip ファイルを添付して送ります。パスワードは電話やSMSなど、別の方法で伝えます。</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>無料 Web ツールを開き、「暗号化」タブを押します。「送るファイルを選ぶ」にファイルをドラッグするか、ボタンを押して選び、「次へ」を押します。</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>12文字以上の同じパスワードを、2つの欄に入れます。思いつかないときは「安全なパスワードを作ってもらう」を押し、できたパスワードを紙に書いておきます。両方入れたら「次へ」を押します。</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>「確認して暗号化する」で選んだ内容を見て、「暗号化する」を押します。少し待ち、出てきたダウンロードボタンを押して .zip ファイルを受け取ります。</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>メールやメッセンジャーに .zip ファイルを添付して送ります。パスワードは電話やSMSなど、別の方法で伝えます。</span></button></li>
 </ol>
 <p class="howto-ok"><strong>こう表示されたら成功</strong><span>「暗号化が完了しました。」という文とダウンロードボタンが出ます。ダウンロードフォルダーに .zip ファイルがあれば終わりです。元のファイルはそのまま残っています。</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
@@ -95,13 +87,13 @@
 </div></section>
 
 <section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
-<p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
-<div class="section-intro"><div><h2 id="guide-recipient-title">受信者の公開鍵(耐量子)で暗号化する</h2></div><p>パスワードを別に伝える必要はありません。受信者が先にキーを作って公開鍵を送れば、そのキーの持ち主だけが開けるようにロックします。キーの保護には ML-KEM-768 と X25519 を組み合わせたハイブリッド方式を使います。</p></div>
+<p class="section-kicker">02 / RECIPIENT PUBLIC KEY · LOCKING COMING SOON</p>
+<div class="section-intro"><div><h2 id="guide-recipient-title">受信者の公開鍵(耐量子)で暗号化する</h2></div><p>パスワードを別に伝える必要はありません。受信者が先にキーを作って公開鍵を送れば、そのキーの持ち主だけが開けるようにロックします。キーの作成と受け取ったファイルを開くことは今の無料Webツールででき、公開鍵でロックする機能はログイン機能と一緒に公開準備中です。キーの保護には ML-KEM-768 と X25519 を組み合わせたハイブリッド方式を使います。</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
 <span class="mock-who is-other">受信者の画面</span>
-<div class="mock-tabs"><span class="is-on">キー作成［耐量子］</span><span>暗号化</span><span>復号</span></div>
+<div class="mock-tabs"><span>暗号化</span><span>復号</span><span class="is-on">キー作成［耐量子］</span></div>
 <p class="mock-label">キーファイルのパスワード</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">キーファイルのパスワード(確認)</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">新しいキーを作成</span>
@@ -124,7 +116,7 @@
 </div><p class="mock-caution anim-fade d5">公開鍵(または公開鍵ファイル .secpub)だけを送ります。</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
 <span class="mock-who">送信者の画面</span>
-<div class="mock-tabs"><span>キー作成［耐量子］</span><span class="is-on">暗号化</span><span>復号</span></div>
+<div class="mock-tabs"><span class="is-on">暗号化</span><span>復号</span><span>キー作成［耐量子］</span></div>
 <div class="mock-done-row"><span class="mock-check"></span>送るファイルを選ぶ<span class="mock-file is-small"><span class="mock-ext">PDF</span>契約書.pdf</span></div>
 <div class="mock-radio"><span class="mock-dot"></span>パスワード方式</div>
 <div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span>受信者の公開鍵(耐量子)</div>
@@ -143,13 +135,13 @@
 <li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>受信者：「キー作成［耐量子］」タブでキーファイルのパスワードを2回入れ、「新しいキーを作成」を押します。</span></button></li>
 <li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>受信者：キーファイル(.seckey)をダウンロードして大切に保管します。家の鍵と同じなので、誰にも送らないでください。</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>受信者：「公開鍵をコピー」を押し、SBPK1- で始まる長い文字を送信者に伝えます。公開鍵はメッセンジャーで送ってもかまいません。</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>送信者：「暗号化」タブでファイルを選び、「受信者の公開鍵(耐量子)」を押して、受け取った公開鍵を貼り付けます。</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>送信者（公開準備中）：ログインして「暗号化」タブでファイルを選び、「受信者の公開鍵(耐量子)」を押して、受け取った公開鍵を貼り付けます。</span></button></li>
 <li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>送信者：「暗号化する」を押し、.zip を受け取って送ります。パスワードを別に知らせる必要はありません。</span></button></li>
 </ol>
 <p class="howto-ok"><strong>こう表示されたら成功</strong><span>「パスワードを別に送る必要はありません。」という文が出ます。このファイルを開けるのは公開鍵をくれた人だけで、送った自分も開けません。自分も開きたい場合は、自分の公開鍵も一緒に入れてください。</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> 前の手順</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> 一時停止</span><span class="howto-label-play"><span aria-hidden="true">▶</span> 再生</span></button><button type="button" data-howto-next>次の手順 <span aria-hidden="true">→</span></button></div>
-<div class="howto-cta-row"><a class="btn btn-primary howto-cta" href="./app/#/keys">受信者：キーを作る <span aria-hidden="true">↗</span></a><a class="btn btn-secondary howto-cta" href="./app/#/encrypt">送信者：暗号化する <span aria-hidden="true">↗</span></a></div>
+<a class="btn btn-primary howto-cta" href="./app/#/keys">キーを前もって作っておく <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </div></section>
@@ -166,7 +158,7 @@
 <p class="mock-muted anim-fade d4">展開せずにそのまま入れてもかまいません。</p>
 </div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
-<div class="mock-tabs"><span>キー作成［耐量子］</span><span>暗号化</span><span class="is-on">復号</span></div>
+<div class="mock-tabs"><span>暗号化</span><span class="is-on">復号</span><span>キー作成［耐量子］</span></div>
 <p class="mock-title">.sec ファイルを選択</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">ここにファイルをドラッグするか、下のボタンで選択してください。</span><span class="mock-file is-zip anim-drop d1"><span class="mock-ext">ZIP</span>契約書.zip</span></div>
 </div></div></div>
@@ -208,11 +200,11 @@
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-physical" role="tabpanel" data-guide-panel aria-labelledby="guide-physical-title"><div class="container">
 <p class="section-kicker">04 / USB KEY</p>
-<div class="section-intro"><div><h2 id="guide-physical-title">USBメモリを鍵として使う</h2></div><p>キーファイルをコンピューターではなくUSBメモリに入れて別に保管します。自分の公開鍵でロックされたファイルを開くとき、USBメモリとパスワードの両方が必要です。</p></div>
+<div class="section-intro"><div><h2 id="guide-physical-title">USBメモリを鍵として使う</h2></div><p>キーファイルをコンピューターではなくUSBメモリに入れて別に保管します。自分の公開鍵でロックされたファイルを開くとき、USBメモリとパスワードの両方が必要です。鍵を作ることとファイルを開くことは今できます。ほかの人があなたの公開鍵でロックする機能は、ログイン機能と一緒に公開準備中です。</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">キー作成［耐量子］</span><span>暗号化</span><span>復号</span></div>
+<div class="mock-tabs"><span>暗号化</span><span>復号</span><span class="is-on">キー作成［耐量子］</span></div>
 <p class="mock-label">キーファイルのパスワード</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">キーファイルのパスワード(確認)</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">新しいキーを作成</span>
@@ -225,7 +217,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="3"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">USB</span>ふだん使う鍵</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">USB</span>予備の鍵</span></div></div><p class="mock-caution anim-fade d5">2つを別々の場所に保管してください。両方なくすと誰も開けません。</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox 無料ウェブツール</span></div><div class="mock-body">
-<div class="mock-tabs"><span>キー作成［耐量子］</span><span>暗号化</span><span class="is-on">復号</span></div>
+<div class="mock-tabs"><span>暗号化</span><span class="is-on">復号</span><span>キー作成［耐量子］</span></div>
 <p class="mock-label">キーファイル(.seckey)を選択</p><span class="mock-file is-key is-small anim-drop d1"><span class="mock-ext">KEY</span>自分のキー.seckey</span>
 <p class="mock-label">キーファイルのパスワード</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">復号する</span>
@@ -267,7 +259,7 @@
 <div class="mock-done-row anim-pop d5"><span class="mock-check anim-check d5"></span>2枚以上</div>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBoxスマートフォンアプリ</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">キー作成［耐量子］</span><span>暗号化</span><span>復号</span></div>
+<div class="mock-tabs"><span>暗号化</span><span>復号</span><span class="is-on">キー作成［耐量子］</span></div>
 <p class="mock-label">キーファイルのパスワード</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">キーファイルのパスワード(確認)</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">新しいキーを作成</span>
@@ -280,7 +272,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="4"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">NFC</span>ふだん使う鍵</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">NFC</span>予備の鍵</span></div></div><p class="mock-caution anim-fade d5">2つを別々の場所に保管してください。両方なくすと誰も開けません。</p></div>
 <div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBoxスマートフォンアプリ</span></div><div class="mock-body">
-<div class="mock-tabs"><span>キー作成［耐量子］</span><span>暗号化</span><span class="is-on">復号</span></div>
+<div class="mock-tabs"><span>暗号化</span><span class="is-on">復号</span><span>キー作成［耐量子］</span></div>
 <span class="mock-btn is-light anim-tap d1">NFCタグから読む</span>
 <p class="mock-label">キーファイルのパスワード</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">復号する</span>
@@ -310,7 +302,7 @@
 <div><dt>金属</dt><dd>金属に貼るなら「金属対応（オンメタル）」の製品を買ってください。普通のタグは金属の上では正しく読み取れません。</dd></div>
 <div><dt>寿命</dt><dd>チップメーカーの資料では、データ保持10年、書き込み10万回です（22°Cの場合）。長く使ったカードは新しいものに替えてください。</dd></div>
 <div><dt>数量</dt><dd>2枚以上買ってください。1枚は普段使い、もう1枚は別の場所に置く予備の鍵です。</dd></div>
-<div><dt>スマートフォン</dt><dd>NFC対応のAndroid 8.0以降が必要です。iPhoneアプリはまだありません。PCとWebブラウザーはカードを直接読めないため、スマートフォンでの承認を使います。</dd></div>
+<div><dt>スマートフォン</dt><dd>NFC対応のAndroid 8.0以降が必要です。iPhoneアプリも公開準備中です。PCとWebブラウザーはカードを直接読めないため、スマートフォンでの承認を使います。</dd></div>
 </dl></div>
 <div class="key-spec is-avoid"><h3>買ってはいけない製品</h3><dl>
 <div><dt>125kHzのカード</dt><dd>EM4100、TK4100、T5577などの入退室用カードです。周波数が違うため、スマートフォンでは読めません。</dd></div>
@@ -327,7 +319,7 @@
 
 <section class="section-pad section-white howto-section" id="guide-phone" role="tabpanel" data-guide-panel aria-labelledby="guide-phone-title"><div class="container">
 <p class="section-kicker">06 / PHONE APPROVAL · COMING SOON</p>
-<div class="section-intro"><div><h2 id="guide-phone-title">スマートフォンの鍵でPCのファイルを開く</h2></div><p>PCにNFCリーダーがないとき、スマートフォンに鍵をかざしてPCのファイルを開きます。秘密鍵はスマートフォンの外に出ません。スマートフォンアプリと一緒に公開準備中です。</p></div>
+<div class="section-intro"><div><h2 id="guide-phone-title">スマートフォンの鍵でPCのファイルを開く</h2></div><p>PCにNFCリーダーがないとき、スマートフォンに鍵をかざしてPCのファイルを開きます。秘密鍵はスマートフォンの外に出ません。スマートフォンアプリのこの画面を「ハードウェアウォレット」と呼びます。ログインしたPro以上のユーザー向けの機能で、スマートフォンアプリと一緒に公開準備中です。</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>PC画面</span></div><div class="mock-body">
@@ -337,7 +329,7 @@
 <span class="mock-btn anim-tap d3">Bluetoothで依頼</span>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>スマートフォン画面</span></div><div class="mock-body">
-<p class="mock-title">PCでファイルを開くことを承認</p>
+<p class="mock-title">ハードウェアウォレット</p>
 <span class="mock-btn anim-tap d1">Bluetoothで待つ</span>
 <span class="mock-key anim-pop d3">4821</span>
 <p class="mock-hint anim-fade d4">PCで、スマートフォンと同じ番号を選びます。</p>
@@ -357,8 +349,8 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>PCで自分の公開鍵でロックされたファイルを入れ、「スマートフォンの鍵で開く」の下にある「Bluetoothで依頼」を押します。</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>スマートフォンアプリの「PC承認」画面で「Bluetoothで待つ」を押します。PCに表示された一覧から、スマートフォンと同じ番号を選びます。番号を選ぶのは最初の1回だけです。</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>PCとスマートフォンでそれぞれログインします。PCで自分の公開鍵でロックされたファイルを入れ、「スマートフォンの鍵で開く」の下にある「Bluetoothで依頼」を押します。</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>スマートフォンアプリの「ハードウェアウォレット」画面で「Bluetoothで待つ」を押します。PCに表示された一覧から、スマートフォンと同じ番号を選びます。番号を選ぶのは最初の1回だけです。</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>スマートフォンで「カメラでQRを読み取る」を押し、PC画面のQRコードを映します。カメラを使えない場合は、QRの下にある12文字のコードを入力します。</span></button></li>
 <li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>スマートフォンにNFCタグを当てるかUSBの鍵を挿し、キーファイルのパスワードを入れて「このファイル1つだけ承認」を押します。</span></button></li>
 </ol>
@@ -368,11 +360,12 @@
 <a class="btn btn-primary howto-cta" href="./security.html#security-layers">何回確認するのか詳しく見る <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<p class="detail-limit"><strong>2回目からは番号を選びません。</strong> PCアプリとスマートフォンアプリは、一度承認した機器を記憶し、「PC承認」画面を開いておけばすぐに接続します。QRコード・鍵・パスワードはファイルごとに確認します。記憶した機器は、アプリの「管理」で選んで「接続を解除」できます。Webブラウザーでは毎回機器を選ぶ必要があります。</p>
+<p class="detail-limit"><strong>2回目からは番号を選びません。</strong> PCアプリとスマートフォンアプリは、一度承認した機器を記憶し、「ハードウェアウォレット」画面を開いておけばすぐに接続します。QRコード・鍵・パスワードはファイルごとに確認します。記憶した機器は、アプリの「設定」で選んで「接続を解除」できます。Webブラウザーでは毎回機器を選ぶ必要があります。</p>
+<p class="detail-limit"><strong>よく使う自分のPCなら、スマートフォンを登録しておきましょう。</strong> PCの「設定」で「スマホを登録」を押し、スマートフォンでQRコードを読み取ってから、スマートフォンに表示された6桁の番号をPCに入力します。次からはQRなしで、スマートフォンで鍵を確認して承認するだけです。何人かで使うPCには登録しないでください。</p>
 <p class="detail-limit">他人がメッセージで送ってきたQRや、電話で伝えられた確認コードは絶対に使わないでください。自分で開いたPC画面のものだけが安全です。1回の承認で開くのは選んだファイル1つだけで、すでに開いたファイルは取り消せません。</p>
 </div></section>
 
-<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">困ったら<br/>ここを見てください。</h2><p>はじめての方がよく止まるところと、解決方法です。</p></div><div class="faq-list"><details><summary>「暗号化する」を押しても進みません<span aria-hidden="true">+</span></summary><p>パスワードが12文字より短い、2つの欄が違う、1234のように簡単なパスワードのときに起こります。ボタンの近くに理由が出ます。決めにくいときは「ランダムなパスフレーズを作る」を押してください。</p></details><details><summary>ダウンロードしたファイルが見つかりません<span aria-hidden="true">+</span></summary><p>ふつうはダウンロードフォルダーにあります。ブラウザ右上の下向き矢印を押すと、いま受け取ったファイルが見えます。スマートフォンでは「ファイル」や「マイファイル」アプリのダウンロードを探してください。</p></details><details><summary>パスワードやキーファイルをなくしました<span aria-hidden="true">+</span></summary><p>SecureBox を含め、誰も復元できません。送信者のところに元のファイルが残っていれば、新しいパスワードでロックし直してもらってください。</p></details><details><summary>パスワードは合っているのに開けません<span aria-hidden="true">+</span></summary><p>大文字と小文字、前後の空白、入力言語を確認してください。「パスワードを表示」をオンにすると、入力した文字が見えます。それでもだめなら、ファイルが最後まで受信できていない可能性があるので、もう一度ダウンロードしてください。</p></details><details><summary>メールに元のファイルを添付してはいけませんか？<span aria-hidden="true">+</span></summary><p>元のファイルを送ると、ロックしないのと同じです。新しくダウンロードした .zip ファイルだけを添付してください。元のファイルは消えず、コンピューターにそのまま残ります。</p></details><details><summary>スマートフォンでもできますか？<span aria-hidden="true">+</span></summary><p>はい。スマートフォンのブラウザでもロックして開けます。大きいファイルはメモリが足りないことがあるので、コンピューターを使ってください。USBの鍵は、コンピューターの Chrome か Edge で作るのが簡単です。</p></details></div></div></section>
+<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">困ったら<br/>ここを見てください。</h2><p>はじめての方がよく止まるところと、解決方法です。</p></div><div class="faq-list"><details><summary>「次へ」ボタンが押せません<span aria-hidden="true">+</span></summary><p>あと何が必要かがボタンの横に出ます。ファイルをまだ選んでいない、パスワードが12文字より短い、2つの欄が違う、1234のように簡単なパスワードのときに起こります。決めにくいときは「安全なパスワードを作ってもらう」を押してください。</p></details><details><summary>ダウンロードしたファイルが見つかりません<span aria-hidden="true">+</span></summary><p>ふつうはダウンロードフォルダーにあります。ブラウザ右上の下向き矢印を押すと、いま受け取ったファイルが見えます。スマートフォンでは「ファイル」や「マイファイル」アプリのダウンロードを探してください。</p></details><details><summary>パスワードやキーファイルをなくしました<span aria-hidden="true">+</span></summary><p>SecureBox を含め、誰も復元できません。送信者のところに元のファイルが残っていれば、新しいパスワードでロックし直してもらってください。</p></details><details><summary>パスワードは合っているのに開けません<span aria-hidden="true">+</span></summary><p>大文字と小文字、前後の空白、入力言語を確認してください。「パスワードを表示」をオンにすると、入力した文字が見えます。それでもだめなら、ファイルが最後まで受信できていない可能性があるので、もう一度ダウンロードしてください。</p></details><details><summary>メールに元のファイルを添付してはいけませんか？<span aria-hidden="true">+</span></summary><p>元のファイルを送ると、ロックしないのと同じです。新しくダウンロードした .zip ファイルだけを添付してください。元のファイルは消えず、コンピューターにそのまま残ります。</p></details><details><summary>スマートフォンでもできますか？<span aria-hidden="true">+</span></summary><p>はい。スマートフォンのブラウザでもロックして開けます。大きいファイルはメモリが足りないことがあるので、コンピューターを使ってください。USBの鍵は、コンピューターの Chrome か Edge で作るのが簡単です。</p></details></div></div></section>
 </main><footer class="footer"><div class="container footer-grid">
 <div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>大切なファイルを共有するその瞬間から。</p></div>
 <div class="footer-links"><a href="./app/">無料ウェブ暗号化</a><a href="./features.html">主な機能</a><a href="./stories.html">活用事例</a><a href="./pricing.html">料金プラン</a><a href="./open-sec.html">SEC ファイルを開く</a><a href="./guide.html">使い方</a><a href="./incidents.html">実際の事故事例</a></div>

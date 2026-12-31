@@ -36,7 +36,7 @@
 </div></section>
 <section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
 <p class="section-kicker" id="guide-picker-title">Piliin kung ano ang gagawin mo ngayon</p>
-<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Pag-encrypt gamit ang password</strong><span class="guide-picker-desc">Dito magsimula kung baguhan</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Pag-encrypt gamit ang public key ng tatanggap</strong><span class="guide-picker-desc">Para sa madalas mong kapalitan ng file</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>I-decrypt ang natanggap na file</strong><span class="guide-picker-desc">Kapag nakatanggap ng .zip o .sec file</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>Gumawa ng USB key</strong><span class="guide-picker-desc">Gamitin ang USB drive na parang totoong susi</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>Gumawa ng NFC key</strong><span class="guide-picker-desc">Mula sa bibilhing card hanggang sa paggawa</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>Buksan ang file sa PC gamit ang phone</strong><span class="guide-picker-desc">Malapit na</span></a></div>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Pag-encrypt gamit ang password</strong><span class="guide-picker-desc">Dito magsimula kung baguhan</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Pag-encrypt gamit ang public key ng tatanggap</strong><span class="guide-picker-desc">Paggawa ng susi ngayon · Malapit na ang pag-lock</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>I-decrypt ang natanggap na file</strong><span class="guide-picker-desc">Kapag nakatanggap ng .zip o .sec file</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>Gumawa ng USB key</strong><span class="guide-picker-desc">Gamitin ang USB drive na parang totoong susi</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>Gumawa ng NFC key</strong><span class="guide-picker-desc">Mula sa bibilhing card hanggang sa paggawa</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>Buksan ang file sa PC gamit ang phone</strong><span class="guide-picker-desc">Malapit na</span></a></div>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
@@ -44,32 +44,25 @@
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Gumawa ng susi [post-quantum]</span><span class="is-on">Pag-encrypt</span><span>Pag-decrypt</span></div>
+<div class="mock-tabs"><span class="is-on">Pag-encrypt</span><span>Pag-decrypt</span><span>Gumawa ng susi [post-quantum]</span></div>
 <p class="mock-title">Pumili ng mga file na ipapadala</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">I-drag ang mga file dito, o gamitin ang mga button sa ibaba.</span><span class="mock-file anim-drop d1"><span class="mock-ext">PDF</span> kontrata.pdf</span></div>
 <p class="mock-count anim-fade d3">1 item · kabuuang 2.4 MB</p>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
-<div class="mock-done-row"><span class="mock-check"></span> Pumili ng mga file na ipapadala <span class="mock-file is-small"><span class="mock-ext">PDF</span> kontrata.pdf</span></div>
-<p class="mock-title">Pumili kung paano ila-lock</p>
-<div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span> Paraang password</div>
-<div class="mock-radio"><span class="mock-dot"></span> Public key ng tatanggap (quantum-resistant)</div>
-<p class="mock-hint anim-fade d3">Sabihin nang hiwalay sa tatanggap ang password, sa tawag o text.</p>
-</div></div></div>
-<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
 <p class="mock-title">Magtakda ng password</p>
 <p class="mock-label">Password</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Kumpirmahin ang password</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div>
-<p class="mock-hint anim-fade d5">Inirerekomenda ang mahaba at random na passphrase.</p>
+<p class="mock-hint anim-fade d5">Kung walang maisip, gagawa ang app para sa iyo.</p>
 </div></div></div>
-<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
 <span class="mock-btn anim-tap d1">I-encrypt</span>
 <div class="mock-progress"><span class="anim-fill d1"></span></div>
 <p class="mock-muted anim-fade d1">Ine-encrypt sa loob ng browser na ito</p>
 <p class="mock-success anim-pop d4">Tapos na ang pag-encrypt.</p>
 <div class="mock-zip anim-pop d5"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> kontrata.zip</span><span class="mock-zip-items"><span class="mock-file is-small is-sec"><span class="mock-ext">SEC</span> kontrata.sec</span><span class="mock-file is-small"><span class="mock-ext">MD</span> gabay-sa-pag-decrypt.md</span></span></div>
 </div></div></div>
-<div class="howto-frame" data-frame="5"><div class="mock-people">
+<div class="howto-frame" data-frame="4"><div class="mock-people">
 <div class="mock-person"><span class="mock-avatar"></span><strong>Nagpapadala</strong></div>
 <div class="mock-lanes">
 <div class="mock-lane"><span class="mock-lane-label">Email · messenger</span><span class="mock-travel anim-travel d1"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> kontrata.zip</span></span></div>
@@ -80,11 +73,10 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Buksan ang libreng web tool at pindutin ang tab na ‘I-encrypt’. I-drag ang file sa ‘Pumili ng mga file na ipapadala’, o pindutin ang button para pumili.</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Pindutin ang ‘Paraang password’. Lalabas ang mga kahon para sa password.</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>I-type sa dalawang kahon ang parehong password na may 12 character o higit pa. Kung walang maisip, pindutin ang ‘Gumawa ng random na passphrase’ at isulat sa papel ang nagawang password.</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Pindutin ang ‘I-encrypt’, maghintay sandali, saka pindutin ang lalabas na button ng download para makuha ang .zip file.</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>I-attach ang .zip file sa email o messenger at ipadala. Sabihin ang password sa ibang paraan gaya ng tawag o text.</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Buksan ang libreng web tool at pindutin ang tab na ‘I-encrypt’. I-drag ang file sa ‘Pumili ng mga file na ipapadala’, o pindutin ang button para pumili, saka pindutin ang ‘Susunod’.</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>I-type sa dalawang kahon ang parehong password na may 12 character o higit pa. Kung walang maisip, pindutin ang ‘Gumawa ng malakas na password para sa akin’ at isulat sa papel ang nagawang password. Kapag napunan na ang dalawa, pindutin ang ‘Susunod’.</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Sa ‘Suriin at i-encrypt’, tingnan ang mga pinili mo at pindutin ang ‘I-encrypt’. Maghintay sandali, saka pindutin ang lalabas na button ng download para makuha ang .zip file.</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>I-attach ang .zip file sa email o messenger at ipadala. Sabihin ang password sa ibang paraan gaya ng tawag o text.</span></button></li>
 </ol>
 <p class="howto-ok"><strong>Tagumpay kapag ganito ang lumabas</strong><span>Lalabas ang ‘Tapos na ang pag-encrypt.’ at ang button ng download. Kapag nasa Downloads folder na ang .zip file, tapos na. Nananatili ang orihinal na file.</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
@@ -95,13 +87,13 @@
 </div></section>
 
 <section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
-<p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
-<div class="section-intro"><div><h2 id="guide-recipient-title">Mag-encrypt gamit ang public key ng tatanggap (post-quantum)</h2></div><p>Hindi na kailangang ipasa ang password. Kapag gumawa ang tatanggap ng susi at ipinadala sa iyo ang kanyang public key, ila-lock ang file para ang may-ari lang ng susing iyon ang makakabukas. Gumagamit ang proteksyon ng susi ng hybrid ng ML-KEM-768 at X25519.</p></div>
+<p class="section-kicker">02 / RECIPIENT PUBLIC KEY · LOCKING COMING SOON</p>
+<div class="section-intro"><div><h2 id="guide-recipient-title">Mag-encrypt gamit ang public key ng tatanggap (post-quantum)</h2></div><p>Hindi na kailangang ipasa ang password. Kapag gumawa ang tatanggap ng susi at ipinadala sa iyo ang kanyang public key, ila-lock ang file para ang may-ari lang ng susing iyon ang makakabukas. Gumagana na ngayon sa libreng web tool ang paggawa ng susi at pagbukas ng natanggap na file; malapit na, kasabay ng pag-sign in, ang pag-lock gamit ang public key. Gumagamit ang proteksyon ng susi ng hybrid ng ML-KEM-768 at X25519.</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
 <span class="mock-who is-other">Screen ng tatanggap</span>
-<div class="mock-tabs"><span class="is-on">Gumawa ng susi [post-quantum]</span><span>Pag-encrypt</span><span>Pag-decrypt</span></div>
+<div class="mock-tabs"><span>Pag-encrypt</span><span>Pag-decrypt</span><span class="is-on">Gumawa ng susi [post-quantum]</span></div>
 <p class="mock-label">Password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Kumpirmahin ang password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Gumawa ng bagong key</span>
@@ -124,7 +116,7 @@
 </div><p class="mock-caution anim-fade d5">Ang public key lang (o ang public key file na .secpub) ang ipadala.</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
 <span class="mock-who">Screen ng nagpapadala</span>
-<div class="mock-tabs"><span>Gumawa ng susi [post-quantum]</span><span class="is-on">Pag-encrypt</span><span>Pag-decrypt</span></div>
+<div class="mock-tabs"><span class="is-on">Pag-encrypt</span><span>Pag-decrypt</span><span>Gumawa ng susi [post-quantum]</span></div>
 <div class="mock-done-row"><span class="mock-check"></span> Pumili ng mga file na ipapadala <span class="mock-file is-small"><span class="mock-ext">PDF</span> kontrata.pdf</span></div>
 <div class="mock-radio"><span class="mock-dot"></span> Paraang password</div>
 <div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span> Public key ng tatanggap (quantum-resistant)</div>
@@ -143,13 +135,13 @@
 <li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Tatanggap: sa tab na ‘Gumawa ng susi [post-quantum]’, i-type nang dalawang beses ang password ng key file at pindutin ang ‘Gumawa ng bagong key’.</span></button></li>
 <li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Tatanggap: i-download ang key file (.seckey) at itagong mabuti. Parang susi ito ng bahay, kaya huwag ipadala kahit kanino.</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Tatanggap: pindutin ang ‘Kopyahin ang public key’ at ipadala sa nagpapadala ang mahabang text na nagsisimula sa SBPK1-. Puwedeng ipadala sa messenger ang public key.</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Nagpapadala: sa tab na ‘I-encrypt’, piliin ang file, pindutin ang ‘Public key ng tatanggap (quantum-resistant)’ at i-paste ang natanggap na public key.</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Nagpapadala (malapit na): pagka-sign in, piliin ang file sa tab na ‘I-encrypt’, pindutin ang ‘Public key ng tatanggap (quantum-resistant)’ at i-paste ang natanggap na public key.</span></button></li>
 <li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>Nagpapadala: pindutin ang ‘I-encrypt’, i-download ang .zip at ipadala. Walang password na kailangang sabihin.</span></button></li>
 </ol>
 <p class="howto-ok"><strong>Tagumpay kapag ganito ang lumabas</strong><span>Lalabas ang ‘Hindi na kailangang magpadala ng password.’ Ang nagbigay lang ng public key ang makakabukas ng file na ito, at pati ikaw ay hindi. Kung kailangan mo ring buksan, isama ang sarili mong public key.</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> Nakaraang hakbang</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> I-pause</span><span class="howto-label-play"><span aria-hidden="true">▶</span> I-play</span></button><button type="button" data-howto-next>Susunod na hakbang <span aria-hidden="true">→</span></button></div>
-<div class="howto-cta-row"><a class="btn btn-primary howto-cta" href="./app/#/keys">Tatanggap: gumawa ng susi <span aria-hidden="true">↗</span></a><a class="btn btn-secondary howto-cta" href="./app/#/encrypt">Nagpapadala: mag-encrypt <span aria-hidden="true">↗</span></a></div>
+<a class="btn btn-primary howto-cta" href="./app/#/keys">Gumawa na ng susi nang maaga <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </div></section>
@@ -166,7 +158,7 @@
 <p class="mock-muted anim-fade d4">Puwedeng ilagay nang hindi ina-unzip.</p>
 </div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Gumawa ng susi [post-quantum]</span><span>Pag-encrypt</span><span class="is-on">Pag-decrypt</span></div>
+<div class="mock-tabs"><span>Pag-encrypt</span><span class="is-on">Pag-decrypt</span><span>Gumawa ng susi [post-quantum]</span></div>
 <p class="mock-title">Pumili ng .sec file</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">I-drag ang mga file dito, o gamitin ang mga button sa ibaba.</span><span class="mock-file is-zip anim-drop d1"><span class="mock-ext">ZIP</span> kontrata.zip</span></div>
 </div></div></div>
@@ -208,11 +200,11 @@
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-physical" role="tabpanel" data-guide-panel aria-labelledby="guide-physical-title"><div class="container">
 <p class="section-kicker">04 / USB KEY</p>
-<div class="section-intro"><div><h2 id="guide-physical-title">Gamitin ang USB drive bilang susi</h2></div><p>Itago ang key file sa USB drive, hindi sa computer. Para mabuksan ang file na naka-lock sa public key mo, kailangan ang USB drive at ang password.</p></div>
+<div class="section-intro"><div><h2 id="guide-physical-title">Gamitin ang USB drive bilang susi</h2></div><p>Itago ang key file sa USB drive, hindi sa computer. Para mabuksan ang file na naka-lock sa public key mo, kailangan ang USB drive at ang password. Magagawa na ngayon ang paggawa ng susi at pagbukas ng file. Malapit na, kasabay ng pag-sign in, ang pag-lock ng ibang tao gamit ang public key mo.</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">Gumawa ng susi [post-quantum]</span><span>Pag-encrypt</span><span>Pag-decrypt</span></div>
+<div class="mock-tabs"><span>Pag-encrypt</span><span>Pag-decrypt</span><span class="is-on">Gumawa ng susi [post-quantum]</span></div>
 <p class="mock-label">Password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Kumpirmahin ang password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Gumawa ng bagong key</span>
@@ -225,7 +217,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="3"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">USB</span> Susing ginagamit araw-araw</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">USB</span> Ekstrang susi</span></div></div><p class="mock-caution anim-fade d5">Itago ang dalawa sa magkaibang lugar. Kapag parehong nawala, walang makakabukas.</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox libreng web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Gumawa ng susi [post-quantum]</span><span>Pag-encrypt</span><span class="is-on">Pag-decrypt</span></div>
+<div class="mock-tabs"><span>Pag-encrypt</span><span class="is-on">Pag-decrypt</span><span>Gumawa ng susi [post-quantum]</span></div>
 <p class="mock-label">Pumili ng key file (.seckey)</p><span class="mock-file is-key is-small anim-drop d1"><span class="mock-ext">KEY</span> aking-susi.seckey</span>
 <p class="mock-label">Password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">I-decrypt</span>
@@ -267,7 +259,7 @@
 <div class="mock-done-row anim-pop d5"><span class="mock-check anim-check d5"></span> Dalawa o higit pa</div>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox phone app</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">Gumawa ng susi [post-quantum]</span><span>Pag-encrypt</span><span>Pag-decrypt</span></div>
+<div class="mock-tabs"><span>Pag-encrypt</span><span>Pag-decrypt</span><span class="is-on">Gumawa ng susi [post-quantum]</span></div>
 <p class="mock-label">Password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Kumpirmahin ang password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Gumawa ng bagong key</span>
@@ -280,7 +272,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="4"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">NFC</span> Susing ginagamit araw-araw</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">NFC</span> Ekstrang susi</span></div></div><p class="mock-caution anim-fade d5">Itago ang dalawa sa magkaibang lugar. Kapag parehong nawala, walang makakabukas.</p></div>
 <div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox phone app</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Gumawa ng susi [post-quantum]</span><span>Pag-encrypt</span><span class="is-on">Pag-decrypt</span></div>
+<div class="mock-tabs"><span>Pag-encrypt</span><span class="is-on">Pag-decrypt</span><span>Gumawa ng susi [post-quantum]</span></div>
 <span class="mock-btn is-light anim-tap d1">Basahin mula sa NFC tag</span>
 <p class="mock-label">Password ng key file</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">I-decrypt</span>
@@ -310,7 +302,7 @@
 <div><dt>Metal</dt><dd>Kung ididikit sa metal, bumili ng “on-metal” na tag. Hindi nababasa nang maayos ang karaniwang tag sa metal.</dd></div>
 <div><dt>Tagal</dt><dd>Ayon sa gumawa ng chip, 10 taon ang tagal ng data at 100,000 ang pagsulat (sa 22°C). Palitan ang mga lumang card.</dd></div>
 <div><dt>Bilang</dt><dd>Bumili ng dalawa o higit pa. Isa para sa araw-araw, at isa bilang ekstrang susi na nasa ibang lugar.</dd></div>
-<div><dt>Phone</dt><dd>Kailangan ang Android 8.0 pataas na may NFC. Wala pang iPhone app. Hindi direktang nababasa ng PC at web browser ang card, kaya pag-approve sa phone ang gamit.</dd></div>
+<div><dt>Phone</dt><dd>Kailangan ang Android 8.0 pataas na may NFC. Malapit na rin ang iPhone app. Hindi direktang nababasa ng PC at web browser ang card, kaya pag-approve sa phone ang gamit.</dd></div>
 </dl></div>
 <div class="key-spec is-avoid"><h3>Huwag bilhin ang mga ito</h3><dl>
 <div><dt>Mga 125 kHz card</dt><dd>Mga card sa pinto gaya ng EM4100, TK4100 at T5577. Iba ang frequency kaya hindi mababasa ng phone.</dd></div>
@@ -327,7 +319,7 @@
 
 <section class="section-pad section-white howto-section" id="guide-phone" role="tabpanel" data-guide-panel aria-labelledby="guide-phone-title"><div class="container">
 <p class="section-kicker">06 / PHONE APPROVAL · COMING SOON</p>
-<div class="section-intro"><div><h2 id="guide-phone-title">Buksan ang file sa PC gamit ang susi sa phone</h2></div><p>Kapag walang NFC reader ang PC, itapat ang susi sa phone para buksan ang file sa PC. Hindi lumalabas sa phone ang private key. Malapit na ito kasabay ng phone app.</p></div>
+<div class="section-intro"><div><h2 id="guide-phone-title">Buksan ang file sa PC gamit ang susi sa phone</h2></div><p>Kapag walang NFC reader ang PC, itapat ang susi sa phone para buksan ang file sa PC. Hindi lumalabas sa phone ang private key. ‘Hardware wallet’ ang tawag sa screen na ito ng phone app. Para ito sa mga naka-sign in na user ng Pro o mas mataas, at malapit na kasabay ng phone app.</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Screen ng PC</span></div><div class="mock-body">
@@ -337,7 +329,7 @@
 <span class="mock-btn anim-tap d3">Humiling sa Bluetooth</span>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Screen ng phone</span></div><div class="mock-body">
-<p class="mock-title">I-approve ang pagbukas ng file sa PC</p>
+<p class="mock-title">Hardware wallet</p>
 <span class="mock-btn anim-tap d1">Maghintay sa Bluetooth</span>
 <span class="mock-key anim-pop d3">4821</span>
 <p class="mock-hint anim-fade d4">Sa PC, piliin ang numerong kapareho ng nasa phone.</p>
@@ -357,8 +349,8 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Sa PC, ilagay ang file na naka-lock sa public key mo at pindutin ang ‘Humiling sa Bluetooth’ sa ilalim ng ‘Buksan gamit ang susi sa phone’.</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Sa screen na “I-approve ang PC” ng phone app, pindutin ang “Maghintay sa Bluetooth”. Sa listahan sa PC, piliin ang numerong kapareho ng nasa phone. Sa unang beses lang pipili ng numero.</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Mag-sign in sa PC at sa phone. Sa PC, ilagay ang file na naka-lock sa public key mo at pindutin ang ‘Humiling sa Bluetooth’ sa ilalim ng ‘Buksan gamit ang susi sa phone’.</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Sa screen na ‘Hardware wallet’ ng phone app, pindutin ang ‘Maghintay sa Bluetooth’. Sa listahan sa PC, piliin ang numerong kapareho ng nasa phone. Sa unang beses lang pipili ng numero.</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Sa phone, pindutin ang “I-scan ang QR code” at itapat ang camera sa QR code sa screen ng PC. Kung hindi magamit ang camera, i-type ang 12-character na code sa ibaba ng QR.</span></button></li>
 <li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Itapat ang NFC tag sa phone o isaksak ang USB na susi, i-type ang password ng key file at pindutin ang ‘I-approve ang isang file na ito’.</span></button></li>
 </ol>
@@ -368,11 +360,12 @@
 <a class="btn btn-primary howto-cta" href="./security.html#security-layers">Tingnan kung ilang beses sinusuri <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<p class="detail-limit"><strong>Mula sa ikalawang beses, wala nang pipiliing numero.</strong> Tinatandaan ng PC app at phone app ang device na minsan nang na-approve, at kokonekta agad habang bukas ang screen na “I-approve ang PC”. Sinusuri pa rin ang QR code, key at password sa bawat file. Mapipili ang natandaang device sa “Pamahalaan” ng app at mapipindot ang “Idiskonekta”. Sa web browser, kailangang piliin ang device sa bawat pagkakataon.</p>
+<p class="detail-limit"><strong>Mula sa ikalawang beses, wala nang pipiliing numero.</strong> Tinatandaan ng PC app at phone app ang device na minsan nang na-approve, at kokonekta agad habang bukas ang screen na ‘Hardware wallet’. Sinusuri pa rin ang QR code, key at password sa bawat file. Mapipili ang natandaang device sa ‘Mga Setting’ ng app at mapipindot ang ‘Idiskonekta’. Sa web browser, kailangang piliin ang device sa bawat pagkakataon.</p>
+<p class="detail-limit"><strong>Kung sarili mong PC na madalas gamitin, irehistro ang phone mo.</strong> Pindutin ang ‘Irehistro ang phone’ sa ‘Mga Setting’ ng PC, basahin ang QR code gamit ang phone, saka i-type sa PC ang 6 na digit na numerong nasa phone. Mula noon, susuriin mo na lang ang susi at mag-a-approve sa phone, nang walang QR code. Huwag magrehistro sa PC na ginagamit ng maraming tao.</p>
 <p class="detail-limit">Huwag kailanman gamitin ang QR na ipinadala sa message o ang code na binasa sa iyo sa telepono. Ang nasa screen lang ng PC na ikaw mismo ang nagbukas ang ligtas. Isang piniling file lang ang nabubuksan sa bawat pag-approve, at hindi na mababawi ang file na nabuksan na.</p>
 </div></section>
 
-<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">Kapag natigil,<br/> tingnan dito.</h2><p>Mga bahaging madalas matigil ang baguhan at kung ano ang gagawin.</p></div><div class="faq-list"><details><summary>Walang nangyayari kapag pinindot ang ‘I-encrypt’ <span aria-hidden="true">+</span></summary><p>Nangyayari ito kapag mas maikli sa 12 character ang password, hindi magkapareho ang dalawang kahon, o madali ang password gaya ng 1234. Makikita ang dahilan malapit sa button. Kung mahirap pumili, pindutin ang ‘Gumawa ng random na passphrase’.</p></details><details><summary>Hindi ko makita ang na-download na file <span aria-hidden="true">+</span></summary><p>Karaniwang nasa Downloads folder ito. Pindutin ang arrow na pababa sa kanang itaas ng browser para makita ang kaka-download na file. Sa phone, hanapin sa Downloads ng Files o My Files app.</p></details><details><summary>Nawala ko ang password o key file <span aria-hidden="true">+</span></summary><p>Walang makakabawi nito, pati ang SecureBox. Kung nasa nagpadala pa ang orihinal na file, hilinging i-lock ulit ito gamit ang bagong password.</p></details><details><summary>Tama ang password pero ayaw bumukas <span aria-hidden="true">+</span></summary><p>Suriin ang malalaki at maliliit na titik, ang espasyo sa unahan at dulo, at ang wika ng keyboard. I-on ang ‘Ipakita ang password’ para makita ang na-type mo. Kung ayaw pa rin, baka hindi kumpleto ang pag-download, kaya i-download ulit.</p></details><details><summary>Puwede bang orihinal na file ang i-attach sa email? <span aria-hidden="true">+</span></summary><p>Kapag orihinal ang ipinadala, para na ring hindi ni-lock. Ang bagong na-download na .zip file lang ang i-attach. Hindi nabubura ang orihinal at nananatili sa computer mo.</p></details><details><summary>Magagawa ba ito sa phone? <span aria-hidden="true">+</span></summary><p>Oo. Makakapag-lock at makakapagbukas din ng file sa browser ng phone. Kung malaki ang file, baka kulangin ang memory ng phone, kaya gumamit ng computer. Pinakamadaling gawin ang USB na susi sa Chrome o Edge sa computer.</p></details></div></div></section>
+<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">Kapag natigil,<br/> tingnan dito.</h2><p>Mga bahaging madalas matigil ang baguhan at kung ano ang gagawin.</p></div><div class="faq-list"><details><summary>Hindi mapindot ang button na ‘Susunod’ <span aria-hidden="true">+</span></summary><p>Makikita sa tabi ng button kung ano pa ang kailangan. Nangyayari ito kapag wala pang napiling file, mas maikli sa 12 character ang password, hindi magkapareho ang dalawang kahon, o madali ang password gaya ng 1234. Kung mahirap pumili, pindutin ang ‘Gumawa ng malakas na password para sa akin’.</p></details><details><summary>Hindi ko makita ang na-download na file <span aria-hidden="true">+</span></summary><p>Karaniwang nasa Downloads folder ito. Pindutin ang arrow na pababa sa kanang itaas ng browser para makita ang kaka-download na file. Sa phone, hanapin sa Downloads ng Files o My Files app.</p></details><details><summary>Nawala ko ang password o key file <span aria-hidden="true">+</span></summary><p>Walang makakabawi nito, pati ang SecureBox. Kung nasa nagpadala pa ang orihinal na file, hilinging i-lock ulit ito gamit ang bagong password.</p></details><details><summary>Tama ang password pero ayaw bumukas <span aria-hidden="true">+</span></summary><p>Suriin ang malalaki at maliliit na titik, ang espasyo sa unahan at dulo, at ang wika ng keyboard. I-on ang ‘Ipakita ang password’ para makita ang na-type mo. Kung ayaw pa rin, baka hindi kumpleto ang pag-download, kaya i-download ulit.</p></details><details><summary>Puwede bang orihinal na file ang i-attach sa email? <span aria-hidden="true">+</span></summary><p>Kapag orihinal ang ipinadala, para na ring hindi ni-lock. Ang bagong na-download na .zip file lang ang i-attach. Hindi nabubura ang orihinal at nananatili sa computer mo.</p></details><details><summary>Magagawa ba ito sa phone? <span aria-hidden="true">+</span></summary><p>Oo. Makakapag-lock at makakapagbukas din ng file sa browser ng phone. Kung malaki ang file, baka kulangin ang memory ng phone, kaya gumamit ng computer. Pinakamadaling gawin ang USB na susi sa Chrome o Edge sa computer.</p></details></div></div></section>
 </main><footer class="footer"><div class="container footer-grid">
 <div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>Mula sa sandaling magbahagi ka ng mahalagang file.</p></div>
 <div class="footer-links"><a href="./app/">Libreng web encryption</a><a href="./features.html">Mga feature</a><a href="./stories.html">Mga halimbawa ng paggamit</a><a href="./pricing.html">Presyo</a><a href="./open-sec.html">Buksan ang SEC file</a><a href="./guide.html">Paano gamitin</a><a href="./incidents.html">Totoong insidente</a></div>

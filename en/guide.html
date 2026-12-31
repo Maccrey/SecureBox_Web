@@ -36,7 +36,7 @@
 </div></section>
 <section class="guide-picker-bar" aria-labelledby="guide-picker-title"><div class="container">
 <p class="section-kicker" id="guide-picker-title">Choose what you want to do now</p>
-<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Password encryption</strong><span class="guide-picker-desc">Start here if you are new</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Recipient public-key encryption</strong><span class="guide-picker-desc">For people you exchange files with often</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>Decrypt a received file</strong><span class="guide-picker-desc">When you received a .zip or .sec file</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>Make a USB key</strong><span class="guide-picker-desc">Use a USB drive like a real key</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>Make an NFC key</strong><span class="guide-picker-desc">From what card to buy to each step</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>Open PC files with your phone</strong><span class="guide-picker-desc">Coming soon</span></a></div>
+<div class="guide-picker" role="tablist" aria-labelledby="guide-picker-title"><a role="tab" aria-selected="true" aria-controls="guide-password" data-guide-tab="guide-password" href="#guide-password"><span class="guide-picker-num">01</span><strong>Password encryption</strong><span class="guide-picker-desc">Start here if you are new</span></a><a role="tab" aria-selected="false" aria-controls="guide-recipient" data-guide-tab="guide-recipient" href="#guide-recipient"><span class="guide-picker-num">02</span><strong>Recipient public-key encryption</strong><span class="guide-picker-desc">Create keys now · Locking coming soon</span></a><a role="tab" aria-selected="false" aria-controls="guide-decrypt" data-guide-tab="guide-decrypt" href="#guide-decrypt"><span class="guide-picker-num">03</span><strong>Decrypt a received file</strong><span class="guide-picker-desc">When you received a .zip or .sec file</span></a><a role="tab" aria-selected="false" aria-controls="guide-physical" data-guide-tab="guide-physical" href="#guide-physical"><span class="guide-picker-num">04</span><strong>Make a USB key</strong><span class="guide-picker-desc">Use a USB drive like a real key</span></a><a role="tab" aria-selected="false" aria-controls="guide-nfc" data-guide-tab="guide-nfc" href="#guide-nfc"><span class="guide-picker-num">05</span><strong>Make an NFC key</strong><span class="guide-picker-desc">From what card to buy to each step</span></a><a role="tab" aria-selected="false" aria-controls="guide-phone" data-guide-tab="guide-phone" href="#guide-phone"><span class="guide-picker-num">06</span><strong>Open PC files with your phone</strong><span class="guide-picker-desc">Coming soon</span></a></div>
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-password" role="tabpanel" data-guide-panel aria-labelledby="guide-password-title"><div class="container">
 <p class="section-kicker">01 / PASSWORD</p>
@@ -44,32 +44,25 @@
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Create key [Post-quantum]</span><span class="is-on">Encrypt</span><span>Decrypt</span></div>
+<div class="mock-tabs"><span class="is-on">Encrypt</span><span>Decrypt</span><span>Create key [Post-quantum]</span></div>
 <p class="mock-title">Choose files to send</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">Drag files here, or use the buttons below.</span><span class="mock-file anim-drop d1"><span class="mock-ext">PDF</span> contract.pdf</span></div>
 <p class="mock-count anim-fade d3">1 item · 2.4 MB total</p>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
-<div class="mock-done-row"><span class="mock-check"></span> Choose files to send <span class="mock-file is-small"><span class="mock-ext">PDF</span> contract.pdf</span></div>
-<p class="mock-title">Choose how to lock</p>
-<div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span> Password mode</div>
-<div class="mock-radio"><span class="mock-dot"></span> Recipient public key (quantum-resistant)</div>
-<p class="mock-hint anim-fade d3">Tell the recipient the password separately, by phone or text message.</p>
-</div></div></div>
-<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
 <p class="mock-title">Set a password</p>
 <p class="mock-label">Password</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Confirm password</p><div class="mock-field"><span class="mock-dots anim-type d4"></span></div>
-<p class="mock-hint anim-fade d5">A long, random passphrase is recommended.</p>
+<p class="mock-hint anim-fade d5">If you cannot think of one, the app creates it for you.</p>
 </div></div></div>
-<div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
+<div class="howto-frame" data-frame="3"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
 <span class="mock-btn anim-tap d1">Encrypt</span>
 <div class="mock-progress"><span class="anim-fill d1"></span></div>
 <p class="mock-muted anim-fade d1">Encrypting inside this browser</p>
 <p class="mock-success anim-pop d4">Encryption finished.</p>
 <div class="mock-zip anim-pop d5"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> contract.zip</span><span class="mock-zip-items"><span class="mock-file is-small is-sec"><span class="mock-ext">SEC</span> contract.sec</span><span class="mock-file is-small"><span class="mock-ext">MD</span> decryption-guide.md</span></span></div>
 </div></div></div>
-<div class="howto-frame" data-frame="5"><div class="mock-people">
+<div class="howto-frame" data-frame="4"><div class="mock-people">
 <div class="mock-person"><span class="mock-avatar"></span><strong>Sender</strong></div>
 <div class="mock-lanes">
 <div class="mock-lane"><span class="mock-lane-label">Email · messenger</span><span class="mock-travel anim-travel d1"><span class="mock-file is-zip"><span class="mock-ext">ZIP</span> contract.zip</span></span></div>
@@ -80,11 +73,10 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Open the free web tool and press the ‘Encrypt’ tab. Drag your file into ‘Choose files to send’, or press the button to pick it.</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Press ‘Password mode’. The boxes for the password then appear.</span></button></li>
-<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Type the same password of at least 12 characters in both boxes. If you cannot think of one, press ‘Generate a random passphrase’ and write the result down on paper.</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Press ‘Encrypt’, wait a moment, then press the download button that appears to get the .zip file.</span></button></li>
-<li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>Attach the .zip file to an email or message and send it. Tell the password another way, such as by phone or text.</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Open the free web tool and press the ‘Encrypt’ tab. Drag your file into ‘Choose files to send’, or press the button to pick it, then press ‘Next’.</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Type the same password of at least 12 characters in both boxes. If you cannot think of one, press ‘Create a strong password for me’ and write the result down on paper. When both boxes are filled, press ‘Next’.</span></button></li>
+<li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>In ‘Check and encrypt’, look over your choices and press ‘Encrypt’. After a moment, press the download button that appears to get the .zip file.</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Attach the .zip file to an email or message and send it. Tell the password another way, such as by phone or text.</span></button></li>
 </ol>
 <p class="howto-ok"><strong>It worked if you see this</strong><span>You see ‘Encryption finished.’ and a download button. Once the .zip file is in your Downloads folder, you are done. Your original file stays where it was.</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
@@ -95,13 +87,13 @@
 </div></section>
 
 <section class="section-pad section-white howto-section" id="guide-recipient" role="tabpanel" data-guide-panel aria-labelledby="guide-recipient-title"><div class="container">
-<p class="section-kicker">02 / RECIPIENT PUBLIC KEY</p>
-<div class="section-intro"><div><h2 id="guide-recipient-title">Encrypt with the recipient's public key (post-quantum)</h2></div><p>No password needs to be passed along. Once the recipient creates a key and sends you their public key, the file is locked so that only the owner of that key can open it. Key protection uses a hybrid of ML-KEM-768 and X25519.</p></div>
+<p class="section-kicker">02 / RECIPIENT PUBLIC KEY · LOCKING COMING SOON</p>
+<div class="section-intro"><div><h2 id="guide-recipient-title">Encrypt with the recipient's public key (post-quantum)</h2></div><p>No password needs to be passed along. Once the recipient creates a key and sends you their public key, the file is locked so that only the owner of that key can open it. Creating keys and opening received files work now in the free web tool; locking with a public key is coming soon together with sign-in. Key protection uses a hybrid of ML-KEM-768 and X25519.</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
 <span class="mock-who is-other">Recipient's screen</span>
-<div class="mock-tabs"><span class="is-on">Create key [Post-quantum]</span><span>Encrypt</span><span>Decrypt</span></div>
+<div class="mock-tabs"><span>Encrypt</span><span>Decrypt</span><span class="is-on">Create key [Post-quantum]</span></div>
 <p class="mock-label">Key file password</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Confirm key file password</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Create new key</span>
@@ -124,7 +116,7 @@
 </div><p class="mock-caution anim-fade d5">Send only the public key (or the public key file .secpub).</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
 <span class="mock-who">Sender's screen</span>
-<div class="mock-tabs"><span>Create key [Post-quantum]</span><span class="is-on">Encrypt</span><span>Decrypt</span></div>
+<div class="mock-tabs"><span class="is-on">Encrypt</span><span>Decrypt</span><span>Create key [Post-quantum]</span></div>
 <div class="mock-done-row"><span class="mock-check"></span> Choose files to send <span class="mock-file is-small"><span class="mock-ext">PDF</span> contract.pdf</span></div>
 <div class="mock-radio"><span class="mock-dot"></span> Password mode</div>
 <div class="mock-radio is-picked anim-tap d1"><span class="mock-dot anim-check d1"></span> Recipient public key (quantum-resistant)</div>
@@ -143,13 +135,13 @@
 <li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Recipient: in the ‘Create key [Post-quantum]’ tab, type a key file password twice and press ‘Create new key’.</span></button></li>
 <li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>Recipient: download the key file (.seckey) and keep it safe. It is like your house key, so never send it to anyone.</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>Recipient: press ‘Copy public key’ and send the long text starting with SBPK1- to the sender. A public key is fine to send by messenger.</span></button></li>
-<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Sender: in the ‘Encrypt’ tab, choose the file, press ‘Recipient public key (quantum-resistant)’ and paste the public key you received.</span></button></li>
+<li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Sender (coming soon): after signing in, choose the file in the ‘Encrypt’ tab, press ‘Recipient public key (quantum-resistant)’ and paste the public key you received.</span></button></li>
 <li><button type="button" data-howto-go="5"><span class="howto-num">5</span><span>Sender: press ‘Encrypt’, download the .zip and send it. There is no password to tell anyone.</span></button></li>
 </ol>
 <p class="howto-ok"><strong>It worked if you see this</strong><span>You see ‘No password needs to be sent.’ Only the person who gave you the public key can open this file. Not even you can. If you need to open it too, add your own public key as well.</span></p>
 <div class="howto-timer" aria-hidden="true"><span></span></div>
 <div class="howto-controls"><button type="button" data-howto-prev><span aria-hidden="true">←</span> Previous step</button><button type="button" data-howto-toggle><span class="howto-label-pause"><span aria-hidden="true">❚❚</span> Pause</span><span class="howto-label-play"><span aria-hidden="true">▶</span> Play</span></button><button type="button" data-howto-next>Next step <span aria-hidden="true">→</span></button></div>
-<div class="howto-cta-row"><a class="btn btn-primary howto-cta" href="./app/#/keys">Recipient: create a key <span aria-hidden="true">↗</span></a><a class="btn btn-secondary howto-cta" href="./app/#/encrypt">Sender: encrypt <span aria-hidden="true">↗</span></a></div>
+<a class="btn btn-primary howto-cta" href="./app/#/keys">Create a key in advance <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </div></section>
@@ -166,7 +158,7 @@
 <p class="mock-muted anim-fade d4">You can drop it in without unzipping.</p>
 </div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Create key [Post-quantum]</span><span>Encrypt</span><span class="is-on">Decrypt</span></div>
+<div class="mock-tabs"><span>Encrypt</span><span class="is-on">Decrypt</span><span>Create key [Post-quantum]</span></div>
 <p class="mock-title">Choose .sec file</p>
 <div class="mock-drop anim-glow d3"><span class="mock-muted">Drag files here, or use the buttons below.</span><span class="mock-file is-zip anim-drop d1"><span class="mock-ext">ZIP</span> contract.zip</span></div>
 </div></div></div>
@@ -208,11 +200,11 @@
 </div></section>
 <section class="section-pad section-white howto-section" id="guide-physical" role="tabpanel" data-guide-panel aria-labelledby="guide-physical-title"><div class="container">
 <p class="section-kicker">04 / USB KEY</p>
-<div class="section-intro"><div><h2 id="guide-physical-title">Use a USB drive as your key</h2></div><p>Store your key file on a USB drive instead of your computer. To open a file locked with your public key, you need both the USB drive and the password.</p></div>
+<div class="section-intro"><div><h2 id="guide-physical-title">Use a USB drive as your key</h2></div><p>Store your key file on a USB drive instead of your computer. To open a file locked with your public key, you need both the USB drive and the password. Making the key and opening files work now. Letting other people lock files with your public key is coming soon together with sign-in.</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">Create key [Post-quantum]</span><span>Encrypt</span><span>Decrypt</span></div>
+<div class="mock-tabs"><span>Encrypt</span><span>Decrypt</span><span class="is-on">Create key [Post-quantum]</span></div>
 <p class="mock-label">Key file password</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Confirm key file password</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Create new key</span>
@@ -225,7 +217,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="3"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">USB</span> Everyday key</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">USB</span> Spare key</span></div></div><p class="mock-caution anim-fade d5">Keep the two in different places. If you lose both, no one can open the files.</p></div>
 <div class="howto-frame" data-frame="4"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox free web tool</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Create key [Post-quantum]</span><span>Encrypt</span><span class="is-on">Decrypt</span></div>
+<div class="mock-tabs"><span>Encrypt</span><span class="is-on">Decrypt</span><span>Create key [Post-quantum]</span></div>
 <p class="mock-label">Choose key file (.seckey)</p><span class="mock-file is-key is-small anim-drop d1"><span class="mock-ext">KEY</span> my-key.seckey</span>
 <p class="mock-label">Key file password</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Decrypt</span>
@@ -267,7 +259,7 @@
 <div class="mock-done-row anim-pop d5"><span class="mock-check anim-check d5"></span> Two or more</div>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox phone app</span></div><div class="mock-body">
-<div class="mock-tabs"><span class="is-on">Create key [Post-quantum]</span><span>Encrypt</span><span>Decrypt</span></div>
+<div class="mock-tabs"><span>Encrypt</span><span>Decrypt</span><span class="is-on">Create key [Post-quantum]</span></div>
 <p class="mock-label">Key file password</p><div class="mock-field"><span class="mock-dots anim-type d1"></span></div>
 <p class="mock-label">Confirm key file password</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Create new key</span>
@@ -280,7 +272,7 @@
 </div></div></div>
 <div class="howto-frame" data-frame="4"><div class="mock-people"><div class="mock-person"><span class="mock-file is-key anim-pop d1"><span class="mock-ext">NFC</span> Everyday key</span></div><div class="mock-lanes"></div><div class="mock-person is-other"><span class="mock-file is-key anim-pop d3"><span class="mock-ext">NFC</span> Spare key</span></div></div><p class="mock-caution anim-fade d5">Keep the two in different places. If you lose both, no one can open the files.</p></div>
 <div class="howto-frame" data-frame="5"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>SecureBox phone app</span></div><div class="mock-body">
-<div class="mock-tabs"><span>Create key [Post-quantum]</span><span>Encrypt</span><span class="is-on">Decrypt</span></div>
+<div class="mock-tabs"><span>Encrypt</span><span class="is-on">Decrypt</span><span>Create key [Post-quantum]</span></div>
 <span class="mock-btn is-light anim-tap d1">Read from NFC tag</span>
 <p class="mock-label">Key file password</p><div class="mock-field"><span class="mock-dots anim-type d3"></span></div>
 <span class="mock-btn anim-tap d5">Decrypt</span>
@@ -310,7 +302,7 @@
 <div><dt>Metal</dt><dd>To stick it on metal, buy an ‘on-metal’ tag. Ordinary tags do not read properly on metal.</dd></div>
 <div><dt>Lifetime</dt><dd>The chip maker states 10 years of data retention and 100,000 writes (at 22°C). Replace old cards with new ones.</dd></div>
 <div><dt>Quantity</dt><dd>Buy at least two. One is for everyday use and the other is a spare kept somewhere else.</dd></div>
-<div><dt>Phone</dt><dd>You need Android 8.0 or later with NFC. There is no iPhone app yet. PCs and web browsers cannot read the card directly, so they use phone approval.</dd></div>
+<div><dt>Phone</dt><dd>You need Android 8.0 or later with NFC. The iPhone app is also coming soon. PCs and web browsers cannot read the card directly, so they use phone approval.</dd></div>
 </dl></div>
 <div class="key-spec is-avoid"><h3>Do not buy these</h3><dl>
 <div><dt>125 kHz cards</dt><dd>Door-entry cards such as EM4100, TK4100 and T5577. They use a different frequency that phones cannot read.</dd></div>
@@ -327,7 +319,7 @@
 
 <section class="section-pad section-white howto-section" id="guide-phone" role="tabpanel" data-guide-panel aria-labelledby="guide-phone-title"><div class="container">
 <p class="section-kicker">06 / PHONE APPROVAL · COMING SOON</p>
-<div class="section-intro"><div><h2 id="guide-phone-title">Open PC files with the key on your phone</h2></div><p>If your PC has no NFC reader, tap the key on your phone to open the file on the PC. The private key never leaves the phone. This is coming soon together with the phone app.</p></div>
+<div class="section-intro"><div><h2 id="guide-phone-title">Open PC files with the key on your phone</h2></div><p>If your PC has no NFC reader, tap the key on your phone to open the file on the PC. The private key never leaves the phone. This screen in the phone app is called ‘Hardware wallet’. It is for signed-in users on Pro or higher and is coming soon together with the phone app.</p></div>
 <div class="howto" data-howto>
 <div class="howto-stage" aria-hidden="true">
 <div class="howto-frame" data-frame="1"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>PC screen</span></div><div class="mock-body">
@@ -337,7 +329,7 @@
 <span class="mock-btn anim-tap d3">Request over Bluetooth</span>
 </div></div></div>
 <div class="howto-frame" data-frame="2"><div class="mock-app"><div class="mock-bar"><i></i><i></i><i></i><span>Phone screen</span></div><div class="mock-body">
-<p class="mock-title">Approve opening a file on a PC</p>
+<p class="mock-title">Hardware wallet</p>
 <span class="mock-btn anim-tap d1">Wait over Bluetooth</span>
 <span class="mock-key anim-pop d3">4821</span>
 <p class="mock-hint anim-fade d4">On the PC, choose the same number as on the phone.</p>
@@ -357,8 +349,8 @@
 </div>
 <div class="howto-side">
 <ol class="howto-steps">
-<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>On the PC, add a file locked with your public key and press ‘Request over Bluetooth’ under ‘Open with the key on your phone’.</span></button></li>
-<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>In the phone app's “Approve PC” screen, press “Wait over Bluetooth”. In the list on the PC, choose the same number as the one on your phone. You only choose the number the first time.</span></button></li>
+<li><button type="button" data-howto-go="1"><span class="howto-num">1</span><span>Sign in on both the PC and the phone. On the PC, add a file locked with your public key and press ‘Request over Bluetooth’ under ‘Open with the key on your phone’.</span></button></li>
+<li><button type="button" data-howto-go="2"><span class="howto-num">2</span><span>On the phone app's ‘Hardware wallet’ screen, press ‘Wait over Bluetooth’. In the list on the PC, choose the same number as the one on your phone. You only choose the number the first time.</span></button></li>
 <li><button type="button" data-howto-go="3"><span class="howto-num">3</span><span>On your phone, press “Scan the QR code” and point the camera at the QR code on the PC screen. If you can't use the camera, type the 12-character code shown below the QR code.</span></button></li>
 <li><button type="button" data-howto-go="4"><span class="howto-num">4</span><span>Tap the NFC tag on the phone or plug in the USB key, enter the key file password and press ‘Approve this one file’.</span></button></li>
 </ol>
@@ -368,11 +360,12 @@
 <a class="btn btn-primary howto-cta" href="./security.html#security-layers">See how many checks there are <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<p class="detail-limit"><strong>From the second time, there is no number to choose.</strong> The PC app and the phone app remember a device you have approved once and connect right away while the “Approve PC” screen is open. The QR code, key and password are still checked for every file. You can pick a remembered device under “Manage” in the app and press “Disconnect”. In a web browser you choose the device every time.</p>
+<p class="detail-limit"><strong>From the second time, there is no number to choose.</strong> The PC app and the phone app remember a device you have approved once and connect right away while the ‘Hardware wallet’ screen is open. The QR code, key and password are still checked for every file. You can pick a remembered device under ‘Settings’ in the app and press ‘Disconnect’. In a web browser you choose the device every time.</p>
+<p class="detail-limit"><strong>If it is your own PC that you use often, register your phone.</strong> Press ‘Register phone’ under ‘Settings’ on the PC, read the QR code with your phone, then type the 6-digit number shown on the phone into the PC. From then on you only check the key and approve on the phone, with no QR code. Do not register on a PC shared by several people.</p>
 <p class="detail-limit">Never use a QR code someone sends you in a message or a confirmation code read to you over the phone. Only the one on a PC screen you opened yourself is safe. Each approval opens only the one file you chose, and a file that is already open can't be taken back.</p>
 </div></section>
 
-<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">If you get stuck,<br/> look here.</h2><p>Where beginners often stop, and what to do.</p></div><div class="faq-list"><details><summary>Pressing ‘Encrypt’ does nothing <span aria-hidden="true">+</span></summary><p>This happens when the password is shorter than 12 characters, the two boxes do not match, or the password is easy, like 1234. The reason appears near the button. If it is hard to choose one, press ‘Generate a random passphrase’.</p></details><details><summary>I cannot find the file I downloaded <span aria-hidden="true">+</span></summary><p>It is usually in the Downloads folder. Press the down arrow at the top right of the browser to see what you just downloaded. On a phone, look under Downloads in the Files or My Files app.</p></details><details><summary>I lost my password or key file <span aria-hidden="true">+</span></summary><p>No one can recover it, including SecureBox. If the sender still has the original file, ask them to lock it again with a new password.</p></details><details><summary>The password is right but it does not open <span aria-hidden="true">+</span></summary><p>Check capital and small letters, spaces at the start or end, and your keyboard language. Turn on ‘Show password’ to see what you typed. If it still fails, the file may not have downloaded completely, so download it again.</p></details><details><summary>Can I just attach the original file to the email? <span aria-hidden="true">+</span></summary><p>Sending the original is the same as not locking it. Attach only the new .zip file you downloaded. The original is not deleted and stays on your computer.</p></details><details><summary>Can I do this on a phone? <span aria-hidden="true">+</span></summary><p>Yes. You can lock and open files in a phone browser too. Large files may need more memory than a phone has, so use a computer for those. USB keys are easiest to make in Chrome or Edge on a computer.</p></details></div></div></section>
+<section class="section-pad faq-section guide-help" id="guide-help" aria-labelledby="guide-help-title"><div class="container faq-grid"><div><p class="section-kicker">NEED HELP?</p><h2 id="guide-help-title">If you get stuck,<br/> look here.</h2><p>Where beginners often stop, and what to do.</p></div><div class="faq-list"><details><summary>I can't press the ‘Next’ button <span aria-hidden="true">+</span></summary><p>What is still needed appears next to the button. This happens when no file has been chosen yet, the password is shorter than 12 characters, the two boxes do not match, or the password is easy, like 1234. If it is hard to choose one, press ‘Create a strong password for me’.</p></details><details><summary>I cannot find the file I downloaded <span aria-hidden="true">+</span></summary><p>It is usually in the Downloads folder. Press the down arrow at the top right of the browser to see what you just downloaded. On a phone, look under Downloads in the Files or My Files app.</p></details><details><summary>I lost my password or key file <span aria-hidden="true">+</span></summary><p>No one can recover it, including SecureBox. If the sender still has the original file, ask them to lock it again with a new password.</p></details><details><summary>The password is right but it does not open <span aria-hidden="true">+</span></summary><p>Check capital and small letters, spaces at the start or end, and your keyboard language. Turn on ‘Show password’ to see what you typed. If it still fails, the file may not have downloaded completely, so download it again.</p></details><details><summary>Can I just attach the original file to the email? <span aria-hidden="true">+</span></summary><p>Sending the original is the same as not locking it. Attach only the new .zip file you downloaded. The original is not deleted and stays on your computer.</p></details><details><summary>Can I do this on a phone? <span aria-hidden="true">+</span></summary><p>Yes. You can lock and open files in a phone browser too. Large files may need more memory than a phone has, so use a computer for those. USB keys are easiest to make in Chrome or Edge on a computer.</p></details></div></div></section>
 </main><footer class="footer"><div class="container footer-grid">
 <div><a class="brand footer-brand" href="./index.html"><span class="brand-mark" aria-hidden="true">▣</span><span>SecureBox<span class="brand-dot">.</span></span></a><p>From the moment you share an important file.</p></div>
 <div class="footer-links"><a href="./app/">Free web encryption</a><a href="./features.html">Features</a><a href="./stories.html">Use cases</a><a href="./pricing.html">Pricing</a><a href="./open-sec.html">Open a SEC file</a><a href="./guide.html">How to use</a><a href="./incidents.html">Real incidents</a></div>

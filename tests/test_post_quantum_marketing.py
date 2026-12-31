@@ -1,6 +1,6 @@
 """양자내성암호(PQC) 소개 계약: 실제 구현 범위·플랫폼 상태를 과장 없이 알린다.
 
-기준: Maccrey/SecureBox docs/security/PQC_PLATFORM_STATUS.md (2026-12-08).
+기준: Maccrey/SecureBox docs/security/PQC_PLATFORM_STATUS.md (2026-12-28).
 """
 from pathlib import Path
 import re
@@ -39,10 +39,8 @@ class PostQuantumDetail(unittest.TestCase):
         rows = dict(re.findall(r'<th scope="row">([^<]+)</th><td>([^<]+)</td>', self.body))
         self.assertEqual(rows.get("Web"), "적용 완료 · 추가 검증 중 (Chrome에서 확인)")
         self.assertEqual(rows.get("Windows"), "개발 중")
-        for name in ("macOS", "Android"):
+        for name in ("macOS", "Android", "iOS", "iPadOS"):
             self.assertEqual(rows.get(name), "개발 중", name)
-        for name in ("iOS", "iPadOS"):
-            self.assertEqual(rows.get(name), "지원 예정", name)
 
     def test_public_tool_gate_matches_user_decision(self):
         # 2026-12-08 사용자 결정: Chrome에서 동작하면 공개 도구에 노출(다른 브라우저 미확인 명시)

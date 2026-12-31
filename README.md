@@ -2,7 +2,7 @@
 
 ## 무료 웹 도구 (`/app/`)
 
-개인(무료) 사용자는 `app/`에서 가입 없이 파일 암호화·복호화·기존 `.sec` 일괄 업그레이드를 쓸 수 있다. 이 화면은 SecureBox 저장소의 Personal Web 앱(`apps/web`, Rust WASM 코어)을 정적 빌드한 것이며, 파일과 비밀번호는 브라우저 Worker 안에서만 처리되고 서버로 전송되지 않는다. Firebase 등 백엔드 SDK는 포함하지 않는다.
+개인(무료) 사용자는 `app/`에서 가입 없이 비밀번호로 암호화(한 번에 1GB), 받은 파일 복호화, 키 만들기를 쓸 수 있다. 받는 사람 공개키로 잠그기(2026-12-30 결정)와 기존 `.sec` 일괄 업그레이드는 로그인이 필요해 공개 도구에서는 "출시 준비 중"이다. 이 화면은 SecureBox 저장소의 Personal Web 앱(`apps/web`, Rust WASM 코어)을 정적 빌드한 것이며, 파일과 비밀번호는 브라우저 Worker 안에서만 처리되고 서버로 전송되지 않는다. Firebase 등 백엔드 SDK는 포함하지 않는다.
 
 ```bash
 # SecureBox 저장소에서 한 번: pnpm install && pnpm build:wasm  (Rust + wasm-bindgen-cli 0.2.106 필요)
